@@ -208,7 +208,7 @@ flowchart TB
 | ADDR Agent | 設計資料を参照し、重要判断の要否・比較・採否理由・差分・実装拘束を記録 |
 | Implementation Agent | 要件・設計資料・ADDR・実装タスクに従ってProduction Codeを実装 |
 | Unit Test Agent | Requirements / Accepted ADRからExpected Resultを導出しUnit Testを作成・実行 |
-| Integration Test Agent | Integration BehaviorとExternal Test Caseを含むIntegration Testを作成・実行 |
+| Integration Test Agent | Integration BehaviorのAI結合試験を作成・実行し、開始時・完了時JSON項目表とPASS率を保存 |
 | Quality Review Agent | SDLC成果物の意味的品質を独立レビュー |
 | Security Review Agent | Security品質を独立監査 |
 | Traceability Auditor | Source ArtifactからDerived Trace Mapを生成し、RequirementからTestまでのTraceabilityを監査 |
@@ -396,26 +396,18 @@ Failure Triage自身は成果物を修正しません。
 
 ---
 
-## Integration Test and External Cases
+## Integration Test Item Snapshots
 
-Integration Testでは、
-AI生成CaseとExternal Test Caseの独立性を維持します。
+結合試験項目表はAIが要件・Accepted ADRから生成します。人手の結合試験項目表入力は廃止しました。
+INITIALを固定し、不足はGAP_FILLで補完します。
+初回テスト実施後（修正・再試験前）と工程完了時にJSON項目表を保存し、全計画項目を分母とする実測PASS率を記録します。
+indexのcomparisonで両時点の件数・率・差分、追加項目と初回項目だけの完了時集計を比較できます。
+項目は「テスト項目番号、テスト項目概要、実施条件1、実施条件2…」を持ち、
+既存の要件ID・ADR・統合点・結果との対応も保持します。
 
-Case種別:
-
-- `AI_GENERATED / INITIAL`
-- `AI_GENERATED / GAP_FILL`
-- `EXTERNAL`
-
-AI INITIAL Caseは、
-External Caseを確認する前に生成・固定します。
-
-External Case確認後に、
-AI INITIAL Caseを変更してはいけません。
-
-External Caseが未配置の場合は、
-AI自身の判断で「External Caseなし」として処理を継続せず、
-ユーザーの明示的な選択を必要とします。
+保存先・実行コマンド・再試験・Run管理は
+`docs/ai-sdlc/integration-test-snapshots.md` を参照してください。
+受入試験の人手入力・Hidden Acceptanceの隔離は既存どおりです。
 
 ---
 
@@ -563,7 +555,7 @@ docs/ai-sdlc/agent-framework-guide.md
 - Routing変更
 - Assurance観点変更
 - Failure Triage Rule変更
-- External Test Case Rule変更
+- Integration Test項目表・snapshot契約変更
 - Final Assurance Rule変更
 
 ---

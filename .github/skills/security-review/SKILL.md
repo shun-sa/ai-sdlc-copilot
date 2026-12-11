@@ -107,7 +107,8 @@ Requirement自体のSecurity問題を検出した場合は、
 ## Step 6. ADRを読み込む
 
 新ワークフローではFINAL設計・実装計画・`docs/addr/` のACTIVE ADDRも対象とする。
-共通の設計判断契約に従い、ADDRの判断基準・決定・差分・INV・ASMを確認する。
+共通の設計判断契約に従い、簡潔ADDRの決定・理由・固有制約・共有境界と2章の参照表を確認する。
+旧9章ADDRの判断基準・差分・INV・ASMは従来どおり確認する。新形式に旧比較表・局所ID表を強制しない。
 ARCHITECTUREは設計資料の検査、ADDRは重要判断と設計全体の整合の独立検査とする。
 ADDRではACTIVEは実装引渡しGate前の候補、IMPLEMENTATION以降ではGate済みのみを有効判断とする。
 重要度や受入条件を変える安全でない仮定をPASSにしない。

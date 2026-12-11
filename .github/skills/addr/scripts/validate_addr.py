@@ -14,11 +14,49 @@ from design_common import (
     FINAL, GATE, INPUT, KINDS, REQUEST, RESULT, HANDOFF, addr_records, design_element_ids, digest, duplicates,
     design_input_path, handoff_content, validate_design_gate, ID_PATTERN,
     gate_paths, load_json, local_path, objects, parse_document, requirement_ids,
-    row_records, snapshots, strings, validate_design, validate_document, validate_gate, walk,
+    row_records, snapshots, strings, validate_design, validate_document, validate_gate, visible_text, walk,
 )
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "failure-triage/scripts"))
 from loop_control import REPAIR_CYCLES
+
+
+def validate_addr_body(template: str, legacy_template: str, text: str, path: Path, design_type: str) -> list[str]:
+    from design_common import compare_structure
+
+    errors = []
+    document = parse_document(text)
+    compact = any(section.level == 2 and section.title == "1. 決定内容" for section in walk(document))
+    expected = parse_document(template if compact else legacy_template)
+    if compact:
+        headings = {section.title for section in walk(document) if section.level == 2}
+        optional = {"4. 後続AIが守る制約（該当時のみ）", "5. 共有コンポーネント境界（該当時のみ）"}
+        for section in walk(expected):
+            section.children = [child for child in section.children if child.title not in optional or child.title in headings]
+    else:
+        for section in walk(expected):
+            if section.title.startswith("6. "):
+                section.children = [child for child in section.children if child.title.startswith(KINDS[design_type])]
+    compare_structure(expected, document, path, errors)
+    if compact:
+        for section in walk(document):
+            if section.level != 2:
+                continue
+            body = visible_text("\n".join(section.body)).strip()
+            plain = re.sub(r"[`*_\s#>-]", "", body)
+            if section.title in {"1. 決定内容", "3. 決定理由"} and plain in {"", "なし", "該当なし", "N/A", "None"}:
+                errors.append(f"ADDR decision/reason must not be empty or not applicable: {path}: {section.title}")
+            if section.title in optional and plain in {"", "なし", "該当なし", "N/A", "None"}:
+                errors.append(f"Omit non-applicable optional ADDR section: {path}: {section.title}")
+        if "5. 共有コンポーネント境界（該当時のみ）" in headings:
+            boundaries = list(row_records(document, {"コンポーネント", "責務", "入力", "出力", "主要な依存・禁止事項"}, "5."))
+            if not boundaries or any(row["コンポーネント"] in {"なし", "該当なし", "N/A", "None", "-"} for row in boundaries):
+                errors.append(f"ADDR shared boundary requires a real component row: {path}")
+    else:
+        options = list(row_records(document, {"選択肢ID", "選定結果"}))
+        if sum(row["選定結果"] == "SELECTED" for row in options) != 1 or any(row["選定結果"] not in ("SELECTED", "NOT_SELECTED") for row in options):
+            errors.append(f"ADDR must select exactly one real option: {path.stem}")
+    return errors
 
 
 def prepare_request(root: Path, reserve_count: int = 0, renew: bool = False) -> list[str]:
@@ -194,6 +232,10 @@ def validate_addr(root: Path, final: bool = False) -> list[str]:
         return errors
     template = template_path.read_text(encoding="utf-8-sig")
     template_metadata = yaml.safe_load(template.split("---", 2)[1])
+    legacy_path = template_path.with_name("addr-legacy.md")
+    if not legacy_path.is_file():
+        return errors + ["Legacy ADDR compatibility template missing"]
+    legacy_template = legacy_path.read_text(encoding="utf-8-sig")
     for identifier, record in records.items():
         if record["native_status"] != "ACTIVE":
             continue
@@ -204,13 +246,8 @@ def validate_addr(root: Path, final: bool = False) -> list[str]:
         if not isinstance(design_type, str) or design_type not in KINDS:
             errors.append(f"Invalid ADDR design_type: {identifier}")
             continue
-        expected = parse_document(template)
-        for section in walk(expected):
-            if section.title.startswith("6. "):
-                section.children = [child for child in section.children if child.title.startswith(KINDS[design_type])]
-        from design_common import compare_structure
         text = Path(record["path"]).read_text(encoding="utf-8-sig")
-        compare_structure(expected, parse_document(text), Path(record["path"]), errors)
+        errors.extend(validate_addr_body(template, legacy_template, text, Path(record["path"]), design_type))
         if re.search(r"\{\{[^{}]+\}\}", text):
             errors.append(f"Unresolved ADDR placeholder: {identifier}")
         if Path(record["path"]).stem != identifier:
@@ -218,9 +255,6 @@ def validate_addr(root: Path, final: bool = False) -> list[str]:
         if not record["related_requirements"] or not set(record["related_requirements"]).issubset(known):
             errors.append(f"ADDR has missing/unknown requirement: {identifier}")
         document = parse_document(text)
-        options = list(row_records(document, {"選択肢ID", "選定結果"}))
-        if sum(row["選定結果"] == "SELECTED" for row in options) != 1 or any(row["選定結果"] not in ("SELECTED", "NOT_SELECTED") for row in options):
-            errors.append(f"ADDR must select exactly one real option: {identifier}")
         for row in row_records(document, {"ID", "実装拘束"}):
             if row["実装拘束"] not in ("MUST", "MUST_NOT", "SHOULD"):
                 errors.append(f"Invalid ADDR implementation constraint: {identifier}")

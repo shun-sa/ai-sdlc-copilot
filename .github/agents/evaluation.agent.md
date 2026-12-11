@@ -65,7 +65,7 @@ Evaluation Agent自身は以下を変更してはいけません。
 - Production Code
 - Unit Test Code
 - Integration Test Code
-- External Integration Test Case
+- 結合試験の開始時・完了時JSON項目表とPASS率index
 - Quality / Security / Traceability Report
 - SDLC Orchestration State
 
@@ -172,7 +172,7 @@ AIの自力Test生成能力を測定する場合、
 - origin = AI_GENERATED
 - generation_stage = INITIAL
 
-External Test Case確認後に追加された
+Coverage Gap分析後に追加された
 AI GAP_FILL Caseを、
 AI INITIAL Coverageの分子へ含めてはいけません。
 
@@ -270,3 +270,10 @@ missing_inputs:
 - Human Active Work TimeをElapsed Timeから推測する
 - 不明な値を0として補完する
 - Evaluation Agent自身のToken利用量を開発RunのAI利用量へ含める
+
+# Integration Snapshot Evaluation
+
+開始時・完了時項目表とPASS率は `reports/integration-test/integration-test-item-snapshots.json` の
+参照先を検証して使用します。人手の結合試験項目表入力は廃止済みです。
+旧External Integrationの記述・指標は過去Runの互換性とHidden Acceptance隔離のために保持します。
+新RunではExternal件数は0、External Coverageはnullです。受入試験の人手入力とは区別します。

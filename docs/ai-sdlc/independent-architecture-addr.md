@@ -16,14 +16,16 @@ Architectureの中でADDRを実行したり、通常経路でArchitectureのFINA
 | 実装タスク・依存・Wave・検証方法 | 根拠のある作業計画として作成する | Taskを再定義しない |
 | 重要判断の必要箇所 | 場所・対象・根拠を渡すだけ | 全対象で要否と理由を確認する |
 | 重要方式の選択肢・比較・採否・理由 | 新しい判断をしない | 唯一の作成者 |
-| DD/INV/ASM・判断から生じる実装拘束 | 新規に決めない | 正本ADDRの既存欄に記録する |
+| 判断・理由・固有制約・共有境界（旧版のDD/INV/ASMも含む） | 新規に決めない | 正本ADDRに記録し、既存IDを維持する |
 | 設計本文を変える必要 | 自分の資料だけ修正する | 直接編集せず具体的変更要求を返す |
 | 実装可能性・独立品質検査 | 自己分析だけで許可しない | ACTIVEだけで許可しない |
 
 Architectureの出力は既存テンプレートのlogical-database-design（DB管理データがある場合）、file-definition（該当時）、
 cross-artifact-consistency-analysis、implementation-task-listである。
 未提供の設計種別のテンプレートは追加せず、提供済み仕様を参照する。
-ADDRの出力は既存ADDRテンプレートの1〜9章と対応design_type節で、設計資料の丸写しではない。
+ADDRの新規出力は簡潔テンプレートの決定・理由・必要時の固有制約/共有境界とし、設計資料を丸写ししない。
+現行メタデータ・ID体系・2章の参照表を維持する。旧9章と対応design_type節は互換検証を残し、既存文書を書き換えない。
+形式・適用手順は [ADDRの簡潔テンプレート](addr-compact-template.md) を参照する。
 論理DB設計の正本は `.github/skills/architecture/templates/logical-database-design.template.md`、
 出力は `docs/architecture/db-logical-design.md` または分割した `docs/architecture/db-logical-design/*.md`。
 Entity IDはENT、既存DBDも有効。論理DB設計不要の理由は整合性分析へ記録し、ADDR不要と混同しない。

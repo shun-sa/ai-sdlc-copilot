@@ -150,7 +150,7 @@ python .github/skills/evaluation/scripts/experiment_recorder.py snapshot --run-i
 python .github/skills/evaluation/scripts/experiment_recorder.py snapshot --run-id RUN-001 --event-id it-result-1 --kind INTEGRATION_RESULT --source reports/integration-test/integration-test-evidence.json
 ```
 
-INITIALは外部ケースを読む前。計画は確定時と実装済みテスト実行直前、結果は実行直後に取得する。
+INITIALは要件・Accepted ADRから生成後に固定する。計画は確定時と実装済みテスト実行直前、結果は実行直後に取得する。
 実装・テストが変わった場合は新しい計画/結果snapshotを取る。原本を書き換えても固定証跡は失われない。
 
 ## 開発終了と人の受入試験
@@ -236,3 +236,12 @@ aggregate_experimentsの既存集計対象は自動で新定義へ置換され�
 そのrouteコマンドで今回の自動手戻りを再記録しない。手動ログは別Directoryに保持し、
 総合評価用のrework-events.jsonが必要なら観測exportをコピーして参照する。
 トークンはVSCode実測を使い、計測Agentの処理を含む/除く範囲を全Runで統一する。
+
+## 結合試験項目表の開始時・完了時保存
+
+`integration-test-snapshots.md` に従い、同じrun_idで初回テスト実施後（修正・再試験前）の開始時JSONと完了時JSONを保存する。
+初回Evidenceはexecution_round=1、後続実行は2以降とし、共通修正ループのcycleとは区別する。
+これはAI_INITIAL/INTEGRATION_PLAN/INTEGRATION_RESULTの既存観測snapshotと併用する。
+全計画項目を分母とする両時点の実測PASS率をindexへ記録し、未実施をPASSにしない。
+comparisonには両時点の件数・率・差分、追加項目ID、初回項目だけの完了時集計を保存する。
+人手の結合試験項目表入力は廃止。受入試験とHuman Matrixの評価用入力・隔離は従来どおり。

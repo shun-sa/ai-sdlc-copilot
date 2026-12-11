@@ -404,6 +404,7 @@ def gate_paths(root: Path) -> set[str]:
     paths = {INPUT, FINAL, REQUEST, RESULT, "reports/architecture/cross-artifact-consistency.md"} | baseline_paths(root)
     paths.update(path.relative_to(root).as_posix() for path in (root / TEMPLATES).glob("*.md"))
     paths.add(".github/skills/addr/templates/addr.md")
+    paths.add(".github/skills/addr/templates/addr-legacy.md")
     for key in ("sources", "artifacts"):
         entries = manifest.get(key)
         if isinstance(entries, list):
