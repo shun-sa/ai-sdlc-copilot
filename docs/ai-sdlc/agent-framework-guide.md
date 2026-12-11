@@ -342,7 +342,9 @@ FINALはArchitecture資料の公開版であって、全判断完了や実装開
 
 Architectureとは対等な独立Producerで、親は同じSDLC Orchestratorです。
 Architectureの設計資料・manifest・設計Gateと要件を受け取り、重要判断の要否を確認します。
-必要な対象だけ、選択肢・採否理由・判断による設計差分・不変条件・実装拘束を正本ADDRへ記録します。
+必要な対象だけ、決定・採否理由・必要時の固有制約/共有境界を正本ADDRへ簡潔に記録します。
+現行メタデータ・ID体系・2章の参照表を維持し、旧9章ADDRも互換検証します。
+詳細は `docs/ai-sdlc/addr-compact-template.md` を参照してください。
 
 ADDRは論理DBモデル、FILEの項目表、全体整合性分析、Task一覧を再作成・直接編集しません。
 実在ENT/DBD/FILE/TASKへの参照はADDRの正本2章へ明示し、機械可読結果と派生handoffで接続します。
@@ -432,47 +434,25 @@ TEST_ERROR
 
 ### 5.6 Integration Test Agent
 
-#### 役割（Integration Test Agent）
-
-複数Component / Dependency / Business Flowを跨ぐIntegration Behaviorを検証します。
-
-本Frameworkでは、
-外部から与えられるTest CaseをAI評価用データとして扱うため、
-AI生成Caseとの独立性を重要視します。
-
-#### Integration Test Caseの種類
-
-- AI GENERATED / INITIAL
-- AI GENERATED / GAP_FILL
-- EXTERNAL
-
-#### External Case Independence
+複数Component・Dependency・Business Flowを跨ぐIntegration Behaviorを検証します。
+要件とAccepted ADRからRequired Coverageを導出し、AI INITIALを生成・固定します。
+不足はAI GAP_FILLで補い、人手の結合試験項目表入力は要求・参照しません。
 
 ```mermaid
 flowchart TD
-    RC[Required Coverage生成]
-    AI[AI INITIAL Case生成]
-    LOCK[AI INITIAL固定]
-    EXT{External Case確認}
-    NONE[Userへ確認]
-    LOAD[External Case読込]
-    GAP[Coverage Gap分析]
-    GF[AI GAP_FILL Case]
-    RUN[Test実行]
-
-    RC --> AI --> LOCK --> EXT
-    EXT -->|存在| LOAD
-    EXT -->|未配置| NONE
-    NONE -->|Externalなしを明示確認| GAP
-    NONE -->|配置する| LOAD
-    LOAD --> GAP
-    GAP --> GF --> RUN
+    RC[Required Coverage] --> AI[AI INITIAL生成・固定]
+    AI --> GAP[Gap分析・GAP_FILL]
+    GAP --> FIRST[初回テスト実施]
+    FIRST --> START[初回実施後JSON・実測PASS率を固定]
+    START --> RUN[修正・再試験]
+    RUN --> END[工程完了時JSON・実測PASS率]
+    END --> GATE[ValidatorとQuality/Security/Traceability]
 ```
 
-External Case確認後にAI INITIALを変更してはいけません。
-
-External Caseが未配置の場合、
-AI自身の判断で「External Caseなし」として進めることも禁止します。
+開始時JSONは初回実施後、修正・再試験前に固定し、同じRun内で上書きしません。
+完了版は再実行ごとに履歴を残し、indexのcomparisonで初回・完了のPASS率と項目数の差を確認します。
+親へのRouting、共通3回ループ、Inline Traceability、実行版のhash記録は既存契約を維持します。
+詳細は `docs/ai-sdlc/integration-test-snapshots.md` を参照してください。
 
 ---
 
@@ -859,7 +839,7 @@ RequirementやADRの代わりとなるSource of Truthではありません。
 - Agent間直接呼出し禁止
 - Source of Truth
 - Test Expected Result原則
-- External Case不変
+- 固定済みINITIAL・開始時JSON不変
 - Repository Independence
 
 詳細な工程手順はここへ増やしすぎないでください。
@@ -1123,11 +1103,10 @@ Validatorは、
 
 Expected ResultのSourceはRequirements / Accepted ADRです。
 
-### External Test CaseをAI都合で変更する
+### 固定済み項目表をPASS率向上のため変更する
 
-External Caseは評価データです。
-
-Input / Step / Expected Resultを変更してGateを通してはいけません。
+開始時のケース・実施条件・期待結果を保持し、追加はGAP_FILLとして記録します。
+未実施・BLOCKEDの除外や期待値の弱体化でGateを通してはいけません。
 
 ### 上流変更後に古いPASSを使う
 
@@ -1172,13 +1151,9 @@ Invalidation Ruleに従って再実行してください。
 
 ### Integration Testで止まる
 
-External Test Input Gateを確認します。
-
-External Case未配置の場合、
-ユーザーが以下のどちらかを明示する必要があります。
-
-- External Caseを配置する
-- External Caseなしで進める
+開始時・完了時のJSON、最新参照index、Plan/Evidenceのrun_id・hash一致を確認します。
+手動項目表の配置や外部ケース不使用確認は不要です。
+失敗原因は担当Agentへ戻し、完了版を追加保存して既存Gateを再検査します。
 
 ### Final Assuranceで差し戻された
 
@@ -1205,7 +1180,7 @@ Frameworkを変更した場合は以下を確認してください。
 - [ ] Validator変更に対応するUnit Testがある
 - [ ] ArchitectureとADDRのScope・入力版が分離され、ACTIVEだけで実装開始していない
 - [ ] Implementation以降はAccepted ADRだけを利用している
-- [ ] External Case Independenceが維持されている
+- [ ] INITIAL固定・開始時/完了時JSON・PASS率・トレーサビリティが一致している
 - [ ] Final Assuranceが`FULL`で実行される
 - [ ] Failure Triage対象外FailureをRetryしていない
 - [ ] Runtime ReportをSource of Truth化していない

@@ -90,7 +90,7 @@ def create(root: Path, needed: bool = False) -> None:
     result = {"status": "SUCCESS", "result": "SUCCESS", "source_revision": "rev1", "design_input_sha256": digest(root / INPUT), "output_artifacts": [], "addr_creation_results": [{"candidate_key": "decision-1", "target_id": "FR-001", "needed": needed, "reason": "根拠あり", "addr_id": "ADDR-001" if needed else None}], "unused_addr_ids": request["addr_id_pool"][1:] if needed else request["addr_id_pool"], "artifact_link_updates": [], "assumptions": [], "blocking_issues": [], "human_intervention_requested": False, "autonomous_recovery": {"action": "NONE", "attempt": 0, "max_attempts": request["recovery_policy"]["max_attempts"]}}
     if needed:
         path = "docs/addr/ADDR-001.md"
-        save(root, path, fill((root / ".github/skills/addr/templates/addr.md").read_text(encoding="utf-8"), True))
+        save(root, path, fill((root / ".github/skills/addr/templates/addr-legacy.md").read_text(encoding="utf-8"), True))
         result["output_artifacts"] = [{"addr_id": "ADDR-001", "path": path, "sha256": digest(root / path)}]
     save(root, RESULT, result)
     plan_path = "docs/architecture/implementation-task-list.md"

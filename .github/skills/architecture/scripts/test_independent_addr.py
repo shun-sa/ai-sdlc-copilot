@@ -48,7 +48,7 @@ class IndependentAddrTests(unittest.TestCase):
         result = {"status": "SUCCESS", "result": "SUCCESS", "source_revision": "rev1", "design_input_sha256": digest(self.root / FINAL), "output_artifacts": [], "addr_creation_results": [{"candidate_key": "decision-1", "target_id": "FR-001", "needed": needed, "reason": "根拠あり", "addr_id": "ADDR-001" if needed else None}], "unused_addr_ids": request["addr_id_pool"][1:] if needed else request["addr_id_pool"], "artifact_link_updates": [], "design_change_requests": [], "assumptions": [], "blocking_issues": [], "human_intervention_requested": False, "autonomous_recovery": {"action": "NONE", "attempt": 0, "max_attempts": 3}}
         if needed:
             path = "docs/addr/ADDR-001.md"
-            text = fill((self.root / ".github/skills/addr/templates/addr.md").read_text(encoding="utf-8"), True)
+            text = fill((self.root / ".github/skills/addr/templates/addr-legacy.md").read_text(encoding="utf-8"), True)
             text = text.replace("## 3.", "| 設計資料 | PLAN-001 TASK-001 docs/architecture/implementation-task-list.md | 判断の対象 |\n\n## 3.", 1)
             save(self.root, path, text)
             result["output_artifacts"] = [{"addr_id": "ADDR-001", "path": path, "sha256": digest(self.root / path)}]

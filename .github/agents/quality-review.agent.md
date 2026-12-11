@@ -265,9 +265,12 @@ Integration Testレビューでは以下を確認してください。
 - Errorの伝播を確認している
 - Transaction / State Transitionが必要に応じて確認されている
 - Business FlowがRequirementsに一致する
-- AI INITIALがExternal Caseの影響を受けていない
+- AI INITIALが要件・Accepted ADRから生成・固定されている
 - GAP_FILLがINITIALとして偽装されていない
-- External Caseの意味を変更していない
+- 初回テスト実施後・完了時JSON項目表のID・実施条件・追跡情報と両時点の実測PASS率が一致する
+- 初回実施後の結果が修正・再試験前に固定され、comparisonが両時点の件数・率・差分を正しく示す
+- 未実施・BLOCKEDを含む全計画項目をPASS率の分母に含めている
+- 人手の結合試験項目表入力・配置待ちを要求していない
 - Required Coverageに対して意味的なTest抜けがない
 - Expected ResultがRequirement / ADR由来
 

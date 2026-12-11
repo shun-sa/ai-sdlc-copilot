@@ -354,83 +354,22 @@ Traceability AuditorまたはTraceability Validatorを
 
 # Phase 6: Integration Test
 
-Integration Test Agentを起動してください。
+実験Runでは既存run_idを維持してIntegration Test Agentを起動してください。
+通常実行でrun_idが未割当の場合も、親が一意のIDを割り当て、Plan/Evidenceと両snapshotへ引き継ぎます。
+要件・Accepted ADR・実装・Unit Testの証跡からRequired Coverage、AI INITIALを生成・固定し、
+不足はGAP_FILLで補完します。人手の結合試験項目表入力・配置確認・不使用確認は廃止します。
+結合試験にHidden Acceptanceの入力を渡してはいけません。
 
-Integration Test Agentは、
-最初に以下を実施します。
+初回テスト実施後、修正・再試験へ入る前に開始時JSON項目表と実測PASS率を保存し、再試験・差し戻しでも保持してください。
+初回Evidenceのexecution_roundは1とし、後続実行ごとに増やします。これは共通修正ループのcycleとは別の番号です。
+同じRunのケース追加はGAP_FILLとし、開始時項目・期待値・IDを削除・上書きしません。
+各工程終了候補の最終実行後に完了時JSON項目表と両時点のPASS率を保存してください。
+検証やFinal Assuranceで差し戻された場合は、新しい完了版を追加保存し、最新参照を更新します。
+共通3回ループ後の未解決継続でも完了版を保存し、FAIL・BLOCKED・未実施を維持します。
+項目表の参照・hash・件数・PASS率とcomparisonの両時点比較をIntegration Testの返却契約で受け取り、
+ValidatorとQuality/Security/Traceabilityの既存検査を実行してください。
 
-1. Required Coverageを生成
-2. AI INITIAL Caseを生成
-3. AI INITIAL Caseを固定
-4. External Test Caseの存在を確認
-
-External Test Caseを確認する前に、
-AI INITIAL Caseが固定されていなければなりません。
-
-
-# External Test Input Gate
-
-Integration Test Agentから、
-
-`EXTERNAL_TEST_INPUT_REQUIRED`
-
-が返された場合は、
-外部入力不足を実際のBLOCKEDとして記録し、共通の修正・確認ループへ戻してください。
-
-自動的にExternal Caseなしとして
-処理を継続してはいけません。
-
-ただし3回の確認・再検査でも不足が残る場合は、未解決継続許可で他の処理を進めます。
-この場合もExternal Caseなしを確認済みにせず、依存する検査は未実行のまま明示します。
-
-必要に応じてユーザーへ以下を案内しますが、返答待ちを無期限の工程停止にしません。
-
-External Test Caseを使用する場合:
-
-`external-tests/integration-test/`
-
-へ試験項目表を配置するよう案内してください。
-
-使用するTemplate:
-
-`.github/skills/integration-test/templates/integration-test-case-template.xlsx`
-
-ユーザーがExternal Test Caseを配置した場合は、
-既に生成済みのAI INITIAL Caseを変更せず、
-Integration Test Agentを再開してください。
-
-ユーザーが明示的に
-External Test Caseなしで続行することを選択した場合は、
-Integration Test Agentへ以下を渡してください。
-
-`external_cases_confirmed_absent: true`
-
-この値は、
-ユーザーの明示的な選択なしに
-SDLC Orchestrator自身の判断で
-trueにしてはいけません。
-
-External Test Caseが存在する場合は、
-
-`external_cases_confirmed_absent`
-
-をtrueとしてはいけません。
-
-Integration Test Agent再開後、
-Integration Test Evidenceへ
-External Input状態が記録されることを確認してください。
-
-# External Case Independence
-
-External Caseを読み込む前に
-AI INITIAL Caseが固定されていなければなりません。
-
-External Caseの内容を見た後で、
-AI INITIAL Caseを追加・変更してはいけません。
-
-Coverage Gapを補う追加Caseは
-必ずAI GAP_FILLとして扱ってください。
-
+詳細: `docs/ai-sdlc/integration-test-snapshots.md`。
 
 # Integration Test Validation
 
@@ -504,9 +443,6 @@ Implementation Agentへ戻す。
 ADR_REQUIRED:
 ADDR Agentへ戻す。
 
-EXTERNAL_TEST_INPUT_REQUIRED:
-ユーザー入力を要求する。
-
 BLOCKED:
 原因を確認し、
 Requirements / Architecture / ADDR / EnvironmentへRoutingする。
@@ -534,8 +470,7 @@ ENVIRONMENT_ERROR:
 環境問題を解消する。
 
 TEST_SPEC_CONFLICT:
-External Test Caseを変更せず、
-ユーザー確認が必要なConflictとして扱う。
+要件・Accepted ADRとテスト期待値の矛盾を記録し、正本の担当Agentへ戻す。
 
 AUTOMATION_BLOCKED:
 Caseを削除せず、
@@ -652,8 +587,8 @@ BLOCKED/INVALID_INVOCATIONや診断Validatorの不合格も未解決として残
 
 # Failure Triage Exclusions
 
-External Test未配置、TEST_SPEC_CONFLICT、AUTOMATION_BLOCKEDも、解決不能なら3回の確認・再検査後に記録して継続します。
-外部ケースを生成して入力不足を隠したり、期待値変更・ケース削除/skipで検査を通したりしません。
+TEST_SPEC_CONFLICT、AUTOMATION_BLOCKEDも、解決不能なら3回の確認・再検査後に記録して継続します。
+期待値変更・ケース削除/skipで検査を通したり、未実施をPASSとして記録したりしません。
 依存する実行は未実行として残し、それ以外を進めます。必要な権限・承認なしの操作は実行しません。
 
 # Assurance Gate
@@ -899,7 +834,6 @@ resume_from:
 
 ただし以下はユーザー確認を許可します。
 
-- External Test Case未配置
 - TEST_SPEC_CONFLICT
 - 自動解決不能なRequirement矛盾
 - 自動解決不能な重大Block
@@ -928,9 +862,8 @@ COMPLETE_WITH_UNRESOLVEDを合格・全機能完成・本番反映可能と表�
 - Assurance Failureを無視する
 - Failureを未記録・未通知のまま後工程へ持ち越す
 - 後工程からの差し戻し後に古いPASS結果を再利用する
-- External Caseを変更する
-- External Case未配置を暗黙的に無視する
-- AI INITIAL CaseをExternal Case確認後に変更する
+- 固定済みのAI INITIAL・開始時JSON項目表を変更する
+- 開始時項目を削除してPASS率を水増しする
 - RequirementをOrchestratorが直接変更する
 - ADRをOrchestratorが直接設計する
 - Production CodeをOrchestratorが直接修正する

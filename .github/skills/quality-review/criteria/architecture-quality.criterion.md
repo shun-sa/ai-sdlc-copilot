@@ -17,7 +17,8 @@ Architecture DecisionがRequirementに対して
 ## Required Review
 
 設計書・実装タスク・ADDRの3種を対象とする。ADDRの判断基準、選択肢、決定理由、
-DD/INV/ASM、設計種別、旧Accepted ADRとの整合と、Taskの依存・網羅性を確認する。
+決定・理由・固有制約・共有境界、設計種別、旧Accepted ADRとの整合と、Taskの依存・網羅性を確認する。
+簡潔版に比較表やDD/INV/ASM表を強制せず、既存9章ADDRにあるこれらの記録・IDは従来どおり検査する。
 ADDRが不要な対象であることと、設計書が不要であることを混同しない。
 DB管理データがある対象はArchitectureの論理DB設計書を確認し、対象外なら根拠を確認する。
 Entity/属性/識別子/関連・多重度/論理制約/正規化結果とデータ要件・UC/AC・Taskの整合を検査する。
@@ -30,7 +31,7 @@ ARCHITECTUREはADDR引渡し品質、ADDRは判断と設計資料/Taskの最終�
 
 - ContextとDecisionが整合している
 - Related Requirementsを満たす
-- Alternativesが実質的な比較になっている
+- 現実的な選択肢を検討した採否理由が妥当（簡潔版への比較表の出力は必須にしない）
 - ConsequencesがDecisionと整合する
 - AI Guardrailsが具体的
 - Constraintと矛盾しない

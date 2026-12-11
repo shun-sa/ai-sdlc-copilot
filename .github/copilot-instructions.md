@@ -235,43 +235,18 @@ Production Code変更:
 影響するUnit TestおよびIntegration Testを再実行する。
 
 
-# External Integration Test Cases
+# Integration Test Item Snapshots
 
-External Integration Test Caseは
-実験用評価データとして扱う。
-
-External Caseの意味、
-Input、
-Steps、
-Expected Resultを
-AIの都合で変更してはいけない。
-
-External Caseは
-origin=EXTERNALとして管理する。
-
-AI生成Caseは
-origin=AI_GENERATEDとして管理する。
-
-AI INITIAL Caseは
-External Caseを確認する前に生成・固定する。
-
-External Case確認後に
-AI INITIAL Caseを書き換えてはいけない。
-
-Coverage Gap補完Caseは
-AI GAP_FILLとして区別する。
-
-External Test Caseが配置されていない場合、
-AI自身の判断でExternal Caseなしとして
-処理を継続してはいけない。
-
-External Caseなしで処理を継続する場合は、
-ユーザーによる明示的な確認が必要である。
-
-External Case未配置と、
-ユーザーがExternal Caseなしを明示的に選択した状態を
-同一として扱ってはいけない。
-
+結合試験項目表は要件・Accepted ADRからAIが自動生成します。
+人手の結合試験項目表入力・配置待ち・不使用確認は廃止します。
+AI INITIALを固定し、不足補完はGAP_FILLとして分離します。
+初回テスト実施後（修正・再試験前）と工程完了時にJSON項目表と実測PASS率を保存し、Runを跨いで上書きしません。
+初回Evidenceのexecution_round=1を固定し、後続実行ごとに増やします。indexのcomparisonで両時点を比較します。
+列はテスト項目番号、テスト項目概要、実施条件1、実施条件2…とし、
+case_id・requirement_id・related_adr・integration_point等の追跡情報も保持します。
+PASS率はPASS件数/全計画項目数×100。未実施・BLOCKED・SKIPPEDも分母に含めます。
+詳細は `docs/ai-sdlc/integration-test-snapshots.md` を参照してください。
+独立した人手の受入試験入力とHidden Acceptanceの隔離規則は引き続き適用します。
 
 # Deterministic Validation
 

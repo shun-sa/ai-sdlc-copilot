@@ -98,7 +98,10 @@ Requirements Criterionを評価してください。
 共通Instructionsの設計判断契約に従い、旧ADRのみという読み方をしない。
 ARCHITECTUREでは現在の設計資料とADDRへの引渡し品質を、ADDRでは新しい重要判断と全体整合を検査する。
 ADDRではACTIVEは実装引渡しGate前の監査候補。IMPLEMENTATION以降では有効な実装引渡しGateを要求する。
-ADDRの4章を判断根拠、5〜6章を差分、7章をGuardrailとして確認する。
+新しい簡潔ADDRは1章の決定・3章の理由、必要時の4章の制約・5章の共有境界を確認する。
+2章の既存参照表から要件・設計・TASKとの整合を確認する。比較表やDD/INV/ASM表の追加出力を強制しない。
+旧9章ADDRは従来どおり4章を判断根拠、5〜6章を差分、7章をGuardrailとして確認し、既存IDを維持する。
+どちらも重要判断の必要性、現実的な選択肢の検討と採否理由、後続AIが守る拘束を意味的に検査する。
 Architectureの整合性分析資料は読取り専用とし、独立検査結果を既存quality-review-reportへ記録する。
 Producerの分析を独立PASSの代替にせず、同じ分析文書を上書き・複製しない。
 ARCHITECTUREのJSON Reportへsource_baseline_sha256としてFINAL manifestのSHA-256を記録する。
