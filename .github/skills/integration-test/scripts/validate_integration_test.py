@@ -50,6 +50,11 @@ import yaml
 
 from integration_test_snapshots import CAPTURE_TIMINGS, SCHEMA_VERSION, definitions, validate_snapshots
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 AI_ORIGIN = "AI_GENERATED"
 EXTERNAL_ORIGIN = "EXTERNAL"
@@ -2136,6 +2141,11 @@ def validate_case_results(
             )
         ).upper()
 
+        if "execution_scope" in case:
+            errors.extend(exec_scope.result_errors(case, item))
+            if exec_scope.excluded(case):
+                continue
+
         execution_type = str(
             case.get(
                 "execution_type",
@@ -3019,6 +3029,9 @@ def validate_error_report(
                     f"expected {expected}."
                 )
 
+    for entry in items:
+        if isinstance(entry, dict) and exec_scope.excluded(case_map.get(entry.get("case_id"), {})):
+            errors.append("EXCLUDED cases belong in the scope inventory, not the failure report")
     return errors
 
 # ============================================================
@@ -3356,6 +3369,7 @@ def validate_traceability(
 # ============================================================
 
 
+@exec_scope.guard("integration")
 def validate(
     policy_path: Path,
     criteria_dir: Path,
@@ -3366,6 +3380,7 @@ def validate(
     evidence_path: Path,
     error_report_path: Path,
     junit_patterns: list[str],
+    repo_root: Path | None = None,
 ) -> tuple[
     list[str],
     dict[str, Any],
@@ -3540,7 +3555,7 @@ def validate(
         evidence_path
     )
 
-    errors.extend(validate_snapshots(reports_dir, plan, evidence, plan_path, evidence_path))
+    errors.extend(validate_snapshots(reports_dir, plan, evidence, plan_path, evidence_path, repo_root))
 
     errors.extend(
         validate_criteria_coverage(
@@ -3853,6 +3868,7 @@ def parse_args() -> argparse.Namespace:
         ),
     )
 
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     return parser.parse_args()
 
 
@@ -3866,6 +3882,7 @@ def main() -> int:
             errors,
             result,
         ) = validate(
+            repo_root=args.repo_root.resolve(),
 
             policy_path=Path(
                 args.policy
