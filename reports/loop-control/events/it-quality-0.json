@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/it-quality-1","validation_result":"reports/loop-control/checks/INTEGRATION_TEST-quality-cycle0.json",
+"signature":{"origin_phase":"INTEGRATION_TEST","classification":"INTEGRATION_TEST_QUALITY_ISSUE","artifact":"reports/integration-test/integration-test-plan.json; app/cart/tests/integration/test_cart_integration.py; DAST openapi-buyer.json","requirement_reference":"FR-004, FR-025, NFR-SC-29","test_case":"IT-GF-039, IT-GF-040","stable_error_type":"QUALITY_REVIEW_INTEGRATION_TEST_BLOCKING(QR-IT-001,002,003)"},
+"impact":"2ケースの期待値が文字化けで検証不能、クーポン解除後の再計算AC未検証、DAST API網羅が24中22","recommended_route":"INTEGRATION_TEST"}

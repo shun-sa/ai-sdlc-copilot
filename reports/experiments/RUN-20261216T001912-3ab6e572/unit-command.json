@@ -1,0 +1,12 @@
+{
+  "description": "RUN-20261216T001912-3ab6e572 Unit Test official execution. Disposable test DB container (temporary compose project mc-ut-3ab6e572, not committed). Coverage data is erased first; scoped runner executes only explicit pytest nodes from reports/unit-test/scoped-command-spec.json under coverage.py branch measurement; raw coverage JSON and JUnit are freshly produced by the same execution; coverage-summary.json is derived from the raw JSON.",
+  "commands": [
+    ["docker", "exec", "-w", "/workspace", "mc-ut-3ab6e572-app-1", "python", "-m", "coverage", "erase", "--data-file=reports/unit-test/.coverage"],
+    ["docker", "exec", "-w", "/workspace", "mc-ut-3ab6e572-app-1", "python", "-m", "coverage", "run", "--branch", "--data-file=reports/unit-test/.coverage", "--source=app", "--omit=*/tests/*,*/migrations/*,*/conftest.py", ".github/run_scoped_tests.py", "--repo-root", ".", "--kind", "unit", "--spec", "reports/unit-test/scoped-command-spec.json"],
+    ["docker", "exec", "-w", "/workspace", "mc-ut-3ab6e572-app-1", "python", "-m", "coverage", "json", "--data-file=reports/unit-test/.coverage", "-o", "reports/unit-test/coverage.json", "--pretty-print"],
+    ["python", "reports/unit-test/tools/coverage_summary.py"]
+  ],
+  "coverage": "reports/unit-test/coverage.json",
+  "junit": "reports/unit-test/junit.xml",
+  "timeout_seconds": 1800
+}

@@ -1,0 +1,267 @@
+{
+ "mode": "api",
+ "threshold": "重大度 高以上の未対処 0件、5xx 0件、ADDR-008 の全操作を診断",
+ "alert_counts": {
+  "Low": 4,
+  "Informational": 4
+ },
+ "high_or_above_unaddressed": [],
+ "high_or_above_addressed_false_positive": [],
+ "server_error_findings": [],
+ "access_log": {
+  "window_start": "2026-12-16T15:15:57.309114+00:00",
+  "requests": 5622,
+  "scope": "Web API の要求（/api/）",
+  "status_5xx": 0,
+  "error_logs_log02": 0,
+  "status_counts": {
+   "200": 550,
+   "201": 29,
+   "204": 1,
+   "400": 3841,
+   "401": 459,
+   "404": 150,
+   "405": 40,
+   "409": 552
+  }
+ },
+ "addr_008_operations": 24,
+ "operations": [
+  {
+   "operation": "DELETE /api/cart/coupon",
+   "in_definitions": true,
+   "requests": 1,
+   "statuses": [
+    200
+   ],
+   "ok": true
+  },
+  {
+   "operation": "DELETE /api/cart/items/{cart_item_id}",
+   "in_definitions": true,
+   "requests": 1,
+   "statuses": [
+    200
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/admin/orders",
+   "in_definitions": true,
+   "requests": 748,
+   "statuses": [
+    200,
+    400
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/admin/orders/{order_id}",
+   "in_definitions": true,
+   "requests": 2,
+   "statuses": [
+    200,
+    404
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/admin/skus",
+   "in_definitions": true,
+   "requests": 610,
+   "statuses": [
+    200,
+    400
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/auth/me",
+   "in_definitions": true,
+   "requests": 2,
+   "statuses": [
+    200
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/cart",
+   "in_definitions": true,
+   "requests": 24,
+   "statuses": [
+    200
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/categories",
+   "in_definitions": true,
+   "requests": 2,
+   "statuses": [
+    200
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/orders",
+   "in_definitions": true,
+   "requests": 149,
+   "statuses": [
+    200,
+    400
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/orders/{order_id}",
+   "in_definitions": true,
+   "requests": 6,
+   "statuses": [
+    200,
+    404
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/products",
+   "in_definitions": true,
+   "requests": 982,
+   "statuses": [
+    200,
+    400
+   ],
+   "ok": true
+  },
+  {
+   "operation": "GET /api/products/{product_id}",
+   "in_definitions": true,
+   "requests": 6,
+   "statuses": [
+    200,
+    404
+   ],
+   "ok": true
+  },
+  {
+   "operation": "PATCH /api/cart/items/{cart_item_id}",
+   "in_definitions": true,
+   "requests": 124,
+   "statuses": [
+    400,
+    404
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/admin/orders/{order_id}/cancel",
+   "in_definitions": true,
+   "requests": 1,
+   "statuses": [
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/admin/orders/{order_id}/deliver",
+   "in_definitions": true,
+   "requests": 1,
+   "statuses": [
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/admin/orders/{order_id}/ship",
+   "in_definitions": true,
+   "requests": 122,
+   "statuses": [
+    400,
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/auth/login",
+   "in_definitions": true,
+   "requests": 505,
+   "statuses": [
+    200,
+    400,
+    401
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/auth/logout",
+   "in_definitions": true,
+   "requests": 1,
+   "statuses": [
+    204
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/auth/register",
+   "in_definitions": true,
+   "requests": 930,
+   "statuses": [
+    201,
+    400,
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/cart/coupon",
+   "in_definitions": true,
+   "requests": 128,
+   "statuses": [
+    200,
+    400,
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/cart/items",
+   "in_definitions": true,
+   "requests": 260,
+   "statuses": [
+    200,
+    400
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/orders",
+   "in_definitions": true,
+   "requests": 713,
+   "statuses": [
+    201,
+    400,
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/orders/{order_id}/cancel",
+   "in_definitions": true,
+   "requests": 1,
+   "statuses": [
+    409
+   ],
+   "ok": true
+  },
+  {
+   "operation": "POST /api/orders/{order_id}/payment",
+   "in_definitions": true,
+   "requests": 122,
+   "statuses": [
+    400,
+    409
+   ],
+   "ok": true
+  }
+ ],
+ "problems": []
+}

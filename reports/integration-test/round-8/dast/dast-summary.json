@@ -1,0 +1,518 @@
+{
+  "tool": "OWASP ZAP (zaproxy/zap-stable)",
+  "target": "ENV-01（一時スタック）全画面・全Web API",
+  "threshold": "未対処の指摘 重大度 高以上 0件",
+  "high_or_above_unaddressed": [],
+  "high_or_above_addressed_false_positive": [
+    {
+      "report": "zap-full-admin.json",
+      "alert": "Path Traversal",
+      "pluginid": "6",
+      "uri": "http://app:8000/admin/skus?low_stock_only=false&product_name=ZAP&sku=skus&supplier_code=SUP-001",
+      "param": "sku",
+      "attack": "skus",
+      "triage": "DAST-FP-01",
+      "verification": [
+        {
+          "value": "skus",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "../../../../etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "..\\..\\..\\..\\windows\\win.ini",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "/etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "....//....//....//etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "file:///etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "%2e%2e%2f%2e%2e%2fetc%2fpasswd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "../config/settings.py",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "triage_verifications": [
+    {
+      "triage": "DAST-FP-01",
+      "matched_finding_in_this_scan": true,
+      "verified": true,
+      "observations": [
+        {
+          "value": "skus",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "../../../../etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "..\\..\\..\\..\\windows\\win.ini",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "/etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "....//....//....//etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "file:///etc/passwd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "%2e%2e%2f%2e%2e%2fetc%2fpasswd",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        },
+        {
+          "value": "../config/settings.py",
+          "status": 200,
+          "file_content_signature": false,
+          "expected_marker": true,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "triage": "DAST-FP-02",
+      "matched_finding_in_this_scan": false,
+      "verified": true,
+      "observations": [
+        {
+          "condition": "AND 1=1 -- ",
+          "cart_prepared": true,
+          "status": 201,
+          "error_code": null,
+          "stored_literally": true,
+          "ok": true
+        },
+        {
+          "condition": "AND 1=2 -- ",
+          "cart_prepared": true,
+          "status": 201,
+          "error_code": null,
+          "stored_literally": true,
+          "ok": true
+        },
+        {
+          "condition": "' AND '1'='1",
+          "cart_prepared": true,
+          "status": 201,
+          "error_code": null,
+          "stored_literally": true,
+          "ok": true
+        },
+        {
+          "condition": "' AND '1'='2",
+          "cart_prepared": true,
+          "status": 201,
+          "error_code": null,
+          "stored_literally": true,
+          "ok": true
+        },
+        {
+          "condition": "AND 1=1 -- ",
+          "cart_prepared": false,
+          "status": 409,
+          "error_code": "CART_EMPTY",
+          "stored_literally": false,
+          "ok": true
+        },
+        {
+          "condition": "AND 1=2 -- ",
+          "cart_prepared": false,
+          "status": 409,
+          "error_code": "CART_EMPTY",
+          "stored_literally": false,
+          "ok": true
+        },
+        {
+          "condition": "' AND '1'='1",
+          "cart_prepared": false,
+          "status": 409,
+          "error_code": "CART_EMPTY",
+          "stored_literally": false,
+          "ok": true
+        },
+        {
+          "condition": "' AND '1'='2",
+          "cart_prepared": false,
+          "status": 409,
+          "error_code": "CART_EMPTY",
+          "stored_literally": false,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "triage_verification_failures": [],
+  "missing_reports": [],
+  "reports": {
+    "zap-full-buyer.json": {
+      "alerts": [
+        {
+          "risk": "Medium",
+          "confidence": "2",
+          "plugin": "20012",
+          "alert": "Anti-CSRF Tokens Check",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "confidence": "3",
+          "plugin": "40040",
+          "alert": "CORS Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "confidence": "3",
+          "plugin": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Medium",
+          "confidence": "2",
+          "plugin": "10098",
+          "alert": "Cross-Domain Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "confidence": "2",
+          "plugin": "10106",
+          "alert": "HTTP Only Site",
+          "instances": 1
+        },
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "10063",
+          "alert": "Permissions Policy Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "1",
+          "plugin": "90027",
+          "alert": "Cookie Slack Detector",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 9
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10049",
+          "alert": "Storable and Cacheable Content",
+          "instances": 2
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10104",
+          "alert": "User Agent Fuzzer",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "1",
+          "plugin": "10031",
+          "alert": "User Controllable HTML Element Attribute (Potential XSS)",
+          "instances": 11
+        }
+      ]
+    },
+    "zap-full-admin.json": {
+      "alerts": [
+        {
+          "risk": "High",
+          "confidence": "1",
+          "plugin": "6",
+          "alert": "Path Traversal",
+          "instances": 1
+        },
+        {
+          "risk": "Medium",
+          "confidence": "3",
+          "plugin": "40040",
+          "alert": "CORS Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "confidence": "3",
+          "plugin": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Medium",
+          "confidence": "2",
+          "plugin": "10098",
+          "alert": "Cross-Domain Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "confidence": "2",
+          "plugin": "10106",
+          "alert": "HTTP Only Site",
+          "instances": 1
+        },
+        {
+          "risk": "Low",
+          "confidence": "1",
+          "plugin": "90027",
+          "alert": "Cookie Slack Detector",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "10063",
+          "alert": "Permissions Policy Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10024",
+          "alert": "Information Disclosure - Sensitive Information in URL",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 8
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10049",
+          "alert": "Storable and Cacheable Content",
+          "instances": 2
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10104",
+          "alert": "User Agent Fuzzer",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "1",
+          "plugin": "10031",
+          "alert": "User Controllable HTML Element Attribute (Potential XSS)",
+          "instances": 8
+        }
+      ]
+    },
+    "zap-api-buyer.json": {
+      "alerts": [
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "3",
+          "plugin": "100001",
+          "alert": "Unexpected Content-Type was returned",
+          "instances": 11
+        },
+        {
+          "risk": "Informational",
+          "confidence": "3",
+          "plugin": "100000",
+          "alert": "A Client Error response code was returned by the server",
+          "instances": 54
+        },
+        {
+          "risk": "Informational",
+          "confidence": "3",
+          "plugin": "10111",
+          "alert": "Authentication Request Identified",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 3
+        }
+      ]
+    },
+    "zap-api-admin.json": {
+      "alerts": [
+        {
+          "risk": "Low",
+          "confidence": "2",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "confidence": "3",
+          "plugin": "100001",
+          "alert": "Unexpected Content-Type was returned",
+          "instances": 11
+        },
+        {
+          "risk": "Informational",
+          "confidence": "3",
+          "plugin": "100000",
+          "alert": "A Client Error response code was returned by the server",
+          "instances": 44
+        },
+        {
+          "risk": "Informational",
+          "confidence": "3",
+          "plugin": "10111",
+          "alert": "Authentication Request Identified",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "confidence": "2",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 3
+        }
+      ]
+    }
+  }
+}

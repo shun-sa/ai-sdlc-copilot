@@ -1,0 +1,518 @@
+{
+  "plan": "reports/integration-test/integration-test-plan.json",
+  "execution_round": 1,
+  "working_directory": "app",
+  "command_timeout_seconds": 1800,
+  "environment": {
+    "DJANGO_SETTINGS_MODULE": "config.settings_test",
+    "PYTEST_ADDOPTS": "--junit-prefix=app",
+    "PYTHONUTF8": "1",
+    "POSTGRES_HOST": "127.0.0.1",
+    "POSTGRES_PORT": "15432",
+    "MC_STACK_BASE_URL": "http://127.0.0.1:18080",
+    "MC_STACK_COMPOSE_ARGS": "[\"-f\", \"C:/Users/shuns/Desktop/project/ai-sdlc-copilot/compose.yaml\", \"-f\", \"C:/Users/shuns/AppData/Local/Temp/mc-it-3ab6e572/stack-override.yaml\", \"--env-file\", \"C:/Users/shuns/AppData/Local/Temp/mc-it-3ab6e572/.env\", \"-p\", \"mc-it-3ab6e572\"]"
+  },
+  "case_nodes": {
+    "IT-001": [
+      "accounts/tests/integration/test_account_integration.py::test_register_api_creates_buyer_then_login_and_me_use_normalized_email"
+    ],
+    "IT-002": [
+      "accounts/tests/integration/test_account_integration.py::test_register_api_reports_all_invalid_fields_and_checks_input_before_duplicate"
+    ],
+    "IT-003": [
+      "accounts/tests/integration/test_account_integration.py::test_register_screen_redirects_to_login_and_new_buyer_can_log_in_on_screen"
+    ],
+    "IT-004": [
+      "accounts/tests/integration/test_account_integration.py::test_login_api_issues_24h_tokens_and_records_audit_without_credentials"
+    ],
+    "IT-005": [
+      "accounts/tests/integration/test_account_integration.py::test_logout_api_invalidates_only_used_token_and_me_requires_login"
+    ],
+    "IT-006": [
+      "accounts/tests/integration/test_account_integration.py::test_simultaneous_registration_of_same_normalized_email_creates_one_user"
+    ],
+    "IT-007": [
+      "catalog/tests/integration/test_catalog_integration.py::test_category_tree_from_initial_data_is_returned_in_tree_order_with_levels",
+      "catalog/tests/integration/test_catalog_integration.py::test_category_list_is_empty_array_without_data"
+    ],
+    "IT-008": [
+      "catalog/tests/integration/test_catalog_integration.py::test_product_search_combines_category_subtree_keyword_sort_and_tax_inclusive_minimum"
+    ],
+    "IT-009": [
+      "catalog/tests/integration/test_catalog_integration.py::test_product_search_paging_and_reports_every_invalid_condition"
+    ],
+    "IT-010": [
+      "catalog/tests/integration/test_catalog_integration.py::test_product_detail_lists_skus_by_sku_without_supplier_and_hides_unavailable_products"
+    ],
+    "IT-011": [
+      "catalog/tests/integration/test_catalog_integration.py::test_visitor_buyer_and_admin_receive_identical_catalog_results"
+    ],
+    "IT-012": [
+      "catalog/tests/integration/test_catalog_integration.py::test_admin_sku_list_includes_unpublished_and_applies_all_filters"
+    ],
+    "IT-013": [
+      "catalog/tests/integration/test_catalog_integration.py::test_admin_sku_list_rejects_buyer_and_visitor_on_api_and_screen"
+    ],
+    "IT-014": [
+      "cart/tests/integration/test_cart_integration.py::test_cart_inquiry_creates_exactly_one_empty_active_cart"
+    ],
+    "IT-015": [
+      "cart/tests/integration/test_cart_integration.py::test_add_item_merges_quantity_and_enforces_limit_stock_and_visibility_rules"
+    ],
+    "IT-016": [
+      "cart/tests/integration/test_cart_integration.py::test_change_quantity_recalculates_and_rejects_limit_stock_and_foreign_items"
+    ],
+    "IT-017": [
+      "cart/tests/integration/test_cart_integration.py::test_delete_items_recalculates_and_keeps_coupon_with_zero_amounts_when_cart_empties"
+    ],
+    "IT-018": [
+      "cart/tests/integration/test_cart_integration.py::test_coupon_apply_and_remove_follow_validity_minimum_and_single_coupon_rules"
+    ],
+    "IT-019": [
+      "cart/tests/integration/test_cart_integration.py::test_amount_breakdown_matches_requirement_examples_and_is_fixed_on_order"
+    ],
+    "IT-020": [
+      "cart/tests/integration/test_cart_integration.py::test_simultaneous_additions_of_same_sku_never_exceed_ten"
+    ],
+    "IT-021": [
+      "orders/tests/integration/test_order_flow_integration.py::test_place_order_allocates_stock_records_order_and_starts_new_cart"
+    ],
+    "IT-022": [
+      "orders/tests/integration/test_order_flow_integration.py::test_place_order_validates_all_shipping_fields_before_cart_state"
+    ],
+    "IT-023": [
+      "orders/tests/integration/test_order_flow_integration.py::test_place_order_rechecks_availability_coupon_and_stock_and_changes_nothing_on_failure"
+    ],
+    "IT-024": [
+      "orders/tests/integration/test_order_flow_integration.py::test_failure_during_order_placement_rolls_back_everything"
+    ],
+    "IT-025": [
+      "orders/tests/integration/test_order_flow_integration.py::test_payment_approve_decline_and_retry_update_order_and_payment_records"
+    ],
+    "IT-026": [
+      "orders/tests/integration/test_order_flow_integration.py::test_payment_service_delay_connection_and_invalid_responses_are_integration_errors"
+    ],
+    "IT-027": [
+      "orders/tests/integration/test_order_flow_integration.py::test_payment_input_ownership_and_state_errors_follow_requirement_order"
+    ],
+    "IT-028": [
+      "orders/tests/integration/test_order_flow_integration.py::test_order_history_lists_own_orders_newest_first_with_paging"
+    ],
+    "IT-029": [
+      "orders/tests/integration/test_order_flow_integration.py::test_buyer_order_detail_shows_coupon_amounts_address_and_dates_without_payment_records"
+    ],
+    "IT-030": [
+      "orders/tests/integration/test_order_flow_integration.py::test_buyer_cancel_returns_stock_once_keeps_payment_and_is_reflected_in_admin_sku_list"
+    ],
+    "IT-031": [
+      "orders/tests/integration/test_order_flow_integration.py::test_admin_order_search_by_number_status_jst_date_range_and_email"
+    ],
+    "IT-032": [
+      "orders/tests/integration/test_order_flow_integration.py::test_admin_detail_ship_and_deliver_record_state_payments_and_tracking_rules"
+    ],
+    "IT-033": [
+      "orders/tests/integration/test_order_flow_integration.py::test_admin_cancel_returns_stock_and_buyer_sees_result"
+    ],
+    "IT-034": [
+      "orders/tests/integration/test_order_flow_integration.py::test_end_to_end_purchase_and_fulfilment_flow_over_web_api"
+    ],
+    "IT-035": [
+      "orders/tests/integration/test_order_flow_integration.py::test_admin_screens_list_detail_ship_deliver_and_cancel_an_order"
+    ],
+    "IT-036": [
+      "orders/tests/integration/test_concurrency_integration.py::test_two_buyers_confirming_last_unit_simultaneously_one_succeeds"
+    ],
+    "IT-037": [
+      "orders/tests/integration/test_concurrency_integration.py::test_ten_parallel_order_confirmations_never_allocate_beyond_stock_in_ten_rounds"
+    ],
+    "IT-038": [
+      "orders/tests/integration/test_concurrency_integration.py::test_double_submission_of_same_cart_creates_one_order"
+    ],
+    "IT-039": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_payments_register_one_approval"
+    ],
+    "IT-040": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_payment_and_cancel_match_a_sequential_order"
+    ],
+    "IT-041": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_buyer_cancellations_return_stock_once"
+    ],
+    "IT-042": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_shipments_by_two_admins_register_one"
+    ],
+    "IT-043": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_admin_and_buyer_cancellations_return_stock_once"
+    ],
+    "IT-044": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_admin_cancel_and_shipment_only_one_succeeds"
+    ],
+    "IT-045": [
+      "orders/tests/integration/test_concurrency_integration.py::test_simultaneous_admin_cancel_and_buyer_payment_match_a_sequential_order"
+    ],
+    "IT-046": [
+      "operations/tests/integration/test_initial_data_integration.py::test_initial_load_reports_counts_registers_master_data_and_loaded_accounts_can_log_in"
+    ],
+    "IT-047": [
+      "operations/tests/integration/test_initial_data_integration.py::test_initial_load_with_any_violation_loads_nothing_and_lists_every_violation_without_values"
+    ],
+    "IT-048": [
+      "operations/tests/integration/test_initial_data_integration.py::test_manage_py_command_line_exit_codes_and_operator_output"
+    ],
+    "IT-049": [
+      "accounts/tests/integration/test_account_integration.py::test_same_password_is_stored_as_distinct_salted_hashes_for_registration_and_initial_load"
+    ],
+    "IT-050": [
+      "accounts/tests/integration/test_account_integration.py::test_api_token_expires_exactly_24h_after_login_and_after_logout"
+    ],
+    "IT-051": [
+      "accounts/tests/integration/test_account_integration.py::test_screen_session_continues_after_29_minutes_and_redirects_to_login_after_31_minutes"
+    ],
+    "IT-052": [
+      "accounts/tests/integration/test_account_integration.py::test_wrong_password_and_unknown_email_get_identical_failure_on_api_and_screen"
+    ],
+    "IT-053": [
+      "accounts/tests/integration/test_account_integration.py::test_registration_cannot_create_admin_or_change_role_via_api_or_screen"
+    ],
+    "IT-054": [
+      "accounts/tests/integration/test_account_integration.py::test_password_policy_rejects_weak_passwords_on_registration",
+      "accounts/tests/integration/test_account_integration.py::test_password_policy_accepts_8_and_64_character_boundaries"
+    ],
+    "IT-055": [
+      "accounts/tests/integration/test_account_integration.py::test_multiple_logins_are_independent_for_api_and_screen"
+    ],
+    "IT-056": [
+      "accounts/tests/integration/test_account_integration.py::test_login_rotates_session_key_and_rejects_fixed_or_cross_channel_credentials"
+    ],
+    "IT-057": [
+      "common/tests/integration/test_security_integration.py::test_every_api_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data",
+      "common/tests/integration/test_security_integration.py::test_every_screen_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data"
+    ],
+    "IT-058": [
+      "common/tests/integration/test_security_integration.py::test_injection_strings_in_every_input_are_rejected_or_treated_as_text"
+    ],
+    "IT-059": [
+      "web/tests/integration/test_screen_integration.py::test_script_values_in_names_products_and_addresses_are_escaped_on_every_screen",
+      "web/tests/integration/test_screen_integration.py::test_screen_updates_without_token_or_from_another_origin_are_rejected_and_change_nothing"
+    ],
+    "IT-060": [
+      "common/tests/integration/test_security_integration.py::test_error_responses_for_unknown_paths_bad_requests_and_system_errors_hide_internals",
+      "common/tests/integration/test_security_integration.py::test_database_outage_returns_system_error_without_internal_information"
+    ],
+    "IT-061": [
+      "common/tests/integration/test_security_integration.py::test_owasp_measures_for_safe_methods_server_side_rules_ssrf_and_debug_information"
+    ],
+    "IT-062": [
+      "common/tests/integration/test_security_integration.py::test_personal_information_is_not_returned_to_visitors_or_other_buyers_or_sent_to_payment"
+    ],
+    "IT-063": [
+      "common/tests/integration/test_security_integration.py::test_personal_information_access_is_limited_to_owner_and_admin_and_never_logged"
+    ],
+    "IT-064": [
+      "common/tests/integration/test_logging_integration.py::test_no_log_or_operator_output_contains_passwords_tokens_or_personal_data"
+    ],
+    "IT-065": [
+      "common/tests/integration/test_logging_integration.py::test_every_log_line_is_json_and_every_access_log_has_required_fields"
+    ],
+    "IT-066": [
+      "common/tests/integration/test_logging_integration.py::test_all_log_types_log01_to_log07_are_produced_with_defined_contents"
+    ],
+    "IT-067": [
+      "common/tests/integration/test_logging_integration.py::test_payment_request_logs_are_traceable_by_request_identifier"
+    ],
+    "IT-068": [
+      "common/tests/integration/test_logging_integration.py::test_audit_log_and_status_history_record_each_operation_once_with_defined_fields"
+    ],
+    "IT-069": [
+      "common/tests/integration/test_logging_integration.py::test_audit_logs_and_status_history_are_append_only_through_all_operations"
+    ],
+    "IT-070": [
+      "operations/tests/integration/test_initial_data_integration.py::test_reset_load_after_orders_deletes_business_data_keeps_audit_and_invalidates_logins"
+    ],
+    "IT-071": [
+      "operations/tests/integration/test_initial_data_integration.py::test_failed_load_inserts_zero_rows_and_rerun_with_fixed_file_matches_definition"
+    ],
+    "IT-072": [
+      "operations/tests/integration/test_initial_data_integration.py::test_utf8_definition_keeps_japanese_characters_and_api_screens_use_jst"
+    ],
+    "IT-073": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_one_start_operation_brings_up_all_env01_components_and_the_product_list"
+    ],
+    "IT-074": [
+      "config/tests/integration/test_static_review_integration.py::test_test_support_reproduces_clock_payment_faults_and_order_failure_states"
+    ],
+    "IT-075": [
+      "config/tests/integration/test_static_review_integration.py::test_environment_specific_settings_change_without_program_changes"
+    ],
+    "IT-076": [
+      "web/tests/integration/test_browser_integration.py::test_all_screen_operations_work_in_chrome_and_edge"
+    ],
+    "IT-077": [
+      "web/tests/integration/test_browser_integration.py::test_every_screen_fits_1280_by_720_without_horizontal_scrollbar"
+    ],
+    "IT-078": [
+      "web/tests/integration/test_browser_integration.py::test_screens_render_without_script_errors_on_a_windows_11_pc_in_both_browsers"
+    ],
+    "IT-079": [
+      "web/tests/integration/test_browser_integration.py::test_keyboard_only_from_registration_to_payment_and_admin_login_to_shipment"
+    ],
+    "IT-080": [
+      "web/tests/integration/test_browser_integration.py::test_five_irreversible_operations_ask_for_confirmation_and_change_nothing_when_declined"
+    ],
+    "IT-081": [
+      "web/tests/integration/test_browser_integration.py::test_repeated_clicks_while_processing_create_one_order_and_one_payment_in_browser",
+      "web/tests/integration/test_browser_integration.py::test_concurrent_resubmission_of_screen_forms_updates_only_once"
+    ],
+    "IT-082": [
+      "web/tests/integration/test_screen_integration.py::test_jis_level3_and_level4_kanji_are_stored_and_displayed_identically"
+    ],
+    "IT-083": [
+      "web/tests/integration/test_screen_integration.py::test_multiple_input_errors_are_shown_next_to_each_field_and_inputs_are_kept"
+    ],
+    "IT-084": [
+      "web/tests/integration/test_screen_integration.py::test_every_screen_meets_machine_checkable_jis_x_8341_level_a_criteria"
+    ],
+    "IT-085": [
+      "web/tests/integration/test_screen_integration.py::test_logged_in_buyer_reaches_payment_completion_within_seven_screens"
+    ],
+    "IT-086": [
+      "web/tests/integration/test_screen_integration.py::test_prices_show_tax_inclusive_first_with_tax_exclusive_and_breakdown_shows_tax_and_total"
+    ],
+    "IT-087": [
+      "web/tests/integration/test_screen_integration.py::test_prefecture_uses_the_47_jis_x_0401_codes_on_api_and_screen"
+    ],
+    "IT-088": [
+      "web/tests/integration/test_screen_integration.py::test_business_rules_give_the_same_decision_on_screen_and_api"
+    ],
+    "IT-089": [
+      "config/tests/integration/test_static_review_integration.py::test_no_scheduled_job_requires_stopping_the_service"
+    ],
+    "IT-090": [
+      "config/tests/integration/test_static_review_integration.py::test_python_version_is_3_12_in_image_tooling_and_runtime"
+    ],
+    "IT-091": [
+      "config/tests/integration/test_static_review_integration.py::test_database_product_is_postgresql_16_in_compose_and_connected_server"
+    ],
+    "IT-092": [
+      "config/tests/integration/test_static_review_integration.py::test_runs_on_container_runtime_without_platform_or_os_specific_dependencies"
+    ],
+    "IT-093": [
+      "config/tests/integration/test_static_review_integration.py::test_timezone_and_character_encoding_settings_are_jst_and_utf8"
+    ],
+    "IT-094": [
+      "config/tests/integration/test_static_review_integration.py::test_screens_do_not_reference_external_urls_or_cdns"
+    ],
+    "IT-095": [
+      "config/tests/integration/test_static_review_integration.py::test_production_web_ap_server_is_waitress_and_django_dev_server_is_not_used"
+    ],
+    "IT-096": [
+      "config/tests/integration/test_static_review_integration.py::test_framework_versions_are_pinned_and_no_spa_framework_or_frontend_build_exists"
+    ],
+    "IT-098": [
+      "config/tests/integration/test_static_review_integration.py::test_every_dependency_has_a_known_license_that_is_not_agpl"
+    ],
+    "IT-099": [
+      "config/tests/integration/test_static_review_integration.py::test_personal_data_has_no_log_export_or_external_transmission_path"
+    ],
+    "IT-100": [
+      "config/tests/integration/test_static_review_integration.py::test_specified_commercial_transactions_notice_is_out_of_scope_by_document_and_routes"
+    ],
+    "IT-101": [
+      "config/tests/integration/test_static_review_integration.py::test_no_credit_card_input_storage_or_transmission_field_exists"
+    ],
+    "IT-102": [
+      "config/tests/integration/test_static_review_integration.py::test_initial_data_contains_no_orders_carts_payments_histories_or_audit_logs"
+    ],
+    "IT-103": [
+      "config/tests/integration/test_static_review_integration.py::test_production_settings_cannot_enable_test_states_and_default_to_secure_values"
+    ],
+    "IT-104": [
+      "config/tests/integration/test_static_review_integration.py::test_environment_setting_list_and_example_file_cover_all_variables_without_secret_values"
+    ],
+    "IT-105": [
+      "config/tests/integration/test_static_review_integration.py::test_env01_build_and_start_procedure_is_documented_consistently_with_compose"
+    ],
+    "IT-106": [
+      "config/tests/integration/test_static_review_integration.py::test_capacity_can_be_increased_without_program_changes_or_losing_user_state"
+    ],
+    "IT-107": [
+      "config/tests/integration/test_static_review_integration.py::test_payment_integration_can_be_replaced_without_changing_order_stock_pricing_or_state_logic"
+    ],
+    "IT-108": [
+      "config/tests/integration/test_static_review_integration.py::test_passwords_are_only_stored_through_one_way_salted_hashing"
+    ],
+    "IT-109": [
+      "config/tests/integration/test_static_review_integration.py::test_application_code_logs_only_through_the_allow_listed_json_logger"
+    ],
+    "IT-110": [
+      "config/tests/integration/test_static_review_integration.py::test_repository_and_history_contain_no_secret_values"
+    ],
+    "IT-111": [
+      "config/tests/integration/test_static_review_integration.py::test_api_login_state_values_are_generated_from_a_csprng_with_at_least_128_bits"
+    ],
+    "IT-113": [
+      "config/tests/integration/test_static_review_integration.py::test_initial_data_load_cannot_be_started_from_screens_or_web_api"
+    ],
+    "IT-114": [
+      "config/tests/integration/test_static_review_integration.py::test_no_code_updates_or_deletes_audit_logs_or_status_history_except_reset_deletion"
+    ],
+    "IT-115": [
+      "config/tests/integration/test_static_review_integration.py::test_verification_data_is_fictional_and_no_production_data_restore_is_provided"
+    ],
+    "IT-116": [
+      "config/tests/integration/test_static_review_integration.py::test_published_ports_are_bound_to_loopback_and_database_is_reached_internally"
+    ],
+    "IT-117": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_http_probes_against_waitress_never_disclose_internal_information",
+      "common/tests/integration/test_http_dynamic_integration.py::test_stopping_the_env01_database_returns_system_errors_without_internal_information"
+    ],
+    "IT-118": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_injection_payloads_sent_over_http_cause_no_database_error_or_header_injection"
+    ],
+    "IT-119": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_stored_scripts_do_not_run_in_a_real_browser_and_cross_site_posts_are_rejected"
+    ],
+    "IT-120": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_session_cookie_is_http_only_rotated_at_login_and_unreadable_from_scripts"
+    ],
+    "IT-121": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_dynamic_probe_for_vul_01_to_vul_13_over_http"
+    ],
+    "IT-GF-035": [
+      "config/tests/integration/test_static_review_integration.py::test_runs_on_container_runtime_without_platform_or_os_specific_dependencies"
+    ],
+    "IT-GF-036": [
+      "common/tests/integration/test_security_integration.py::test_every_api_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data",
+      "common/tests/integration/test_security_integration.py::test_injection_strings_in_every_input_are_rejected_or_treated_as_text",
+      "web/tests/integration/test_screen_integration.py::test_screen_updates_without_token_or_from_another_origin_are_rejected_and_change_nothing",
+      "common/tests/integration/test_security_integration.py::test_error_responses_for_unknown_paths_bad_requests_and_system_errors_hide_internals",
+      "common/tests/integration/test_security_integration.py::test_owasp_measures_for_safe_methods_server_side_rules_ssrf_and_debug_information"
+    ],
+    "IT-GF-037": [
+      "common/tests/integration/test_http_dynamic_integration.py::test_dynamic_probe_for_vul_01_to_vul_13_over_http"
+    ],
+    "IT-GF-038": [
+      "web/tests/integration/test_screen_integration.py::test_every_screen_meets_machine_checkable_jis_x_8341_level_a_criteria",
+      "web/tests/integration/test_browser_integration.py::test_keyboard_only_from_registration_to_payment_and_admin_login_to_shipment"
+    ],
+    "IT-GF-039": [
+      "accounts/tests/integration/test_account_integration.py::test_logout_api_invalidates_only_used_token_and_me_requires_login",
+      "accounts/tests/integration/test_account_integration.py::test_register_api_creates_buyer_then_login_and_me_use_normalized_email"
+    ],
+    "IT-GF-040": [
+      "cart/tests/integration/test_cart_integration.py::test_coupon_apply_and_remove_follow_validity_minimum_and_single_coupon_rules"
+    ]
+  },
+  "case_checks": {
+    "IT-097": [
+      [
+        "ruff",
+        "check",
+        "."
+      ]
+    ],
+    "IT-112": [
+      [
+        "python",
+        "config/tests/integration/dependency_audit.py"
+      ]
+    ],
+    "IT-122": [
+      [
+        "python",
+        "common/tests/integration/dast_prepare.py"
+      ],
+      [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "mc-it-3ab6e572_default",
+        "-v",
+        "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+        "zaproxy/zap-stable",
+        "zap-full-scan.py",
+        "-t",
+        "http://app:8000/",
+        "-m",
+        "2",
+        "-J",
+        "zap-full-buyer.json",
+        "-I",
+        "-T",
+        "8",
+        "-z",
+        "-configfile /zap/wrk/zap-buyer.prop"
+      ],
+      [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "mc-it-3ab6e572_default",
+        "-v",
+        "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+        "zaproxy/zap-stable",
+        "zap-full-scan.py",
+        "-t",
+        "http://app:8000/admin/orders",
+        "-m",
+        "1",
+        "-J",
+        "zap-full-admin.json",
+        "-I",
+        "-T",
+        "5",
+        "-z",
+        "-configfile /zap/wrk/zap-admin.prop"
+      ],
+      [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "mc-it-3ab6e572_default",
+        "-v",
+        "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+        "zaproxy/zap-stable",
+        "zap-api-scan.py",
+        "-t",
+        "/zap/wrk/openapi-buyer.json",
+        "-f",
+        "openapi",
+        "-J",
+        "zap-api-buyer.json",
+        "-I",
+        "-T",
+        "5",
+        "-z",
+        "-configfile /zap/wrk/zap-buyer.prop"
+      ],
+      [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "mc-it-3ab6e572_default",
+        "-v",
+        "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+        "zaproxy/zap-stable",
+        "zap-api-scan.py",
+        "-t",
+        "/zap/wrk/openapi-admin.json",
+        "-f",
+        "openapi",
+        "-J",
+        "zap-api-admin.json",
+        "-I",
+        "-T",
+        "5",
+        "-z",
+        "-configfile /zap/wrk/zap-admin.prop"
+      ],
+      [
+        "python",
+        "common/tests/integration/dast_gate.py"
+      ]
+    ]
+  }
+}

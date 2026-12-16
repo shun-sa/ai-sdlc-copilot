@@ -1,0 +1,879 @@
+{
+  "schema_version": 1,
+  "agent": "Security Review Agent",
+  "parent": "SDLC Orchestrator",
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "generated_at": "2026-12-17T02:08:00+09:00",
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "review_round": "SDLC 全体の最終セキュリティレビュー（audit_scope=FULL）。過去の Phase 単位の PASS（INTEGRATION_TEST Scope、2026-12-17T01:58）は流用せず、要件・Steering・設計・ADDR・Production Code・単体試験・結合試験・証跡を本監査で独立に再確認した。Issue ID は前回から継続管理し、本 Report で上書きする。",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "execution_scope_note": "docs/requirements/test-execution-scope.json（FUNCTIONAL_STATIC_20261215）を参照。結合試験は計画242件のうち実施対象143件・除外99件、単体試験は計画465件のうち実施対象456件・除外9件。全計画 PASS 率は結合 59.09%・単体 98.06%、実施対象 PASS 率はともに 100.0%。除外は運用時の測定・将来の本番確認・該当なしの観点だけで、静的・機能・動的のセキュリティ確認を除外していない。完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成を意味しない（NFR-SC-02・NFR-SC-20・NFR-SC-26 の本番での確認、NFR-SC-19 の ENV-02 での確認は EXCLUDED（実行なし））。",
+  "source_baseline_sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+  "source_baseline": {
+    "path": "reports/addr/implementation-handoff.json",
+    "note": "実装引渡し Gate の SHA-256（2026-12-16 13:35 以降不変）。design_manifest_sha256・design_gate_sha256・ADDR-017 の SHA-256 は現ファイルと一致。docs/addr の ADDR-001〜015・017 は全件 status ACTIVE（Gate 済み）、2026-12-16 13:33 以降不変。"
+  },
+  "previous_review": {
+    "path": "reports/security-review/security-review-report.json",
+    "audit_scope": "INTEGRATION_TEST",
+    "generated_at": "2026-12-17T01:58:00+09:00",
+    "status": "PASS",
+    "sha256_before_overwrite": "f86f10c77f7afe9559c937586df288120dab2a465214afa70088afa4e2386e03",
+    "markdown_sha256_before_overwrite": "01dc29a7f438c457a9eeb75e327f40be6710d4093c5cce1ce346ea419a7e9e85",
+    "reused_as_pass": false,
+    "note": "前回の指摘（11件）を読み込み、ID を継続管理した。前回の PASS 判定は流用していない。"
+  },
+  "artifacts_reviewed": {
+    "requirements": [
+      "docs/requirements/non_functional_requirements.md（8章 NFR-SC-01〜29、8.2 VUL-01〜13、6.3 LOG-01〜07）sha256 ba2a98d6…",
+      "docs/requirements/data_requirements.md（データ分類 CLS-01〜04、D-01-02・DQ-01）sha256 9feafa17…",
+      "docs/requirements/test-execution-scope.json（NFR-SC 29件の区分）",
+      "inputs/minicommerce/provided-project-constraints.md（2.3.1 Security・2.3.2 Data・2.4・2.5）sha256 f821ccb2…"
+    ],
+    "steering": [
+      ".github/project-context/project-ai-steering.md（Authentication / Authorization、Network / Secret Handling、Repository）sha256 ba652169…"
+    ],
+    "architecture": [
+      "docs/architecture/db-logical-design.md（13章 Security / Privacy）",
+      "docs/architecture/implementation-task-list.md",
+      "docs/architecture/files/FILE-001.md",
+      "reports/architecture/design-manifest.json（sha256 fed584d6…）"
+    ],
+    "addr": [
+      "docs/addr/ADDR-001〜ADDR-015・ADDR-017（全件 ACTIVE、Gate 済み）",
+      "reports/addr/implementation-handoff.json"
+    ],
+    "production": {
+      "files": 110,
+      "aggregate_sha256": "c93c7a212b884f7bdf1bbd0c9b56ec4df2974dc79b8810626384521abd1e90a8",
+      "note": "app/ の試験・マイグレーション・キャッシュ以外（settings.py・settings_test.py・serve.py・accounts・common・web・orders・cart・catalog・payments・operations・templates・static・seed）と compose.yaml・Dockerfile・requirements*.txt・.env.example・.gitignore・README.md。前回監査記録の5ファイルの SHA-256 は一致（不変）",
+      "sha256": {
+        ".env.example": "b33177f6ba95b549b404d8272a933bb77cb4f001e680db3b993d9c5877e45b8b",
+        "README.md": "e13b147df22aaaaf0eccfb5c9705da407bcee48a509aa47967b1555985515a8a",
+        "compose.yaml": "71c5c34d5ddf3c7cf63ae41a6315ff834aa0eaa1699045e195c8a3463600dea2",
+        "app/config/settings.py": "f74d2fca320b91edf855a51fedb35de706dcae892600745595ce8ffd8055badc",
+        ".gitignore": "13277ee1f3c184be5a8bb4b8fc32ebcd9e60876e9ae97620baf4fac0031b281d",
+        "app/Dockerfile": "8dddbca96c96b3ee538ce2cfcb81a3a30db517f3be491bb192708d97fcf03d10",
+        "app/requirements.txt": "d9a22f786e6314f4238d50384910c41c5c916da2fb5c9fb105307402ecfebcc4"
+      }
+    },
+    "test_code": {
+      "files": 65,
+      "aggregate_sha256": "6e3de4bc9dc634724e2792cf30620ec4432b55f78371ea6c60dacc6f2af0ca07",
+      "note": "app/**/tests/（unit・integration）。DAST の判定スクリプト7ファイルの SHA-256 は前回と一致"
+    },
+    "unit_test_reports": {
+      "reports/unit-test/unit-test-evidence.json": "58a5e95d68e63249711a8704d01868c4cb2cd95c11c059e23537057622e29c49",
+      "reports/unit-test/validation-result.json": "a8dfafef2676a939412293a285e9d9f32afd17d5a41e25809653ef7b779b09c1",
+      "reports/unit-test/scoped-execution.json": "76976bc8b21743a88ce444cba6dd653f4e23475ddf2b9ad7d995a4b4efce7e04"
+    },
+    "integration_test_reports": {
+      "reports/integration-test/integration-test-plan.json": "bf857fd5f78992065986b608a7bfa2a70f51dda365a943b6275fd0be23342bc2",
+      "reports/integration-test/integration-test-evidence.json": "953561ef6ea1ad65b144d65204ef6ce107f347f655b80c6bb16448283611a864",
+      "reports/integration-test/scoped-execution.json": "5a44f28407c25fc1b88038e1fa9f184c30dc977b1d2c0a97153bc6b0e828ddab",
+      "reports/integration-test/validation-result.json": "aca55e80e0639ba7bcd7aeae1ee5f7a45d9b2c63b2506edb81fb7f0d6302874f",
+      "reports/integration-test/dast/dast-summary.json": "a917c33968385f1d13fa6cd0be02b4d2bd54f2100e13e0a4dda6023a02a20c1f",
+      "reports/integration-test/dast/dast-supplement-api-summary.json": "e8575f5b6192ada00fc694ce56bc84e3aff44e963e860db458c9220c68ca36ae",
+      "reports/integration-test/dependency-audit.json": "cdac8c7ad16646dfdc8dfc08003c26014acbe2bda7465ce6c6a5c4009360230a"
+    }
+  },
+  "change_detection": {
+    "since_previous_review": "前回（INTEGRATION_TEST、01:58）以降の更新は reports/（experiments・loop-control・各 validation-result 等）だけ。app/ の Production Code・試験コード、docs/requirements、docs/addr、docs/architecture、compose.yaml、.env.example、.gitignore、README.md は不変",
+    "unit_rerun": "reports/unit-test/round-3/unit-exec-6（2026-12-17 01:34）で 456/456 PASS を再確認",
+    "env_file": ".env（Git 管理外、最終更新 2026-12-16 23:40）は削除・変更・値の出力をしていない（照合のみ）"
+  },
+  "deterministic_validation": {
+    "unit_validation_result": {
+      "path": "reports/unit-test/validation-result.json",
+      "status": "PASS",
+      "execution_target": "456/456 PASS、除外9"
+    },
+    "integration_validation_result": {
+      "path": "reports/integration-test/validation-result.json",
+      "status": "PASS",
+      "execution_target": "143/143 PASS、除外99"
+    },
+    "runner_evidence_identity": "integration-test-evidence.json と unit-test-evidence.json の execution_scope は現在の scope と一致し、execution_summary は scoped-execution.json と一致（本監査で照合）",
+    "secret_value_search": {
+      "method": ".env の秘密情報3項目の値をバイト列で照合（値は表示・記録しない）",
+      "working_tree_files_scanned": 1387,
+      "working_tree_hits": 0,
+      "git_tracked_files": 182,
+      "git_tracked_hits": 0,
+      "git_history_commits_hit": 0,
+      "temp_files_scanned_since_20261216": 9330,
+      "temp_hits": 0
+    },
+    "generic_secret_pattern_search": {
+      "patterns": "秘密鍵の PEM 見出し・AWS アクセスキー ID・GitHub/Slack トークン・django-insecure・秘密鍵/DB パスワード/API キーへの代入",
+      "production_hits": 0,
+      "note": "代入の形の一致は .github/skills/security-review/scripts/test_validate_security_review.py（検証器の自己試験の架空値）だけ"
+    },
+    "login_state_value_search": {
+      "method": "reports/ 773ファイルと app の .pyc で、セッション Cookie・Bearer・csrftoken の値の形（24〜32文字）を検索し、同一文字の繰返し（架空値）を除外",
+      "real_looking_hits": 0,
+      "zap_prop_files_in_repository": 0,
+      "zap_prop_files_in_temp": 0
+    },
+    "dast_independent_check": "zap-*.json 8件の riskcode 3 以上は zap-full-admin.json の DAST-FP-01（Path Traversal 誤検知、triage_verifications で verified）1件だけ。未対処0件。dast-supplement-api-summary.json の ADDR-008 24操作はすべて要求あり・5xx なし、ログインを要する操作は 2xx",
+    "dependency_audit": "OSV 照合19パッケージ、blocking 0件（CVSS 7.0 以上なし）",
+    "security_review_validator": "python .github/skills/security-review/scripts/validate_security_review.py（結果は reports/security-review/validation-result.json）",
+    "experiment_recorder": "指示により実行していない"
+  },
+  "focus_checks": [
+    {
+      "check": "Authentication",
+      "result": "PASS",
+      "evidence": "BearerTokenAuthentication（形式不正・未発行・識別印なし・画面ログインの認証キーあり・期限到達・利用者不在をすべて理由を区別しない 401）、画面は django.contrib.auth.login() でセッションキー再生成、無操作30分（ScreenInactivityMiddleware）、ログイン失敗はメールアドレス・パスワードのどちらが誤りかを区別せず、照合時間も揃える。"
+    },
+    {
+      "check": "Authorization",
+      "result": "PASS",
+      "evidence": "全 API・全画面でサーバー側の①認証→②権限→所有者の判定。管理者は購入機能を利用不可、購入者は自分の注文・カートだけ（他は NOT_FOUND で存在を明かさない）。利用者区分の変更手段なし、会員登録は常に購入者（NFR-SC-15）。"
+    },
+    {
+      "check": "Secret 管理（作業ツリー・Git 管理対象・reports/・証跡）",
+      "result": "PASS",
+      "evidence": "deterministic_validation.secret_value_search・generic_secret_pattern_search・login_state_value_search を参照。実値0件。"
+    },
+    {
+      "check": "Input Validation / Injection",
+      "result": "PASS",
+      "evidence": "サーバー側検証、ORM のパラメーター化、固定の生 SQL だけ、コマンド・パス・テンプレートへの外部入力なし、自動エスケープと CSRF、戻り先の制限。"
+    },
+    {
+      "check": "Data Protection",
+      "result": "PASS",
+      "evidence": "データ分類（CLS-01〜04）と論理DB設計13章のアクセス要件が API・画面の返却項目と一致。ログは許可項目だけ。検証データは架空値。"
+    },
+    {
+      "check": "Error / Logging",
+      "result": "PASS",
+      "evidence": "内部情報なしのエラー応答、LOG-02 は型名と発生箇所だけ、Django 標準のログ出力を無効化、要求識別子の形式制限。"
+    },
+    {
+      "check": "Dependency / Configuration",
+      "result": "PASS",
+      "evidence": "本番安全側の既定値、秘密情報は必須・既定なし、試験支援は pytest 設定だけ、127.0.0.1 公開、非 root、依存の重大な脆弱性0件。"
+    },
+    {
+      "check": "Security Test Coverage",
+      "result": "PASS",
+      "evidence": "NFR-SC の実施対象ケースはすべて PASS。除外は運用時の測定・本番確認・該当なしだけ。"
+    },
+    {
+      "check": "工程間の Security 整合",
+      "result": "PASS",
+      "evidence": "要件→Steering→設計→ADDR→実装→単体→結合で意味の変質なし。"
+    },
+    {
+      "check": "SR-IMPL-004 の重大性の再評価",
+      "result": "OPEN（LOW を維持、REQUIREMENTS）",
+      "evidence": "要件の記述は不変。下流は安全側（A〜Z だけを小文字化）で一貫し、認証の境界への実害なし。"
+    },
+    {
+      "check": "SR-IT-003 の重大性の再評価",
+      "result": "OPEN（LOW を維持、INTEGRATION_TEST）",
+      "evidence": "判定スクリプトは不変。round 9 の到達・認証は本監査で独立に確認し、今回の結果は有効。欠落は再実行時の検出力に限られる。"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "authentication-authorization",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件（NFR-SC-12・03・08・09・15・18・19、受領指定 2.3.1）→ ADDR-001（Bearer は Django 標準セッションの API 専用レコード、32文字の乱数、24時間、当該トークンだけの失効、画面セッションを Bearer として受け付けない）・ADDR-002（画面セッション、ログイン時のセッションキー再生成、無操作30分、HttpOnly、本番 Secure）・ADDR-007 → 実装を本監査で独立に確認：DEFAULT_AUTHENTICATION_CLASSES は BearerTokenAuthentication だけ、DEFAULT_PERMISSION_CLASSES は空だが全 ApiView の認証要の操作が require_user（①認証→②権限）を呼び、認証不要は FR-001・FR-002・FR-010〜012 の5ビューだけ（authentication_classes=[]）。画面は全ビューが screen(login=True, roles=...) で、カート・注文確定・支払は購入者のみ、管理画面は管理者のみ（受領指定『admin は購入機能を利用できない』と一致）。所有者の判定は orders.services（user_id／owner_id での絞込み）・cart.services（本人の利用中カート）でサーバー側に置き、他の購入者の対象は NOT_FOUND。ログインは django.contrib.auth.login() で固定化を防ぎ、tokens.resolve は形式・識別印・認証キーの不在・期限を判定。試験：単体 NFR-SC-03 15件・08 12件・09 4件・12 4件・15 4件・18 3件・19 7件 PASS、結合 IT（全 API・全画面への未ログイン 401／権限なし 403／他の購入者 404 とデータ不変、要件から導出した期待値）PASS。NFR-SC-19 の ENV-02 での暗号化通信に関する確認（IT-EX-063）は運用時の測定として EXCLUDED（実行なし）。"
+    },
+    {
+      "criterion": "cross-phase-security-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件（NFR-SC-01〜29、データ分類 CLS-01〜04、受領指定 inputs/minicommerce/provided-project-constraints.md 2.3）→ Steering（project-ai-steering.md：追加の認証基盤なし、.env はリポジトリ外、.env.example は実値なし）→ 設計（db-logical-design.md 13章：パスワードは参照不可、個人情報は本人と管理者、仕入先・決済記録は管理者のみ、購入者の利用者区分・登録日時は管理者へ提供しない）→ ADDR-001〜015・017（全件 ACTIVE、implementation-handoff.json SHA-256 67b402b1… 不変、design-manifest・design-gate・ADDR-017 のハッシュ一致）→ Production Code（admin_order_payload の購入者項目は user_id・email・name だけ、仕入先は管理者 API だけ、利用者表現にパスワードを含めない）→ 単体試験 456/456 → 結合試験 143/143 で、認証・認可の境界、エラー時の内部情報の非表示、ログの禁止項目、秘密情報の扱いの意味が一貫。矛盾なし。SR-IMPL-004（要件の『英字』の範囲の未明記）は下流が安全側で一貫しており矛盾ではない。"
+    },
+    {
+      "criterion": "data-protection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "CLS-04（パスワード）は Django 既定のソルト付き一方向ハッシュ（set_password、AUTH_PASSWORD_VALIDATORS は accounts.services で判定、ハッシャー既定不変）で、応答・ログに出さない。CLS-03（メールアドレス・氏名・配送先）は本人と管理者だけに返却（NFR-SC-24、結合 IT 2件・単体8件 PASS）。CLS-02（仕入先・決済記録）は管理者 API・画面だけ。jsonlog は許可項目だけの専用関数で、アクセスログの path はクエリ文字列を除き、LOG-02 は例外の型名と発生箇所だけ（NFR-SC-06：単体12件・結合3件 PASS）。決済要求は注文番号・金額・通貨・模擬決済指示だけ。検証データは @example.com の架空値で、seed の固定パスワードは README で ENV-01 専用・本番不使用と明記（NFR-SC-25 結合 PASS）。reports/ 773ファイルに実在のログイン状態（セッション Cookie・Bearer・csrftoken）の値0件（一致したのは単体試験の同一文字32文字の架空値だけ）、zap-*.prop はリポジトリ・%TEMP% に0件。"
+    },
+    {
+      "criterion": "dependency-configuration",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "settings.py は秘密情報（DJANGO_SECRET_KEY・POSTGRES_*）を必須・既定値なしとし、DEBUG=false・SECURE_COOKIES=true・TEST_SUPPORT_ENABLED=false・INITIAL_DATA_RESET_ALLOWED=false・SECURE_SSL_REDIRECT=true・HSTS 1年を本番安全側の既定値とする（ADDR-013・017）。TRUSTED_PROXY は IP アドレス1つだけ（* は設定エラー）。試験支援（common.testsupport）は TEST_SUPPORT_ENABLED が真のときだけ同一プロセスの Python API から設定でき、HTTP の設定口なし。真にするのは settings_test.py だけ。django.contrib.admin・DRF のブラウザ表示 API なし、X_FRAME_OPTIONS=DENY、nosniff、CSRF/セッション Cookie HttpOnly、waitress の ident 空・expose_tracebacks 無効。compose.yaml は db・app のポートを 127.0.0.1 にだけ公開（ENV-01 のリポジトリのマウントは試験 Runner 用で ENV-01 専用）。Dockerfile は INSTALL_DEV=false 既定・非 root 実行。依存監査（IT-112、OSV、19パッケージ）で CVSS 7.0 以上0件（pytest 8.4.2 の 6.8 は閾値未満で開発用依存のみ）。ZAP の中以下の指摘（CSP 未設定・HTTP のみ・静的ファイルの Access-Control-Allow-Origin: * は /static/web/ の公開資産だけ）は要件の閾値（高以上0件）未満で新しい要求を求めない。"
+    },
+    {
+      "criterion": "error-logging",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "common.api.exception_handler は全エラーを受領指定の形式へ変換し、想定外の例外は INTERNAL_ERROR（500）と LOG-02（型名・発生箇所だけ）にする。handler400/403/404/500・CSRF 失敗も /api は JSON、画面は SCR-901 で内部情報なし。django.request・django.security・django.db.backends の標準出力は無効化し、共通ミドルウェアが許可項目だけを出す。X-Request-ID は [A-Za-z0-9._-]{1,64} の完全一致だけ引き継ぐ（ログ注入なし）。認証失敗は理由を区別しない 401、ログイン失敗は監査ログ（NFR-SC-22：単体21件・結合2件 PASS）。NFR-SC-10 の単体17件・結合8件 PASS、DAST の診断期間全体で 5xx 0件・LOG-02 0件（IT-GF-049・IT-GF-055）。"
+    },
+    {
+      "criterion": "input-validation-injection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "全外部入力（Web API の本文・クエリ、画面フォーム、初期データ一括投入）を services でサーバー側検証（型・桁数・値域・形式）し、画面の forms.js は補助だけ。DB へは Django ORM のパラメーター化だけで、生 SQL は固定文（pg_advisory_xact_lock・nextval のパラメーター渡し、_delete_all のモデル定義由来の表名を quote_name）に限られ外部入力を連結しない。subprocess・eval・pickle・ファイルパスへの外部入力の利用は Production Code に0件。テンプレートは自動エスケープ（|safe・mark_safe・autoescape off なし）、全 POST フォームに csrf_token。戻り先は safe_return_path で自サイトの相対パスだけ（オープンリダイレクト防止）。試験：NFR-SC-04 単体36件・結合10件、NFR-SC-05 単体8件・結合2件 PASS。DAST の高以上は DAST-FP-01（sku 検索項目への Path Traversal の誤検知。ファイルを扱わない検索項目で、8値の検証要求でファイル内容なしを毎回確認）だけ。"
+    },
+    {
+      "criterion": "secret-credentials",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "本監査で .env（Git 管理外、.gitignore の .env・.env.* で除外、!.env.example）の秘密情報3項目の値を作業ツリー1,387ファイル・Git 管理対象182ファイル・Git の全履歴・%TEMP% 9,330ファイルと照合し0件（値は表示・記録せず、.env は削除・変更していない）。秘密鍵・AWS キー・GitHub トークン等の一般的な形の検出も Production Code・証跡で0件（一致は Security Review 検証器の自己試験の架空値と単体試験の同一文字の架空値だけ）。.env.example の秘密情報3項目は空欄。settings_test.py の秘密鍵は実行時に secrets で生成。_TIMING_DUMMY_PASSWORD は照合時間を揃える固定の非秘密値で認証に使えない。旧一時スタックの一時 .env は削除済み。NFR-SC-07 の結合 IT 3件（IT-GF-053 ほか）PASS。"
+    },
+    {
+      "criterion": "security-test-coverage",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "認証失敗・未ログイン・権限なし・他の購入者のデータ・不正入力・SQL/OS コマンドインジェクション・XSS・CSRF・内部情報の非表示・ログの禁止項目・秘密情報の非露出・依存ライブラリ・動的診断の各観点に、要件・ADDR から導出した期待値の試験があり、単体 456/456・結合 143/143 PASS（全計画 PASS 率：単体 98.06%・結合 59.09%、実施対象 PASS 率 100%、除外：単体9・結合99）。NFR-SC 関連の除外は NFR-SC-02・20・26 の本番での測定、NFR-SC-19 の ENV-02 確認（IT-EX-063）、NFR-SC-29 の運用時の測定、該当なし（NFR-SC-13・14・17・27・28）だけで、分類名による一括除外なし。DAST の判定がログイン状態の到達を自ら確かめない点は SR-IT-003（LOW、advisory）として継続し、今回の結果は本監査の独立照合で有効と確認。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "SR-IMPL-005",
+      "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/api.py（exception_handler）＋ app/requirements.txt（djangorestframework==3.18.3）",
+      "affected_artifacts": [
+        "app/common/api.py（exception_handler：RequestDataTooBig を扱う分岐がない）",
+        "app/requirements.txt（djangorestframework 3.16.1→3.18.3）",
+        "JSON 本文を受ける全 Web API（認証なしで到達できる POST /api/auth/login・POST /api/auth/register を含む）",
+        "reports/integration-test/integration-test-plan.json（上限を超える要求本文のケースがない）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-10",
+        "NFR-SC-04",
+        "LOG-02",
+        "MON-04",
+        "MON-06",
+        "VUL-11",
+        "VUL-13"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010",
+        "ADDR-017"
+      ],
+      "description": "DRF 3.18.3 は JSONParser で読む本文を request.body 経由に変えたため、Django の DATA_UPLOAD_MAX_MEMORY_SIZE（既定 2.5MiB）を超える JSON 本文で django.core.exceptions.RequestDataTooBig が出る。common.api.exception_handler にはこの例外の分岐がないため、利用者が原因の要求なのにシステムエラーとして扱われ、500 INTERNAL_ERROR を返し、LOG-02（error_kind=system_error、exception_type=RequestDataTooBig）を1件出力する。3.16.1 では同じ要求が普通に処理され（ログインでは 401 INVALID_CREDENTIALS）、エラーログは出なかったので、今回の依存更新で入った挙動の変化（退行）である。画面（Django のフォーム）は 3.16.1・3.18.3 とも 400 で、API とそろっていない。セキュリティへの影響：(1) 認証なしの1要求で LOG-02 を何件でも出させられ、MON-04（LOG-02 を1件以上検知で通知）の誤通知や、MON-06（システムエラー応答率1%以上）の誤検知を外部から起こせる。VUL-11（A09）の監視の仕組みにノイズを混ぜられ、本当のシステムエラーが埋もれるおそれがある。(2) ADDR-008「解析できない JSON 本文は VALIDATION_ERROR（field=body）」「フレームワーク由来の解析エラーを含む全エラーを受領指定の形式へ」と、LOG-02 を出す条件（システムエラー・外部連携エラー・DB 接続断の発生時）に合わない。機密性・完全性への影響はない（応答は汎用の INTERNAL_ERROR で、内部情報は含まない）。本文の大きさに上限がかかったこと自体は、3.16.1 の上限のない本文読込みより安全側になっている。",
+      "evidence": [
+        "動的確認（隔離した使い捨て PostgreSQL 16、外部へ出られない docker ネットワーク、ダミー値の接続情報、本番用設定 config.settings）：3MiB の JSON 本文の POST /api/auth/login → 3.18.3 は 500 INTERNAL_ERROR・LOG-02 1件、3.16.1（イメージ mc-ut-3ab6e572-app）は 401 INVALID_CREDENTIALS・LOG-02 0件。画面 POST /login へ 3MiB のフォームを送ると、どちらの版も 400。",
+        "本番と同じ起動経路（python -m config.serve：waitress、max_request_body_size は既定 1GiB）でも再現した：3MiB → HTTP 500 INTERNAL_ERROR、コンテナログに {log_type: error, error_kind: system_error, action: auth.login, exception_type: RequestDataTooBig, module: request.py, function: _check_data_too_big}。",
+        "DRF 3.16.1→3.18.3 の差分：rest_framework/request.py の _parse が JSONParser・FormParser のとき stream = io.BytesIO(self.body) を使うようになった（body の大きさ確認が走る）。",
+        "app/common/api.py exception_handler：ServiceError・NotAuthenticated・AuthenticationFailed・PermissionDenied・NotFound/Http404・MethodNotAllowed・UnsupportedMediaType・ParseError・ValidationError 以外は jsonlog.error(ERROR_KIND_SYSTEM) と INTERNAL_ERROR になる。",
+        "docs/addr/ADDR-008.md L59・L63、docs/requirements/non_functional_requirements.md LOG-02（L192）・MON-04（L177）・MON-06（L179）・VUL-11。"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommended_fix_direction": "本文の大きさの上限（DATA_UPLOAD_MAX_MEMORY_SIZE）は残したまま、common.api.exception_handler で RequestDataTooBig（本文の読込みで出る SuspiciousOperation 系）を、ADDR-008 の解析できない本文と同じ利用者起因のエラー（VALIDATION_ERROR、field=body）にして LOG-02 を出さないようにする。単体試験・結合試験に、上限を超える本文で 400・LOG-02 0件・内部情報なしを確かめるケースを加える（期待値は ADDR-008・LOG-02 から決める）。上限を無効にする・DRF を 3.18.2 より前の版へ戻すといった対処は、NFR-SC-11 に反するため取らないこと。",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T19:16:00+09:00",
+        "verified_artifact": "app/common/api.py（sha256 c83e50ba204712a0fb1bdc12aa8cf5717f7c2672ef5134fa5270a9b7176a16d0）",
+        "result": "解消を独立に再現確認した。exception_handler の _REQUEST_LIMIT_FIELDS で RequestDataTooBig・TooManyFilesSent → 400 VALIDATION_ERROR（field=body）、TooManyFieldsSent → 400 VALIDATION_ERROR（field=query）。LOG-02 は出ない。上限（DATA_UPLOAD_MAX_MEMORY_SIZE=2621440、DATA_UPLOAD_MAX_NUMBER_FIELDS=1000、DATA_UPLOAD_MAX_NUMBER_FILES=100）は維持、DRF 3.18.3 のまま。",
+        "evidence": [
+          "waitress 経由（python -m config.serve、本番用設定 config.settings、隔離ネットワーク）：3MiB の JSON 本文 POST /api/auth/login・/api/auth/register → 400 VALIDATION_ERROR field=body。chunked 転送の 3MiB も 400。本文 2621440 バイトちょうど → 通常処理（401 INVALID_CREDENTIALS）、2621441 バイト → 400（境界は Django の上限どおり）。",
+          "判定順序（ADDR-008・CMN-14）：3MiB 本文で Authorization なし・無効 Bearer → 401 AUTHENTICATION_REQUIRED、購入者で管理者 API（POST /api/admin/orders/1/ship）→ 403 PERMISSION_DENIED、管理者 → 400。購入者で POST /api/cart/items・POST /api/orders・PATCH /api/cart/items/1 → 400 field=body。壊れた JSON・text/plain でも未認証は 401、権限違いは 403。",
+          "クエリ項目 1100 個：GET /api/products → 400 field=query、GET /api/admin/orders は未認証 401・購入者 403・管理者 400、GET /api/auth/me 未認証 401（内容交渉は JsonOnlyNegotiation でクエリを読まないため、認証より前に上限超過は起きない）。",
+          "text/plain・フォーム形式・multipart の 3MiB → 400 field=body。画面 POST /login の 3MiB（CSRF トークン付き）→ 400（Django の handler400）。",
+          "上記の SR-IMPL-005 関連の要求すべてで LOG-02 0件、5xx 0件、応答に内部情報なし（Traceback・ライブラリ名・ファイルパス・SQL の文字列 0件）。"
+        ],
+        "regression_check_20261216T2000": "今回の変更後も解消が保たれていることを再確認した（waitress 経由、前回と同じ要求一式）：3MiB の login・register → 400 field=body、本文 2621440 バイトちょうど → 401 INVALID_CREDENTIALS、2621441 バイト → 400、管理者 API への 3MiB は未認証 401・購入者 403・管理者 400、クエリ 1100 項目 → 400 field=query。LOG-02 0件・5xx 0件。",
+        "unit_test_regression_20261216T2040": {
+          "result": "PASS（回帰の単体試験あり。期待値は要件・ADDR・Orchestrator の修正仕様から導出され、Production Code の現在動作の写しではない）",
+          "tests": [
+            "common/tests/unit/test_request_limits.py::test_request_limit_exceptions_are_validation_errors_without_log02（UT-CMN-065）",
+            "common/tests/unit/test_request_limits.py::test_body_exceeding_upload_limit_is_validation_error_on_body（UT-CMN-066、L50：上限+1バイト→400 field=body、登録0件、LOG-02 0件、Traceback・例外名なし）",
+            "common/tests/unit/test_request_limits.py::test_query_exceeding_field_count_limit_is_validation_error_on_query（UT-CMN-067）／test_query_within_field_count_limit_is_not_rejected（UT-CMN-068、境界ちょうど→200）"
+          ],
+          "evidence": "reports/unit-test/scoped-execution.json（round 3、全ケース PASS）・junit.xml（869 testcase、failure/error/skipped 0件）。scoped-execution.json の plan_sha256・junit_sha256 は現在のファイルと一致"
+        },
+        "implementation_regression_20261216T2330": {
+          "verified_at": "2026-12-16T23:35:20+09:00",
+          "audit_scope": "IMPLEMENTATION",
+          "result": "NO_REGRESSION",
+          "evidence": "対象の Production Code は前回監査から変更なし（主要9ファイルの SHA-256 が前回 Report の記録と一致、app 配下の非試験ファイルの最終更新はすべて 19:50 以前）。解消済みの判定を維持する。前回 INTEGRATION_TEST 監査の回帰確認の記録（integration_test_regression_20261216T2203）は、前回 Report の保存時に非ASCII文字が '?' に置換されて判読できないため再掲しない（判定 RESOLVED は前回 status と summary から継承）。"
+        }
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。Production Code は 19:50 以降不変（settings.py・compose.yaml・.env.example・README の SHA-256 が前回 IMPLEMENTATION 監査と一致）。round 9 の結合試験（IT-060・IT-117・IT-GF-041〜048・IT-GF-049・IT-GF-055）で 5xx 0件・LOG-02 0件・内部情報の非表示を確認し、退行なし。",
+      "full_recheck_20261217T0208": "FULL Scope で Production Code（app/ 非試験110ファイル）を独立に再確認。修正済みの挙動（エラー応答・LOG-02 の許可項目だけの出力）は維持され、単体試験 456/456・結合試験 143/143 PASS。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IMPL-006",
+      "classification": "INPUT_VALIDATION_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/values.py（text・raw_text）と各サービスの文字列検証（accounts/services.py・catalog/services.py・orders の管理者検索ほか）",
+      "affected_artifacts": [
+        "app/common/values.py（text・raw_text：NUL（U+0000）・対になっていないサロゲートを拒否しない）",
+        "app/accounts/services.py（register・login：email・name）",
+        "app/catalog/services.py（search_products の keyword、list_skus_for_admin の sku・product_name）",
+        "管理者の注文検索（GET /api/admin/orders の email）",
+        "app/web の画面（GET /?keyword、POST /login・/register のフォーム）",
+        "画面のセッション Cookie（sessionid に NUL を含む値 → Django の DB セッションの検索）",
+        "POST /api/orders（DAST で 500。カート内の商品がある状態の住所項目と推定、今回は未確認）",
+        "reports/integration-test/integration-test-plan.json（NUL・サロゲートを含む文字列のケースがない）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "VUL-04",
+        "NFR-SC-10",
+        "LOG-02",
+        "MON-04",
+        "MON-06",
+        "VUL-11",
+        "VUL-13"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010",
+        "ADDR-015"
+      ],
+      "description": "外部入力の文字列に NUL（U+0000）または対になっていないサロゲート（JSON の \\ud800 等）が含まれると、検証を通過したまま PostgreSQL への問合せに渡り、psycopg が DataError（PostgreSQL のテキストは NUL を含められない）・UnicodeEncodeError を出す。利用者が原因の入力なのに 500 INTERNAL_ERROR と LOG-02（error_kind=system_error）になる。認証なしで到達できる経路がある（GET /api/products?keyword=%00、POST /api/auth/login・/api/auth/register、画面 GET /?keyword=%00、画面 POST /login・/register、画面へのセッション Cookie）。NFR-SC-04 は全外部入力の検証と、攻撃文字列を送っても入力エラーまたは通常の処理となり『データベースの操作のエラー0件』であることを求めており、これに反する。影響は SR-IMPL-005 と同じ種類で、認証なしの1要求で LOG-02 を何件でも出させられ、MON-04（LOG-02 1件以上で通知）・MON-06（システムエラー応答率1%以上）を外部から誤って発報させ、VUL-11 の監視にノイズを混ぜられる。SQL インジェクションは成立しない（ORM のパラメーター渡しで、エラーは値の符号化の段階で起きる）。応答は汎用の INTERNAL_ERROR で内部情報はなく、トランザクションは巻き戻るため意図しないデータ変更もない。今回の変更で入った退行ではなく、DRF 3.16.1 の時点の DAST（API スキャンの Server Error、keyword=%00・sku=%00・email=%00・POST /api/auth/login・POST /api/orders）で検出されていたが、前回までの Security Review は ZAP の重大度 Low を理由に合否の対象外とし、原因を確かめていなかった（前回 Report の見落としとして訂正する）。",
+      "evidence": [
+        "waitress 経由の動的確認（本番用設定、隔離ネットワーク、ダミー値）と LOG-02（要求ごとに X-Request-ID を付けて照合）：GET /api/products?keyword=%00 → 500・LOG-02 DataError（catalog.products）、POST /api/auth/login（email に U+0000）→ 500・LOG-02 DataError（auth.login）、POST /api/auth/register（name に U+0000）→ 500・LOG-02 DataError（auth.register）、GET /api/admin/skus?sku=%00・?product_name=%00（管理者）→ 500・LOG-02 DataError（admin.skus）、GET /api/admin/orders?email=%00（管理者）→ 500・LOG-02 DataError（admin.orders.list）、GET /?keyword=%00 → 500・LOG-02 DataError（web.product_list）、画面 POST /login・/register（CSRF トークン付き、U+0000 を含む値）→ 500・LOG-02 DataError（web.login・web.register）、画面 GET / に sessionid=\"\\000...\" の Cookie → 500・LOG-02 DataError（action なし）。",
+        "POST /api/auth/login（email に対になっていないサロゲート \\ud800）→ 500・LOG-02 UnicodeEncodeError（psycopg の文字列の変換）。",
+        "検証で止まる項目もある（参考）：sort・category_id・phone_number・postal_code・prefecture は NUL で 400、パスの識別子は 404、Bearer トークンは正規表現 [a-z0-9]{32} で照合するため NUL は 401。API へのセッション Cookie は読まれない（200）。",
+        "reports/integration-test/dast/zap-api-buyer.json・zap-api-admin.json の 'A Server Error response code was returned by the server'（pluginid 100000、Low）：GET /api/products?keyword=%00、GET /api/admin/skus?sku=%00、GET /api/admin/orders?...&email=%00、POST /api/auth/login、POST /api/orders。",
+        "app/common/values.py text()・raw_text() は型と前後の空白しか扱わない。docs/requirements/non_functional_requirements.md NFR-SC-04（L237）・LOG-02（L192）・MON-04（L177）・MON-06（L179）。"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommended_fix_direction": "外部入力の文字列（JSON 本文・クエリ・フォーム）の共通の検証で、データベースに保存・照合できない文字（U+0000、対になっていないサロゲート）を含む値を入力形式の誤り（VALIDATION_ERROR、該当 field）として拒否し、LOG-02 を出さない。画面のセッション Cookie も、DB を照合する前に形式外の値を無効（未ログイン扱い）にする。期待値は NFR-SC-04・ADDR-008・LOG-02 から決め、単体・結合の試験に NUL・サロゲートを含む値の 400（画面は入力エラー表示）・LOG-02 0件のケースを加える。DB エラーを例外ハンドラーで 400 に読み替える対処（本物の DB 障害まで利用者エラーに見せる）は取らないこと。",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T19:41:00+09:00",
+        "verified_artifact": "app/common/values.py（sha256 1c844e8d9fec9c63c168944b09bbe38b9efe2012bec6f210879f07e2644b0197）、app/accounts/middleware.py（sha256 ce5b08cdc3652cf41af8c6ebd356c03a74309aa68e5caa42ffc696626297a88d）ほか change_set_reviewed",
+        "result": "解消を独立に再現確認した。前回の全経路（API の検索条件・login・register、画面の検索・フォーム、セッション Cookie、POST /api/orders）で、NUL・対になっていないサロゲートを含む値は 400 VALIDATION_ERROR（該当 field）または画面の入力エラー表示になり、DB の DataError・UnicodeEncodeError・LOG-02 は0件。DB エラーを例外ハンドラーで読み替える対処ではなく、Trust Boundary の共通検証（values.text・raw_text）で問合せの前に拒否している。",
+        "evidence": [
+          "waitress 経由（python -m config.serve、本番用設定 config.settings、外部へ出られない docker ネットワーク、使い捨ての postgres:16、ダミー値）。各要求に X-Request-ID を付けて LOG-02 と照合した。",
+          "API（NUL・a+NUL+b・\\ud800・\\udfff の4種）：POST /api/auth/login の email・password → 400 field=email／password、POST /api/auth/register の email・password・password_confirmation・name → 400 該当 field、POST /api/orders の配送先6項目（カートに商品がある状態でも）→ 400 該当 field、POST /api/cart/coupon → 400 coupon_code、POST /api/cart/items の sku_id（文字列）→ 400、PATCH /api/cart/items/{実在} の quantity → 400、POST /api/orders/{実在}/payment の mock_instruction → 400、POST /api/admin/orders/{支払済}/ship の tracking_number → 400。",
+          "クエリ：GET /api/products?keyword=%00・keyword=a%00b・sort=%00・category_id=%00・page=%00 → 400 該当 field。GET /api/admin/skus（管理者）の sku・product_name・supplier_code・low_stock_only・page=%00 → 400、GET /api/admin/orders（管理者）の email・order_number・status・ordered_from・ordered_to・page=%00 → 400。keyword=%ED%A0%80（UTF-8 でのサロゲート）・%C0%80（過長符号化）は Django が置換文字に復号するため 200（DB エラーなし）。",
+          "画面：GET /?keyword=%00 → 200 で共通の検索エラー文言を表示、画面 POST /login・/register（CSRF トークン付き、NUL を含む各項目）→ 200 で『使用できない文字』の入力エラー表示、POST /checkout（カートあり）の配送先6項目 → 200 入力エラー、POST /cart/coupon・/products/{id}/cart → 200、管理画面 /admin/skus・/admin/orders の各検索条件 %00 → 200、POST /admin/orders/{支払済}/ship の tracking_number → 200（入力エラー表示）。",
+          "セッション Cookie：画面 GET / に sessionid=\"\\000abc\"・%00・8000文字・英大文字32文字・NUL を含む32文字 → 200（未ログイン扱い）、/orders → 302（ログイン誘導）。英小文字32文字の未発行の値 → 200（未ログイン）。csrftoken・messages・django_language に NUL → 200。API の /api/auth/me は Cookie を認証に使わず 401。",
+          "戻り先：GET /login?next=/%00・next=%00・next=/a%0Ab → 200、next に NUL を含めたログイン成功 → 302（既定の遷移先。戻り先として採用しない）。",
+          "前回 DAST の Server Error（zap-api-*.json）の要求（keyword=%00・sku=%00・email=%00・POST /api/auth/login・POST /api/orders）は、上記のとおりすべて 400。",
+          "動的確認の全 LOG-02（6件）は SR-IMPL-008 の OverflowError だけで、DataError・UnicodeEncodeError は0件。"
+        ],
+        "regression_check_20261216T2000": "今回の変更後も解消を維持（DB エラー・LOG-02 0件）。login の email・password の NUL・サロゲートだけは、要件（FR-002 6.2.3・BR-UC-002-002・E-002-02・AC-UC-002-005）に合わせて 400 から 401 INVALID_CREDENTIALS（監査ログ1件、DB の照合なし）に変わった。前回の resolution の evidence の『POST /api/auth/login の email・password → 400』と画面 login の『使用できない文字』の入力エラー表示は、この変更で 401／共通の認証失敗の文言に置き換わる（Security 上はどちらも DB エラー0件で NFR-SC-04 を満たすが、要件に合うのは 401）。register・配送先・検索条件・画面のフォーム・セッション Cookie は前回と同じ 400／入力エラー／未ログイン扱い。",
+        "unit_test_regression_20261216T2040": {
+          "result": "PASS（回帰の単体試験あり。期待値は要件・ADDR・Orchestrator の修正仕様から導出され、Production Code の現在動作の写しではない）",
+          "tests": [
+            "common/tests/unit/test_unusable_characters.py（UT-CMN-072〜078：NUL・U+D800〜U+DFFF の両端と直前直後の境界、register・products API→400、LOG-02 0件）",
+            "catalog/tests/unit/test_unusable_search_inputs.py（UT-CAT-033〜035）、cart/tests/unit/test_coupon_code_unusable.py（UT-CRT-039・040）、orders/tests/unit/test_order_inputs_and_coupon_detail.py（UT-ORD-058〜060：配送先・管理者の検索条件、注文0件・在庫不変）",
+            "operations/tests/unit/test_definition_file_characters.py（UT-OPS-026：E-060-04、何も投入しない、LOG-05 に値を出さない）、web/tests/unit/test_screen_unusable_inputs.py（UT-WEB-079〜082：画面の入力エラー、next の不正文字は不採用）",
+            "accounts/tests/unit/test_session_cookie_format.py（UT-ACC-084〜087：形式外の Cookie は未ログイン・DB 照会0件、SQL 片を含む値も照会しない）",
+            "accounts/tests/unit/test_login_unusable_characters.py（UT-ACC-077〜081：login は 401 INVALID_CREDENTIALS に合流）"
+          ],
+          "evidence": "reports/unit-test/scoped-execution.json（round 3、全ケース PASS）・junit.xml（869 testcase、failure/error/skipped 0件）。scoped-execution.json の plan_sha256・junit_sha256 は現在のファイルと一致"
+        },
+        "implementation_regression_20261216T2330": {
+          "verified_at": "2026-12-16T23:35:20+09:00",
+          "audit_scope": "IMPLEMENTATION",
+          "result": "NO_REGRESSION",
+          "evidence": "対象の Production Code は前回監査から変更なし（主要9ファイルの SHA-256 が前回 Report の記録と一致、app 配下の非試験ファイルの最終更新はすべて 19:50 以前）。解消済みの判定を維持する。前回 INTEGRATION_TEST 監査の回帰確認の記録（integration_test_regression_20261216T2203）は、前回 Report の保存時に非ASCII文字が '?' に置換されて判読できないため再掲しない（判定 RESOLVED は前回 status と summary から継承）。"
+        }
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。Production Code は 19:50 以降不変（settings.py・compose.yaml・.env.example・README の SHA-256 が前回 IMPLEMENTATION 監査と一致）。round 9 の結合試験（IT-060・IT-117・IT-GF-041〜048・IT-GF-049・IT-GF-055）で 5xx 0件・LOG-02 0件・内部情報の非表示を確認し、退行なし。",
+      "full_recheck_20261217T0208": "accounts/middleware.py MiniCommerceSessionMiddleware.process_request で形式外のセッション Cookie を DB 照合せず未ログイン扱い（is_session_key_format）を本監査で確認。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IMPL-007",
+      "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/api.py（exception_handler）",
+      "affected_artifacts": [
+        "app/common/api.py（exception_handler：JSON 解析中の RecursionError を扱わない）",
+        "JSON 本文を受ける全 Web API（認証なしで到達できる POST /api/auth/login・POST /api/auth/register を含む。認証が必要な API は①認証・②権限の後でだけ届く）",
+        "reports/integration-test/integration-test-plan.json（深い入れ子の JSON のケースがない）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-10",
+        "NFR-SC-04",
+        "LOG-02",
+        "MON-04",
+        "MON-06",
+        "VUL-11",
+        "VUL-13"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010"
+      ],
+      "description": "上限（2.5MiB）以内でも、入れ子がとても深い JSON 本文（配列・オブジェクトを数万段）を送ると、Python の json の解析が RecursionError を出す。DRF の JSONParser は ValueError だけを ParseError に変えるため、RecursionError はそのまま common.api.exception_handler に届き、システムエラーとして 500 INTERNAL_ERROR と LOG-02（exception_type=RecursionError）になる。ADDR-008 の『解析できない JSON 本文は VALIDATION_ERROR（field=body）』『フレームワーク由来の解析エラーを含む全エラーを受領指定の形式へ』と、LOG-02 を出す条件に合わない。影響は SR-IMPL-005 と同じで、認証なしの1要求（約200KB）で LOG-02 を出させ、MON-04・MON-06 を外部から誤って発報させられる。応答に内部情報はなく、プロセスは落ちない（Python の再帰の上限で止まる）。DRF 3.16.1 でも JSONParser は同じ except ValueError で、今回の変更で入った退行ではない（SR-IMPL-005 の修正範囲の外で残っている本文読込み系の 5xx 経路）。",
+      "evidence": [
+        "waitress 経由の動的確認：POST /api/auth/login に '[' 10万段の配列 → 500 INTERNAL_ERROR・LOG-02 RecursionError（decoder.py raw_decode、auth.login）。'{\"a\":' 5万段のオブジェクトも同じ。1000段・5000段は 400 VALIDATION_ERROR field=body（JSON オブジェクトでない本文）。未認証の POST /api/cart/items に深い入れ子 → 401（本文は読まれない）。",
+        "rest_framework/parsers.py JSONParser.parse：except ValueError as exc: raise ParseError（3.18.3。3.16.1 の同じ箇所 L67 も except ValueError）。",
+        "app/common/api.py exception_handler：ServiceError・認証・権限・404・405・UnsupportedMediaType・ParseError・ValidationError・_REQUEST_LIMIT_FIELDS 以外は jsonlog.error(ERROR_KIND_SYSTEM) と INTERNAL_ERROR。",
+        "docs/addr/ADDR-008.md（解析できない JSON 本文・フレームワーク由来の解析エラーの扱い）、non_functional_requirements.md LOG-02（L192）。"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommended_fix_direction": "JSON 本文の解析で生じる RecursionError を、解析できない本文と同じ VALIDATION_ERROR（field=body）にして LOG-02 を出さない（例：解析を行う箇所・パーサーで RecursionError を ParseError に変える。exception_handler で RecursionError を一律に 400 にすると、ビューの不具合による再帰まで利用者エラーに見えるので、本文の解析に限ること）。単体・結合の試験に、深い入れ子の本文で 400・LOG-02 0件・内部情報なしのケースを加える（期待値は ADDR-008・LOG-02 から決める）。",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T19:41:00+09:00",
+        "verified_artifact": "app/common/parsers.py（sha256 69e648c2b1224ebc8e2e3bf4f37e67bafb451d1fdde2e436936f0a3d2163c1e9）、app/config/settings.py（sha256 f74d2fca320b91edf855a51fedb35de706dcae892600745595ce8ffd8055badc）",
+        "result": "解消を独立に再現確認した。深い入れ子の JSON 本文は 400 VALIDATION_ERROR（field=body）になり LOG-02 は出ない。RecursionError の変換は JSON 本文の解析（JsonBodyParser.parse）に限られ、ビュー・業務処理の RecursionError を利用者エラーに見せる一律の読み替えはしていない（推奨どおり）。判定順序（①認証→②権限→③入力形式）は保たれる。",
+        "evidence": [
+          "POST /api/auth/login・/api/auth/register に '[' 10万段（閉じあり）・'{\"a\":' 5万段・項目値の中の10万段・閉じない '[' 20万段 → いずれも 400 field=body、LOG-02 0件。900段の入れ子を email に入れた本文 → 400 field=email（解析は成功し型エラー）。",
+          "購入者：POST /api/cart/items・POST /api/orders・PATCH /api/cart/items/{実在・不在}・POST /api/orders/{id}/payment → 400 field=body。管理者：POST /api/admin/orders/{id}/ship → 400 field=body。",
+          "判定順序：深い入れ子で POST /api/cart/items は未認証 401・無効 Bearer 401・管理者（購入者 API）403、POST /api/admin/orders/1/ship は未認証 401・購入者 403、管理者で初めて 400。",
+          "REST_FRAMEWORK.DEFAULT_PARSER_CLASSES=[common.parsers.JsonBodyParser]（本番用設定で読み込んだ値）。parser_classes を個別に上書きするビューはない（grep）。"
+        ],
+        "regression_check_20261216T2000": "今回の変更後も解消を維持：深い入れ子の本文 → 400 field=body（login・register・購入者・管理者の API）、判定順序 401→403→400、LOG-02 0件。",
+        "unit_test_regression_20261216T2040": {
+          "result": "PASS（回帰の単体試験あり。期待値は要件・ADDR・Orchestrator の修正仕様から導出され、Production Code の現在動作の写しではない）",
+          "tests": [
+            "common/tests/unit/test_request_limits.py::test_deeply_nested_json_body_is_validation_error_on_body（UT-CMN-069、10万段の配列・オブジェクト→400 field=body、LOG-02 0件）",
+            "common/tests/unit/test_request_limits.py::test_json_body_parser_rejects_recursion_in_parsing_as_parse_error（UT-CMN-070）／test_recursion_error_raised_in_view_is_still_system_error（UT-CMN-071、ビュー内は 500 INTERNAL_ERROR・LOG-02 1件・例外メッセージを応答に出さない）",
+            "operations/tests/unit/test_definition_file_characters.py::test_deeply_nested_definition_file_is_rejected_as_format_error（UT-OPS-027、E-060-03）"
+          ],
+          "evidence": "reports/unit-test/scoped-execution.json（round 3、全ケース PASS）・junit.xml（869 testcase、failure/error/skipped 0件）。scoped-execution.json の plan_sha256・junit_sha256 は現在のファイルと一致"
+        },
+        "implementation_regression_20261216T2330": {
+          "verified_at": "2026-12-16T23:35:20+09:00",
+          "audit_scope": "IMPLEMENTATION",
+          "result": "NO_REGRESSION",
+          "evidence": "対象の Production Code は前回監査から変更なし（主要9ファイルの SHA-256 が前回 Report の記録と一致、app 配下の非試験ファイルの最終更新はすべて 19:50 以前）。解消済みの判定を維持する。前回 INTEGRATION_TEST 監査の回帰確認の記録（integration_test_regression_20261216T2203）は、前回 Report の保存時に非ASCII文字が '?' に置換されて判読できないため再掲しない（判定 RESOLVED は前回 status と summary から継承）。"
+        }
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。Production Code は 19:50 以降不変（settings.py・compose.yaml・.env.example・README の SHA-256 が前回 IMPLEMENTATION 監査と一致）。round 9 の結合試験（IT-060・IT-117・IT-GF-041〜048・IT-GF-049・IT-GF-055）で 5xx 0件・LOG-02 0件・内部情報の非表示を確認し、退行なし。",
+      "full_recheck_20261217T0208": "settings.py の DEFAULT_PARSER_CLASSES が common.parsers.JsonBodyParser で、解析不能な本文は VALIDATION_ERROR（field=body）。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IMPL-008",
+      "classification": "INPUT_VALIDATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/orders/services.py（admin_list_orders：注文日（終了）の翌日の計算）",
+      "affected_artifacts": [
+        "app/orders/services.py（admin_list_orders L470：datetime.combine(date_to + timedelta(days=1), ...)）",
+        "GET /api/admin/orders?ordered_to=9999-12-31（管理者 API）",
+        "画面 GET /admin/orders?ordered_to=9999-12-31（SCR-102）",
+        "reports/integration-test/integration-test-plan.json・reports/unit-test/unit-test-plan.json（注文日の上限の境界のケースがない）"
+      ],
+      "requirement_reference": [
+        "FR-041",
+        "NFR-SC-04",
+        "NFR-SC-10",
+        "LOG-02",
+        "MON-04",
+        "MON-06"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010"
+      ],
+      "description": "（新規・今回の変更前からある経路）FR-041 は注文日（終了）を『年月日の形式の実在する日付』とし、『翌日の 00:00:00 より前』を対象とする。実装は翌日を date_to + timedelta(days=1) で求めるため、実在する日付 9999-12-31（date.max）を指定すると OverflowError が出て、利用者が原因の入力なのに 500 INTERNAL_ERROR・LOG-02（error_kind=system_error、exception_type=OverflowError）になる。注文日（開始）・（終了）の両方に 9999-12-31 を指定しても同じ。9999-12-30・0001-01-01・存在しない日付（2026-02-30 等）・形式外は正しく処理される（200 または 400）。到達には管理者の認証と権限が必要で（API は未認証 401・購入者 403、画面は未ログインで 302・購入者で SCR-901）、機密性・完全性への影響はなく、応答に内部情報も含まれない。影響は、管理者の操作で MON-04（LOG-02 1件以上で通知）の誤通知を起こせることと、境界の日付で検索できないことに限られる。外部の攻撃者は到達できないため LOW（非ブロッキング）とした。SR-IMPL-006・007 とは原因が異なる（文字・本文の解析ではなく、日付の値域の算術）。",
+      "evidence": [
+        "waitress 経由の動的確認（本番用設定、隔離ネットワーク）：管理者で GET /api/admin/orders?ordered_to=9999-12-31 → 500 INTERNAL_ERROR、LOG-02 {action: admin.orders.list, exception_type: OverflowError, module: services.py, function: admin_list_orders, line: 470}。画面 GET /admin/orders?ordered_to=9999-12-31 → 500、LOG-02 {action: web.admin_order_list, exception_type: OverflowError, line: 470}。2回の確認で再現（LOG-02 計6件はすべてこの経路）。",
+        "同じ条件で ordered_to=9999-12-30 → 200、ordered_from=0001-01-01 → 200、ordered_from=9999-12-31（単独）→ 200、ordered_from=0000-01-01・ordered_to=2026-02-30・2026-13-01・全角数字・2026-1-1 → 400（画面は入力エラー表示）。",
+        "到達条件：未認証 → 401、購入者 → 403（API）、画面は未ログイン 302・購入者 SCR-901。",
+        "app/orders/services.py L470（admin_list_orders）。今回の変更で orders/services.py に入ったのは理由の文言（invalid_reason）だけで、この箇所は前回イメージ（mc-sr-3ab6e572-app、19:06 作成）と同じ。",
+        "docs/requirements/functional_requirements.md 6.21 FR-041（注文日（終了）：実在する日付、翌日の 00:00:00 より前を対象）、non_functional_requirements.md LOG-02（L192：システムエラー・外部連携エラー・DB 接続断の発生時）・MON-04（L177）。"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommended_fix_direction": "FR-041 の期待値（実在する日付は検索条件として受け付ける）に合わせ、注文日（終了）が date.max の場合でも翌日の計算で例外にならないようにする（例：終了日の 23:59:59 以下で比較する、date.max のときは上限条件を付けない）。入力エラーにする対処は FR-041 の『実在する日付』に反するため取らないこと。単体・結合の試験に 9999-12-31（API・画面）で 500・LOG-02 にならないケースを加える（期待値は FR-041・LOG-02 から決める）。",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T20:00:00+09:00",
+        "verified_artifact": "app/orders/services.py（sha256 b28aa2679ff367130bcdd6c291d5a1a9b1cdb0793c0f0ac0d7c8f57bd15c0e0c）",
+        "result": "解消を独立に再現確認した。注文日（終了）が date.max（9999-12-31）の場合は翌日を計算せず上限の条件を付けない（それより後の注文日時は存在しないため検索結果は FR-041 の『翌日の 00:00:00 より前』と同じ）。入力エラーにする対処ではなく、推奨どおり FR-041 の実在する日付として受け付ける。",
+        "evidence": [
+          "waitress 経由（本番用設定、隔離ネットワーク）：管理者で GET /api/admin/orders?ordered_to=9999-12-31 → 200（total_count は条件なしと同じ1件）、画面 GET /admin/orders?ordered_to=9999-12-31 → 200。ordered_from=9999-12-31&ordered_to=9999-12-31 → API・画面とも 200（0件）、ordered_from=2000-01-01&ordered_to=9999-12-31 → 200（1件）、ordered_to=9999-12-31&status=paid → 200。LOG-02 は0件（前回は同じ要求で OverflowError 6件）。",
+          "境界外：ordered_to=10000-01-01・9999-12-32 → 400 field=ordered_to、開始＞終了（9999-12-31／9999-12-30）→ 400 field=ordered_from。ordered_to=9999-12-30・ordered_from=0001-01-01 → 200（前回と同じ）。",
+          "到達条件は変わらない：未認証 401、購入者 403（API）、画面は未ログイン 302・購入者 SCR-901。",
+          "差分：app/orders/services.py admin_list_orders L469〜471 の `if date_to and date_to < date.max:` だけ（date は L12 で import 済み）。"
+        ],
+        "unit_test_regression_20261216T2040": {
+          "result": "PASS（回帰の単体試験あり。期待値は要件・ADDR・Orchestrator の修正仕様から導出され、Production Code の現在動作の写しではない）",
+          "tests": [
+            "orders/tests/unit/test_order_inputs_and_coupon_detail.py::test_admin_list_ordered_to_maximum_date_boundary_is_normal_search（UT-ORD-056、9999-12-30／9999-12-31 の境界6通り）",
+            "orders/tests/unit/test_order_inputs_and_coupon_detail.py::test_admin_orders_api_accepts_maximum_date_boundary（UT-ORD-057、API 200・LOG-02 0件）"
+          ],
+          "evidence": "reports/unit-test/scoped-execution.json（round 3、全ケース PASS）・junit.xml（869 testcase、failure/error/skipped 0件）。scoped-execution.json の plan_sha256・junit_sha256 は現在のファイルと一致"
+        },
+        "implementation_regression_20261216T2330": {
+          "verified_at": "2026-12-16T23:35:20+09:00",
+          "audit_scope": "IMPLEMENTATION",
+          "result": "NO_REGRESSION",
+          "evidence": "対象の Production Code は前回監査から変更なし（主要9ファイルの SHA-256 が前回 Report の記録と一致、app 配下の非試験ファイルの最終更新はすべて 19:50 以前）。解消済みの判定を維持する。前回 INTEGRATION_TEST 監査の回帰確認の記録（integration_test_regression_20261216T2203）は、前回 Report の保存時に非ASCII文字が '?' に置換されて判読できないため再掲しない（判定 RESOLVED は前回 status と summary から継承）。"
+        }
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。Production Code は 19:50 以降不変（settings.py・compose.yaml・.env.example・README の SHA-256 が前回 IMPLEMENTATION 監査と一致）。round 9 の結合試験（IT-060・IT-117・IT-GF-041〜048・IT-GF-049・IT-GF-055）で 5xx 0件・LOG-02 0件・内部情報の非表示を確認し、退行なし。",
+      "full_recheck_20261217T0208": "入力検証の修正内容に後退なし（Production Code は前回監査から不変、試験 PASS）。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IMPL-004",
+      "classification": "SECURITY_REQUIREMENT_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/data_requirements.md（D-01-02・DQ-01）",
+      "affected_artifacts": [
+        "docs/requirements/data_requirements.md（D-01-02、DQ-01）",
+        "docs/requirements/non_functional_requirements.md（NFR-SC-16）",
+        "docs/requirements/functional_requirements.md（FR-001、FR-002、CMN-01、CMN-15、FR-060）",
+        "app/accounts/services.py（normalize_email・to_ascii_lower・password_problems）",
+        "app/accounts/models.py（accounts_user_email_lowercase）"
+      ],
+      "requirement_reference": [
+        "D-01-02",
+        "DQ-01",
+        "NFR-SC-16",
+        "CMN-01",
+        "CMN-15",
+        "FR-001",
+        "FR-002",
+        "FR-060"
+      ],
+      "related_adr": [
+        "ADDR-015"
+      ],
+      "description": "（継続・未解消）D-01-02『全体の英字を小文字に変換』と DQ-01 は『英字』の範囲（ASCII の A〜Z だけか、Unicode の大文字・小文字の対応を含むか）を明記していない。実装（accounts.services.normalize_email・to_ascii_lower、検査制約 accounts_user_email_lowercase）と単体試験（UT-ACC-082、UT-DEF-001 で確定）・結合試験（IT-001）は A〜Z だけを小文字化する解釈で一貫しており、同形文字（例：ケルビン記号）で他の利用者を特定・取り違えないことも確認済みで、現時点の実害はない。要件の記述の曖昧さだけが残るため LOW とし、REQUIREMENTS で『英字＝ASCII の A〜Z』を明記することを推奨する。docs/requirements は今回も変更なし（data_requirements.md 最終更新 2026-12-16 09:22）。",
+      "evidence": [
+        "docs/requirements/data_requirements.md D-01-02『全体の英字を小文字に変換』、DQ-01：英字の範囲の明記なし（docs/requirements は 15:00 以降更新なし）",
+        "app/accounts/tests/unit/test_login_unusable_characters.py L120 test_login_with_look_alike_email_cannot_use_other_users_password（A〜Z だけを小文字化する解釈の固定）",
+        "結合試験 IT-001（accounts/tests/integration/test_account_integration.py::test_register_api_creates_buyer_then_login_and_me_use_normalized_email）も A〜Z だけを小文字化する解釈で期待値を置いている（前回 INTEGRATION_TEST 監査で確認）"
+      ],
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "implementation_recheck_20261216T2330": "docs/requirements/data_requirements.md の D-01-02・DQ-01（L126・L498）の記述は変わらず、英字の範囲は未明記のまま。Production Code も不変。OPEN（LOW、advisory）を継続。",
+      "integration_recheck_20261217T0158": "docs/requirements/data_requirements.md（最終更新 2026-12-16 09:22）の D-01-02・DQ-01 は英字の範囲を明記しないまま。実装・単体試験・結合試験（IT-001、round 9 PASS）は A〜Z だけを小文字化する解釈で一貫し、実害なし。OPEN（LOW、advisory）を継続。",
+      "full_recheck_20261217T0208": "FULL Scope で重大性を再評価：docs/requirements/data_requirements.md（2026-12-16 09:22 以降不変）の D-01-02・DQ-01 は依然『英字』の範囲を明記しない。一方、ADDR-015・accounts.services.normalize_email／to_ascii_lower（A〜Z だけを変換し str.lower() を使わない）・単体試験（UT-ACC-082、UT-DEF-001、同形文字で他の利用者を取り違えない試験）・結合試験 IT-001 は同一解釈で一貫し、Unicode の大文字・小文字変換による利用者の取り違え（認証の境界の混同）を生じない安全側の解釈である。認証・認可・データ保護への実害はなく、悪用可能な経路もないため LOW（advisory、非 Blocking）を維持し、REQUIREMENTS で『英字＝半角英字 A〜Z』を明記することを推奨する（policy の routing により SECURITY_REQUIREMENT_ISSUE は REQUIREMENTS）。"
+    },
+    {
+      "issue_id": "SR-UT-001",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "app/web/tests/unit/test_account_screens.py・app/web/tests/unit/test_catalog_screens.py",
+      "affected_artifacts": [
+        "app/web/tests/unit/test_account_screens.py",
+        "app/web/tests/unit/test_catalog_screens.py",
+        "reports/unit-test/unit-test-plan.json"
+      ],
+      "requirement_reference": [
+        "NFR-SC-05",
+        "NFR-SC-21"
+      ],
+      "related_adr": [
+        "ADDR-002"
+      ],
+      "description": "（前回 UNIT_TEST 監査から引継ぎ）CSRF の拒否の単体試験がログイン・会員登録の画面に限られ、XSS の確認も一部の画面だけだった。→ 今回、ログイン状態の画面の全更新操作（購入者9種・管理者3種）の CSRF 拒否と、利用者が入力した氏名・配送先の購入者・管理者画面でのエスケープ（入力値の再表示を含む）の単体試験が追加され、解消した。",
+      "evidence": [
+        "app/web/templates/web/*.html：method=\"post\" 12件・csrf_token 12件で一致（今回再確認）",
+        "app/config/settings.py MIDDLEWARE に CsrfViewMiddleware（変更なし）"
+      ],
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T20:40:00+09:00",
+        "verified_artifact": "app/web/tests/unit/test_screen_csrf_and_escaping.py（sha256 a6a29fe073658938fa14377532dc4920013b216f385c44d4d4a3f7309b431e37）",
+        "result": "RESOLVED",
+        "evidence": [
+          "L87 test_buyer_screen_updates_without_csrf_token_are_rejected（UT-WEB-074、9通り：カート追加・数量変更・明細削除・クーポン適用・解除・注文確定・支払・キャンセル・ログアウト）：CSRF 検査を有効にした Client で、Cookie はあるがフォームの CSRF トークンがない要求 → 403、カート明細・クーポン・注文・支払記録・セッションの有無が変わらない（NFR-SC-05『データ変更0件』）",
+          "L97 test_buyer_screen_update_with_csrf_token_is_accepted（UT-WEB-075）：トークン付きの同じ要求は 302 で更新される（拒否が CSRF によることの対照）",
+          "L109 test_admin_screen_updates_without_csrf_token_are_rejected（UT-WEB-076、出荷・配達完了・キャンセル）：403、注文状態・配送伝票番号・在庫が変わらない",
+          "既存 web/tests/unit/test_account_screens.py L142・L155：ログイン・会員登録の CSRF 拒否（SCR-901 の文言・監査ログなし・登録なし）とトークン付きの成功",
+          "画面の POST の経路は web/urls.py の14経路（ログイン・会員登録・ログアウト・カート系5・注文確定・支払・キャンセル・管理者3）で、上記で全経路を網羅（ADDR-002『ログイン・会員登録・ログアウトを含む全画面 POST』）",
+          "L130 test_name_and_shipping_values_with_script_are_escaped_on_buyer_and_admin_screens（UT-WEB-077）：氏名・受取人氏名・住所1・住所2 に script・img onerror・属性脱出の値を入れ、購入者のホーム・注文一覧・注文詳細・注文完了・支払と管理者の注文一覧・注文詳細の7画面で生の値が出ず、エスケープ後の値が出る（NFR-SC-05、FR-004・FR-033・FR-042）",
+          "L166 test_checkout_redisplay_keeps_script_values_escaped（UT-WEB-078）：入力エラーの再表示でも value 属性内でエスケープされ、注文0件",
+          "Production 側は変わらない：templates の method=post 14件・csrf_token 14件で一致、mark_safe・csrf_exempt・format_html・|safe・autoescape off の使用なし（今回 grep）"
+        ]
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。単体試験コードは 21:00 以降の変更なし。reports/unit-test/validation-result.json は PASS（実施対象 456/456、除外 9）。",
+      "full_recheck_20261217T0208": "単体試験コード・証跡の後退なし（unit validation PASS、456/456、round-3 unit-exec-6 の再実行も PASS）。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-UT-002",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "app/config/tests/unit/test_settings.py",
+      "affected_artifacts": [
+        "app/config/tests/unit/test_settings.py",
+        "app/common/tests/unit/test_testsupport.py",
+        "reports/unit-test/unit-test-plan.json"
+      ],
+      "requirement_reference": [
+        "NFR-OM-06",
+        "NFR-OM-17",
+        "NFR-SC-10",
+        "NFR-SC-19"
+      ],
+      "related_adr": [
+        "ADDR-006",
+        "ADDR-013",
+        "ADDR-017"
+      ],
+      "description": "（前回 UNIT_TEST 監査から引継ぎ）環境変数を与えないときの config.settings の本番安全側の既定値を、単体試験で直接確かめていなかった。→ 今回、試験用設定（config.settings_test）を経由せず本番用設定だけを別プロセスで読み込み、既定値を確かめる単体試験が追加され、解消した。",
+      "evidence": [
+        "今回の確認（本番用設定を読み込んだプロセス）：DEBUG=False・TEST_SUPPORT_ENABLED=False・SECURE_SSL_REDIRECT=True・SECURE_HSTS_SECONDS=31536000・SESSION_COOKIE_SECURE=True・CSRF_COOKIE_SECURE=True",
+        "app/config/settings.py の今回の差分は DEFAULT_PARSER_CLASSES の1行だけで、本番安全側の既定値は変わっていない"
+      ],
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T20:40:00+09:00",
+        "verified_artifact": "app/config/tests/unit/test_production_defaults.py（sha256 9c2c3d1a2dd2ede7d2ee93dfc37a664cd877360600335d016feb07e31b50419b）",
+        "result": "RESOLVED",
+        "evidence": [
+          "L45 test_settings_without_optional_environment_variables_use_production_safe_defaults（UT-CFG-010）：必須の環境変数だけを与えた別プロセスで config.settings を読み込み、DEBUG=False・SECURE_COOKIES／SESSION_COOKIE_SECURE／CSRF_COOKIE_SECURE=True・TEST_SUPPORT_ENABLED=False・INITIAL_DATA_RESET_ALLOWED=False・SECURE_SSL_REDIRECT=True・SECURE_HSTS_SECONDS=31536000・TRUSTED_PROXY=None・WAITRESS_THREADS=4 を完全一致で確認（期待値は ADDR-013 4章・ADDR-017 4章）",
+          "L62 test_settings_take_env01_values_from_environment_without_program_change（UT-CFG-011）：ENV-01 の値でプログラムを変更せず切り替わり、TEST_SUPPORT_ENABLED は偽のまま（NFR-OM-17・NFR-OM-06）",
+          "子プロセスの環境は PATH 等だけを親から引き継ぎ、DJANGO_SETTINGS_MODULE・pytest の設定を持ち込まない。秘密情報の環境変数は実行時に secrets で生成した使い捨ての値で、リポジトリに値を持たない（L34〜36）",
+          "本番の起動口 manage.py・config/wsgi.py・config/serve.py の DJANGO_SETTINGS_MODULE 既定は config.settings、config.settings_test を参照するのは pyproject.toml の pytest 設定だけ（今回 grep）"
+        ]
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。単体試験コードは 21:00 以降の変更なし。reports/unit-test/validation-result.json は PASS（実施対象 456/456、除外 9）。",
+      "full_recheck_20261217T0208": "同上。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-UT-003",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "app/accounts/tests/unit/test_services.py",
+      "affected_artifacts": [
+        "app/accounts/tests/unit/test_services.py",
+        "reports/unit-test/unit-test-plan.json"
+      ],
+      "requirement_reference": [
+        "FR-002",
+        "NFR-SC-12",
+        "D-01-02",
+        "DQ-01",
+        "CMN-01"
+      ],
+      "related_adr": [
+        "ADDR-015"
+      ],
+      "description": "（前回 UNIT_TEST 監査から引継ぎ）ASCII 以外の文字で大文字・小文字だけが違うメールアドレスでのログインが INVALID_CREDENTIALS になることの単体試験がなかった。→ 今回、同形文字（ケルビン記号 U+212A）のメールアドレスで他の利用者を特定せず、その利用者のパスワードでもログインできないことの単体試験が追加され、解消した（要件の記述の曖昧さは SR-IMPL-004 として REQUIREMENTS に残る）。",
+      "evidence": [
+        "app/accounts/services.py のログイン照合（normalize_email・check_password）の処理は変わっていない（今回は使用できない文字の分岐を足しただけ）",
+        "前回 Report の previous_handoff_verification で NOT_COVERED"
+      ],
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T20:40:00+09:00",
+        "verified_artifact": "app/accounts/tests/unit/test_login_unusable_characters.py（sha256 f791a1a99d06ea3a5c65762aa8a98a757a8ba719c434b7bb860ef59fbf27c75f）",
+        "result": "RESOLVED",
+        "evidence": [
+          "L120 test_login_with_look_alike_email_cannot_use_other_users_password（UT-ACC-082）：karo@example.com の利用者がいる状態で U+212A＋aro@example.com と同じパスワードでログイン → InvalidCredentials、監査ログ login_failure の対象利用者は値なし。U+212A のアドレスの別利用者を作った後、U+212A＋ARO@EXAMPLE.COM（英字だけ小文字化）＋karo のパスワード → InvalidCredentials（対象はその別利用者）。それぞれ自分のパスワードでは自分としてログインし、取り違えない（期待値は D-01-02・DQ-01・FR-002、UT-DEF-001 で確定した A〜Z だけの小文字化）",
+          "L140 test_login_strips_full_width_space_tab_and_newline_around_email（UT-ACC-083）：前後の空白除去と英字の小文字化（BR-UC-002-001・CMN-15）",
+          "既存 accounts/tests/unit/test_services.py・test_models.py の UT-DEF-001 回帰（normalize_email が U+212A・U+0130 を変えない、検査制約が A〜Z の大文字だけを拒否）"
+        ]
+      },
+      "integration_recheck_20261217T0158": "RESOLVED を維持。単体試験コードは 21:00 以降の変更なし。reports/unit-test/validation-result.json は PASS（実施対象 456/456、除外 9）。",
+      "full_recheck_20261217T0208": "同上。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IT-001",
+      "classification": "SECRET_MANAGEMENT_ISSUE",
+      "severity": "LOW",
+      "source_artifact": ".env.example（POSTGRES_USER の記入例に値が入っていた）",
+      "affected_artifacts": [
+        ".env.example（L14 POSTGRES_USER）",
+        "README.md（起動手順1・環境別設定一覧・静的品質・セキュリティの確認手順）",
+        "ENV-01 の .env（Git 管理外。DB の利用者名）",
+        "app/config/tests/integration/test_static_review_integration.py（秘密情報の値で検索する対象に DB 利用者名が含まれていなかった）",
+        "reports/integration-test/integration-test-plan.json（IT-104・IT-110 の秘密情報の範囲）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-07",
+        "NFR-OM-17",
+        "NFR-OM-19"
+      ],
+      "related_adr": [
+        "ADDR-013"
+      ],
+      "description": "（前回 INTEGRATION_TEST 監査で検出、根本原因 IMPLEMENTATION）non_functional_requirements.md 8.1 節（L218）は『秘密情報』を『アプリケーションの秘密鍵とデータベースへの接続に用いる利用者名・パスワード』と定義し、NFR-SC-07（L236）は設定の記入例にも秘密情報の値を含めないことを求める。ADDR-013（L47・L48）も『.env.example は秘密情報の空の記入欄だけを持つ』『秘密情報の値を settings・compose.yaml・テスト・README・.env.example に書かない』と定める。前回時点では .env.example の POSTGRES_USER（DB の利用者名）に公開語の値が記入され、ENV-01 の .env も同じ公開語を利用者名に用いており、結合試験の秘密情報の検索対象も秘密鍵・DB パスワードの2種だけだった。DB のポートは 127.0.0.1 だけに公開されパスワードは秘匿されていたため影響は LOW と判定していた。→ 今回、.env.example の POSTGRES_USER が空欄になり、README に秘密情報（利用者名を含む）の扱い・生成方法・ボリューム再作成の注意・確認手順が追記され、Git 管理外の .env の利用者名が推測困難なランダム値へ変更された。compose.yaml と settings.py は未設定・空欄で安全側に失敗する。新しい値は作業ツリー・Git 管理対象・Git 履歴（全ブランチ・到達不能オブジェクトを含む）に0件。解消を確認した。",
+      "evidence": [
+        ".env.example L7 DJANGO_SECRET_KEY・L14 POSTGRES_USER・L15 POSTGRES_PASSWORD がいずれも空欄（L10〜11 に『利用者名・パスワードは秘密情報、リポジトリ・README・試験コードに書かない』の注記）。sha256 b33177f6ba95b549b404d8272a933bb77cb4f001e680db3b993d9c5877e45b8b",
+        "README.md L30〜35：秘密情報3種を各環境で個別に生成、実値を README・コミット・試験コードに書かない、公開語を利用者名に使わない、secrets による生成例（値は出力しない）、db-data ボリュームは初回作成時だけ利用者を登録するため変更時は ENV-01 で down -v、本番ボリュームは削除しない。L71：POSTGRES_USER・POSTGRES_PASSWORD は秘密情報。L129：git check-ignore と git grep と .env の値によるリポジトリ（作業ツリー・履歴）検索の確認手順",
+        "docs/requirements/non_functional_requirements.md L218（秘密情報の定義）・L236（NFR-SC-07）、docs/addr/ADDR-013.md L47・L48"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-16T23:35:20+09:00",
+        "audit_scope": "IMPLEMENTATION",
+        "result": "RESOLVED",
+        "verified_artifacts": {
+          ".env.example": "b33177f6ba95b549b404d8272a933bb77cb4f001e680db3b993d9c5877e45b8b",
+          "README.md": "e13b147df22aaaaf0eccfb5c9705da407bcee48a509aa47967b1555985515a8a",
+          "compose.yaml": "71c5c34d5ddf3c7cf63ae41a6315ff834aa0eaa1699045e195c8a3463600dea2",
+          "app/config/settings.py": "f74d2fca320b91edf855a51fedb35de706dcae892600745595ce8ffd8055badc",
+          ".gitignore": "13277ee1f3c184be5a8bb4b8fc32ebcd9e60876e9ae97620baf4fac0031b281d"
+        },
+        "evidence": [
+          "記入例・README に値なし：git grep --untracked -E \"(SECRET_KEY|POSTGRES_USER|PASSWORD)\\s*=\" の該当のうち .env.example の3件はすべて空欄。README の該当箇所は変数名・手順だけで値を含まない（値は Report に転記しない）",
+          "安全側の失敗（compose）：compose.yaml の db.environment は POSTGRES_DB・POSTGRES_USER・POSTGRES_PASSWORD を ${VAR:?...} で受ける。POSTGRES_USER を空欄にした一時 env-file・未定義の一時 env-file（いずれもリポジトリ外の %TEMP%、確認後削除）で docker compose --env-file <一時ファイル> config がそれぞれ exit 1『required variable POSTGRES_USER is missing a value』。.env.example をそのまま .env にした場合も同じく起動前に失敗する",
+          "安全側の失敗（settings）：settings.py L21〜25 _required は空・空白だけを ImproperlyConfigured にし、L139〜141 で POSTGRES_DB・POSTGRES_USER・POSTGRES_PASSWORD に既定値を持たない。docker compose run --no-deps -e POSTGRES_USER= および空白3文字で config.settings を読み込むと、いずれも ImproperlyConfigured『環境変数 POSTGRES_USER が設定されていません。』で exit 1",
+          "新しい値の非格納：.env の DJANGO_SECRET_KEY・POSTGRES_USER・POSTGRES_PASSWORD の各値（値は表示せず照合だけ）で、作業ツリーの全ファイル（.env 自身と .git・キャッシュを除く942ファイル、reports・Git 管理外のファイルを含む）0件、git grep（Git 管理対象）0件、git log --all -S（全57リビジョン、全ブランチ・リモート追跡・stash）0件、git fsck --unreachable の到達不能 blob 7783件 0件",
+          "利用者名の性質：新しい POSTGRES_USER は README の生成方式（英小文字で始まり英小文字・数字だけ、secrets による乱数）に合致し、POSTGRES_DB と異なり、プロジェクト名・PostgreSQL 既定の利用者名ではない（長さ・値は記録しない）",
+          ".env の Git 管理外：.gitignore L6『.env』・L7『.env.*』・L8『!.env.example』、git check-ignore -v .env → .gitignore:6、git ls-files --error-unmatch .env → exit 1、git log --all -- .env → 0 コミット。.env.local・.env.production も .gitignore:7 で無視。Docker のビルドコンテキストは ./app のため .env はイメージに入らない",
+          "ログ・応答への露出なし：common/jsonlog.py error() は例外の型名と発生箇所だけを出し、メッセージを出さないため、DB 認証失敗の例外メッセージに含まれうる利用者名はアプリのログに出ない。DEBUG 既定 False・exception_handler の汎用 500 応答（前回までに確認、コード不変）",
+          "（参考・INTEGRATION_TEST 側）test_static_review_integration.py に IT-GF-053『記入例の秘密情報（秘密鍵・DB 利用者名・パスワード）が空欄で、その値が作業ツリー・履歴に0件』が追加され、_env01_secret_values が POSTGRES_USER を含む。試験の妥当性は INTEGRATION_TEST Scope の監査で確認する"
+        ],
+        "history_old_value_assessment": "旧値（申告では公開語）の扱いは妥当と判断する。理由：(1) 旧値は Git 管理外の .env.example・.env にだけあり、現在のブランチ task/aoba_EC_202612 の系譜は .env.example・app/・compose.yaml を一度も追跡していない（git log HEAD -- .env.example 0 コミット、-- app compose.yaml 0 コミット）ため、旧値が『DB 接続の利用者名』として本 Run の Git 履歴に入ったことはない。(2) 公開語は製品名・DB 名等として履歴・文書に現れても秘密情報の値としての意味を持たず、履歴から消せない・消す必要がない。公開語を秘密として扱い続けるのではなく、推測困難な値へ切り替え（今回実施）、旧値を再利用しないことが正しい対処であり、履歴の書換えは不要。(3) PostgreSQL はボリューム初回作成時だけ利用者を登録するため、旧値で登録済みの ENV-01 ボリュームが残ると旧利用者が DB 内に残り得るが、新しい .env では接続できず（安全側に失敗）、README L34〜35 が ENV-01 のボリューム再作成（down -v）と本番は個別に利用者を作成・切替える手順を示している。DB ポートは 127.0.0.1 限定。(4) 参考：リポジトリの別ブランチ（sample/theater-EC、task/aoba_EC、task/aoba_EC_1118 等の過去実験・別システム。現 HEAD の祖先ではない）の .env.example・docker-compose.yml・試験ツールには、過去の環境の秘密鍵・DB 利用者名・パスワード欄に値が記入された版がある。いずれも今回の .env の値とは一致せず（照合のみ、値は記録しない）、本 Run の成果物ではないため本 Run の Issue とはしないが、それらの値を今後の環境で再利用しないことを boundary_notes に記録する。",
+        "residual_note": "ENV-01 の既存ボリューム（compose プロジェクト ai-sdlc-copilot の db-data）に旧利用者が残っているかは、DB を起動しないと確認できないため未確認（監査では環境の状態を変更しない）。新しい .env で利用する前に README の手順でボリュームを再作成すること。本番（ENV-02）は対象外。"
+      },
+      "integration_verification": {
+        "verified_at": "2026-12-17T01:58:00+09:00",
+        "audit_scope": "INTEGRATION_TEST",
+        "result": "RESOLVED（INTEGRATION_TEST Scope で再確認）",
+        "evidence": [
+          "IT-GF-053（config/tests/integration/test_static_review_integration.py::test_example_file_and_repository_contain_no_secret_values_including_database_user_name）は round 6 で FAIL（IT-DEF-03：.env.example の POSTGRES_USER に値）→ round 9 で PASS。期待値は NFR-SC-07・8.1 節（秘密情報＝秘密鍵・DB の利用者名・パスワード）・ADDR-013 から導出され、Production Code の挙動から逆算していない。",
+          "試験の妥当性：.env.example の3項目が空欄であることを項目ごとに判定し、ENV-01 の .env（リポジトリ直下）・一時スタックの --env-file・試験環境の環境変数から秘密情報3種の値（4文字以上、前後が英数字・下線でない一致）を集めて作業ツリー全体と git log --all -S を検索する。失敗時もファイル名・項目名・件数だけを出し値を出さない。検索する値を与えられない場合は失敗とする（空振りの PASS を防ぐ）。",
+          "独立確認（本監査、値は表示・記録せずメモリ上で照合）：.env の秘密情報3種の値で、作業ツリー1,373ファイル（reports・Git 管理外を含む、.env 自身と .git を除く）0件、Git 管理対象182ファイル0件、git log --all -S 0コミット、%TEMP% の 2026-12-16 以降のファイル9,321件0件。",
+          ".env.example・README.md・compose.yaml・settings.py・.gitignore の SHA-256 は前回 IMPLEMENTATION 監査の検証値と一致（変更なし）。"
+        ]
+      },
+      "full_recheck_20261217T0208": "本監査で .env の秘密情報3項目（アプリケーションの秘密鍵・DB の利用者名・DB のパスワード）の値を、作業ツリー1,387ファイル・Git 管理対象182ファイル・Git の全履歴・%TEMP%（2026-12-16 以降の9,330ファイル）と照合し0件（値は表示・記録していない）。.env.example の3項目は空欄。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IT-002",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "reports/integration-test/integration-test-plan.json（IT-122・IT-GF-049 の DAST の対象範囲）と app/common/tests/integration/dast_gate.py・dast_server_error_gate.py",
+      "affected_artifacts": [
+        "reports/integration-test/integration-test-plan.json（IT-122：DAST の対象の画面・API の網羅の確認方法）",
+        "app/common/tests/integration/dast_gate.py（走査した URL の網羅を判定していなかった）",
+        "app/common/tests/integration/dast_server_error_gate.py（画面の full scan では 5xx の判定に使う警告が出ず、画面側の 5xx 0件を確かめられていなかった）",
+        "scoped-command-spec.json（IT-122 の実行条件）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-21",
+        "NFR-SC-10"
+      ],
+      "related_adr": [
+        "ADDR-002",
+        "ADDR-008"
+      ],
+      "description": "（前回 INTEGRATION_TEST 監査で検出、継続・未解消扱い）NFR-SC-29 の DAST は画面（SCR-001〜SCR-010・SCR-101〜SCR-103・SCR-901）と Web API を対象とするが、前回時点の IT-122 は ZAP が走査した URL が要件の画面を網羅したことを判定しておらず、画面の full scan の結果に一部の画面の URL が含まれていなかった。また IT-GF-049 の『5xx 0件』は Web API の走査では判定できる一方、画面の full scan では判定に使う警告が出ないため、画面側の 5xx 0件は確かめられていなかった。認可・CSRF・入力の頑健性は他の結合試験（IT-057・IT-059・IT-060・IT-117・IT-121 等）で個別に確認済みのため、実害の可能性は低く LOW とした。今回は audit_scope=IMPLEMENTATION のため、前回 Report 以降に更新された DAST 関連の結合試験コード（dast_gate.py・dast_prepare.py・dast_supplement_gate.py・dast_supplement_prepare.py ほか）と証跡は評価していない。INTEGRATION_TEST Scope の再監査で解消を判定する。 → 今回（INTEGRATION_TEST Scope）、IT-GF-055（全14画面の URL を明示した補足の診断と、診断の期間全体のアクセスログ・エラーログの判定）と IT-GF-054（状態を終わらせる2操作の補足の診断と、ADDR-008 4章の全24操作の網羅判定）が追加され、round 9 で有効な証跡を伴って PASS した。解消を確認した。",
+      "evidence": [
+        "前回 INTEGRATION_TEST 監査（2026-12-16T22:40:00+09:00）の検出内容：reports/integration-test/round-5/scoped-command-logs/IT-122-*.txt の走査 URL 数と zap-full-*.json の URL 一覧で、要件の画面の一部が含まれていなかった。zap-full-*.json に 5xx 判定に使う警告が出ず、dast_server_error_gate.py は 'Server Error' の警告の有無だけで判定していた（前回 Report は非ASCII文字の破損により本文を再構成）",
+        "今回の観察（評価対象外）：app/common/tests/integration/dast_gate.py（sha256 2cb580a2d51dc2a36bf5932ab16986cccf380efe55ea16cf136d6a43400e46df）・dast_prepare.py が前回 Report 後の 22:26〜22:29 に更新、dast_supplement_gate.py・dast_supplement_prepare.py が 22:28〜22:36 に追加",
+        "docs/requirements/non_functional_requirements.md NFR-SC-29"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "recommended_fix_direction": "INTEGRATION_TEST Scope の再監査で、要件の画面・API の URL を DAST の対象として明示し走査結果で網羅を判定していること、画面側の 5xx 0件を LOG-02 またはアクセスログ等で判定していることを確認する。",
+      "resolved": true,
+      "resolution": {
+        "verified_at": "2026-12-17T01:58:00+09:00",
+        "audit_scope": "INTEGRATION_TEST",
+        "result": "RESOLVED",
+        "resolving_cases": [
+          "IT-GF-055",
+          "IT-GF-054"
+        ],
+        "evidence": [
+          "reports/integration-test/round-9/dast/dast-supplement-screens-summary.json（problems 0件）：SCR-001〜SCR-010・SCR-101〜SCR-103 がすべて ZAP の診断の期間に GET・200 で表示、SCR-901 は 403（2件）・404（1,943件）で表示。巡回（full scan）で到達11画面（SCR-001・002・005・006・008・009・010・101・102・103・901）、URL の明示でだけ到達3画面（SCR-003・004・007）を区別して記録。",
+          "同ファイル access_log：診断の期間（IT-122 の準備完了 2026-12-16T15:57:15Z 以降、full scan・api scan・補足を含む）の全要求 32,559件で 5xx 0件、エラーログ（LOG-02）0件。200 が 21,887件で、対象へ実際に到達している（round 7 の Host 拒否の再発なし）。",
+          "reports/integration-test/round-9/dast/dast-supplement-api-summary.json（problems 0件）：ADDR-008 4章から抽出した24操作すべてが定義に含まれ、診断の期間に要求され、5xx なし。DELETE /api/cart/items/{cart_item_id}（200）・POST /api/auth/logout（204）を含む。",
+          "判定コード：app/common/tests/integration/dast_supplement_gate.py は ADDR-008 4章の操作を正本から抽出し、抽出数が24でない場合・結果が欠けた／古い場合・アクセスログを読めない場合を失敗とする。画面の到達は ZAP の診断の期間の要求（期間外の判定用の検証要求は数えない）で判定する。閾値（重大度 高以上の未対処0件、5xx 0件）は弱められていない。",
+          "round 7 の無効化：IT-TE-15（一時スタックの DJANGO_ALLOWED_HOSTS に app がなく ZAP の要求が 400）により round 7 の IT-122・IT-GF-049・IT-GF-054 の PASS を診断の証跡として無効と記録（integration-test-evidence.json round7_notes、round-7/it-te-15-host-check.json）。round 9 の一時スタックの上書き設定（round-9/pre-execution/stack-override.yaml）は許可ホストに app を加えただけで、ENV-01 の .env と Production Code は変更していない。"
+        ]
+      },
+      "full_recheck_20261217T0208": "IT-GF-055（全14画面の到達）・IT-GF-054（ADDR-008 の全24操作）が round 9 PASS。本監査で dast-supplement-api-summary.json の24操作すべてが要求され 5xx なしを確認。RESOLVED を維持。"
+    },
+    {
+      "issue_id": "SR-IT-003",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "app/common/tests/integration/dast_gate.py（IT-122）・dast_server_error_gate.py（IT-GF-049）・dast_supplement_gate.py の api モード（IT-GF-054）",
+      "affected_artifacts": [
+        "app/common/tests/integration/dast_gate.py（main：診断結果の欠けは site の有無だけで判定）",
+        "app/common/tests/integration/dast_server_error_gate.py（5xx の指摘の件数だけを判定）",
+        "app/common/tests/integration/dast_supplement_gate.py（judge_api：操作ごとに要求の有無と 5xx でないことだけを判定）",
+        "reports/integration-test/integration-test-plan.json（IT-122・IT-GF-049・IT-GF-054 の期待結果）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-03",
+        "NFR-SC-10"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-001"
+      ],
+      "description": "（新規、advisory）Web API の動的診断（IT-122 の api scan、IT-GF-054）の判定は、ZAP の要求が対象へ『ログイン状態のまま』到達したことを自ら確かめていない。dast_gate.py は診断結果に site があれば結果ありとし、dast_supplement_gate.py の api モードは操作ごとに『要求があり 5xx でない』ことだけを判定するため、全要求が許可ホストの拒否（400）や無効なログイン状態（401）で終わっても PASS になり得る。round 7 では実際にこの状態で IT-122・IT-GF-049・IT-GF-054 が PASS となり、画面の到達（GET・200）を求める IT-GF-055 の失敗によって初めて検出された（IT-TE-15）。画面はクッキー、Web API はベアラー方式で別のログイン状態を使うため、Web API 側だけ認証が外れた場合は IT-GF-055 でも検出できない。round 9 の証跡では、ログインを要する操作（GET /api/cart 24件・GET /api/auth/me・GET /api/orders・GET /api/admin/orders・GET /api/admin/skus・DELETE /api/cart/coupon・DELETE /api/cart/items/{id}・POST /api/auth/logout）が 200／204 を返し、401 はログイン API の誤った認証情報だけ、403 は Web API に0件で、本監査で Web API の診断がログイン状態のまま到達したことを確認した。このため今回の結果の有効性に影響はなく LOW とするが、再実行時に到達の失敗が見逃されないよう、判定に『ログインを要する代表操作が 2xx を返したこと（401・403・Host 拒否だけで終わっていないこと）』の確認を加えることを推奨する。閾値の緩和や試験の期待値の変更を求めるものではない。",
+      "evidence": [
+        "app/common/tests/integration/dast_gate.py main：missing の判定は『ファイルがない、または site が空』だけ。到達・認証の確認なし",
+        "app/common/tests/integration/dast_supplement_gate.py judge_api：ok = 定義にある and 要求がある and すべての状態が 500 未満",
+        "reports/integration-test/round-7/it-te-15-host-check.json：round 7 の診断期間のアクセスログは 400 が 9,277件、Host『app:8000』→ 400。error-report.md IT-GF-055 行：round 7 の IT-122・IT-GF-049・IT-GF-054 の PASS は無効",
+        "reports/integration-test/round-9/dast/dast-supplement-api-summary.json operations：ログインを要する操作の 200／204 と、401 が POST /api/auth/login だけであること（本監査の確認）"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "recommended_fix_direction": "IT-122・IT-GF-054 の判定（または IT-GF-055 と同じアクセスログの判定）に、購入者・管理者のログインを要する代表操作が診断の期間に 2xx を返したことを加える。期待値は NFR-SC-29（ログイン状態で全API を診断）から導出し、既存の閾値は変えない。",
+      "resolved": false,
+      "full_recheck_20261217T0208": "FULL Scope で重大性を再評価：dast_gate.py・dast_server_error_gate.py・dast_supplement_gate.py は前回監査から不変（SHA-256 一致）で、判定に『ログインを要する代表操作が 2xx を返したこと』の確認は未追加のまま。ただし本監査で round 9 の dast-supplement-api-summary.json を独立に照合し、ログインを要する操作（GET /api/auth/me 200、GET /api/admin/orders・GET /api/admin/skus 200、GET /api/cart 24件 200、POST /api/auth/logout 204、DELETE /api/cart/items/{id} 200 等）がログイン状態のまま到達し、401 は POST /api/auth/login の誤った認証情報だけであることを確認した。全 zap-*.json の riskcode 3 以上は DAST-FP-01（Path Traversal 誤検知、8値の検証要求で再確認 ok）の1件だけで未対処0件。今回の NFR-SC-29 の結果の有効性は損なわれておらず、欠落は再実行時の検出力（将来の回帰）に限られるため LOW（advisory、非 Blocking）を維持。根本原因は試験の判定設計で INTEGRATION_TEST。"
+    }
+  ],
+  "previous_issue_followup": [
+    {
+      "issue_id": "SR-IMPL-005〜SR-IMPL-008",
+      "previous": "RESOLVED",
+      "current": "RESOLVED（Production Code 不変、FULL Scope で独立に再確認）"
+    },
+    {
+      "issue_id": "SR-UT-001〜SR-UT-003",
+      "previous": "RESOLVED",
+      "current": "RESOLVED（単体試験 456/456、validation PASS）"
+    },
+    {
+      "issue_id": "SR-IT-001",
+      "previous": "RESOLVED",
+      "current": "RESOLVED（秘密情報の値の照合0件を本監査で再確認）"
+    },
+    {
+      "issue_id": "SR-IT-002",
+      "previous": "RESOLVED",
+      "current": "RESOLVED（全14画面・全24操作の到達を再確認）"
+    },
+    {
+      "issue_id": "SR-IMPL-004",
+      "previous": "OPEN（LOW、REQUIREMENTS）",
+      "current": "OPEN（LOW を維持、advisory、REQUIREMENTS）"
+    },
+    {
+      "issue_id": "SR-IT-003",
+      "previous": "OPEN（LOW、INTEGRATION_TEST）",
+      "current": "OPEN（LOW を維持、advisory、INTEGRATION_TEST）"
+    }
+  ],
+  "new_issues": [],
+  "boundary_notes": [
+    "Security Review は成果物を修正していない。他 Agent を起動していない。experiment_recorder.py は実行していない。リポジトリ直下の .env は削除・変更しておらず、値を出力・記録していない。",
+    "秘密情報・ログイン状態の値は Report に記録していない。照合はメモリ上で行い、件数とファイル名だけを記録した。",
+    "%TEMP%\\mc-it-3ab6e572 に旧一時スタックの上書き設定（stack-override.yaml・testdb-compose.yaml）が残る。参照先の一時 .env は削除済みで、秘密情報の値は含まない（照合0件）。後片付けとしての削除を Orchestrator へ申し送る（本監査では変更しない）。",
+    "ZAP の中以下の指摘（CSP 未設定、HTTP のみ：ENV-01 は HTTP を許容し本番 HTTPS は EXCLUDED、/static/web/ の公開資産への Access-Control-Allow-Origin: *、GET の検索フォームへの Anti-CSRF Tokens Check）は要件の閾値（高以上0件）未満で、新しい要求を求めない。",
+    "Web API のトークンは DB にセッションキーのまま保持される（ADDR-001 の判断。要件はハッシュ保存を求めない）。新しい要求とはしない。",
+    "完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成ではない。",
+    "Requirement ID 参照・Coverage・Report 形式は Traceability Auditor・Deterministic Validator の範囲、一般的な設計・試験品質は Quality Review の範囲。"
+  ],
+  "summary": {
+    "criteria_total": 8,
+    "criteria_pass": 8,
+    "criteria_not_applicable": 0,
+    "criteria_fail": 0,
+    "issues_total": 11,
+    "blocking_issues": 0
+  },
+  "reports": {
+    "json": "reports/security-review/security-review-report.json",
+    "markdown": "reports/security-review/security-review-report.md"
+  },
+  "recommended_route": null,
+  "advisory_routes": [
+    {
+      "issue_id": "SR-IMPL-004",
+      "route": "REQUIREMENTS",
+      "severity": "LOW"
+    },
+    {
+      "issue_id": "SR-IT-003",
+      "route": "INTEGRATION_TEST",
+      "severity": "LOW"
+    }
+  ],
+  "summary_message": "FULL Scope（SDLC 全体）の最終セキュリティレビューは PASS（EXPERIMENT_EXECUTION_TARGETS 内の完了で、全 NFR の達成ではない）。8 Criteria すべて PASS、未解決の Blocking Issue 0件、新規 Issue 0件。過去の Phase 単位の PASS は流用せず独立に再確認した。未解決は LOW の advisory 2件：SR-IMPL-004（要件の『英字』の範囲の明記、REQUIREMENTS）と SR-IT-003（DAST の判定にログイン状態の到達確認がない、INTEGRATION_TEST）で、いずれも重大性を再評価し LOW を維持。"
+}

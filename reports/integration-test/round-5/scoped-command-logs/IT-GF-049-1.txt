@@ -1,0 +1,12 @@
+{
+ "threshold": "システムエラーの応答（5xx）0件",
+ "server_errors": [],
+ "problems": [],
+ "reports_sha256": {
+  "zap-full-buyer.json": "291eb34ffebe3542c92502f04640923ecae9ada9af6aca18aba63f14d98e8bdf",
+  "zap-full-admin.json": "828a211a6f1142fc7b9b6b271b2d60b38fb69ef046781b65cf8eff0a5534ff6b",
+  "zap-api-buyer.json": "9c9dd1ee15551ed8eab8adf7ddb49ff7c6dc955788310ce68337a9b47ab2e160",
+  "zap-api-admin.json": "48934c55df69f4e7a805560fed8b56fa45f050efbd6e93dd5e1f34b66ad609fb"
+ }
+}
+システムエラーの応答：0件、結果の問題：0件

@@ -1,0 +1,86 @@
+{# trace: ADDR-008, ADDR-014 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}カート{% endblock %}
+{% block content %}
+<h1>カート</h1>
+{% if cart.items %}
+<table class="list">
+  <thead><tr><th>商品名</th><th>規格名</th><th>SKU</th><th>単価</th><th>数量</th><th>明細金額</th><th>在庫数量</th><th></th></tr></thead>
+  <tbody>
+  {% for line in cart.items %}
+    <tr>
+      <td><a href="{% url 'web:product-detail' line.product_id %}">{{ line.product_name }}</a></td>
+      <td>{{ line.spec_name }}</td>
+      <td>{{ line.sku }}</td>
+      <td>{{ line.unit_price|price_pair }}</td>
+      <td>
+        <form method="post" action="{% url 'web:cart-change-quantity' line.cart_item_id %}" class="inline-form" data-once>
+          {% csrf_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+          {% with key=line.cart_item_id|stringformat:"d" %}
+          <label for="quantity-{{ line.cart_item_id }}">数量</label>
+          <input type="text" id="quantity-{{ line.cart_item_id }}" name="quantity" size="3" inputmode="numeric"
+                 value="{% if key in item_inputs %}{{ item_inputs|get_item:key }}{% else %}{{ line.quantity }}{% endif %}">
+          <button type="submit">数量を変更</button>
+          {% if key in item_errors %}<span class="field-error">{{ item_errors|get_item:key }}</span>{% endif %}
+          {% endwith %}
+        </form>
+      </td>
+      <td>{{ line.line_amount|yen }}（税抜）</td>
+      <td>{{ line.stock_quantity }}個
+        {% if line.quantity > line.stock_quantity %}<span class="warning">在庫が不足しています（現在の在庫数量：{{ line.stock_quantity }}個）。数量を変更してください。</span>{% endif %}
+      </td>
+      <td>
+        <form method="post" action="{% url 'web:cart-remove-item' line.cart_item_id %}" class="inline-form" data-once
+              data-confirm="{{ line.product_name }}（{{ line.spec_name }}）をカートから削除します。よろしいですか？">
+          {% csrf_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+          <button type="submit">削除</button>
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>カートに商品がありません。</p>
+{% endif %}
+<p>合計点数：{{ cart.total_quantity }}点</p>
+
+<section class="coupon">
+  <h2>クーポン</h2>
+  {% if cart.coupon %}
+    <dl class="detail">
+      <dt>クーポンコード</dt><dd>{{ cart.coupon.code }}</dd>
+      <dt>クーポン名</dt><dd>{{ cart.coupon.name }}</dd>
+      <dt>割引内容</dt><dd>{{ cart.coupon|discount_text }}</dd>
+      <dt>最低購入金額</dt><dd>{% if cart.coupon.min_purchase_amount %}小計{{ cart.coupon.min_purchase_amount|yen }}以上で利用可{% else %}条件なし{% endif %}</dd>
+      <dt>有効期間</dt><dd>{{ cart.coupon.valid_from|datetime_jp }} 〜 {{ cart.coupon.valid_to|datetime_jp }}</dd>
+      <dt>適用状況</dt>
+      <dd>{% if cart.coupon.applicable %}適用中{% else %}適用条件を満たしていません（{{ cart.coupon.inapplicable_reason|inapplicable_label }}）。このままでは注文を確定できません。クーポンを解除するか、条件を満たしてください。{% endif %}</dd>
+    </dl>
+    <form method="post" action="{% url 'web:cart-remove-coupon' %}" data-once>
+      {% csrf_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+      <button type="submit">解除する</button>
+    </form>
+  {% else %}
+    <form method="post" action="{% url 'web:cart-apply-coupon' %}" data-once>
+      {% csrf_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+      <label for="coupon_code">クーポンコード</label>
+      <input type="text" id="coupon_code" name="coupon_code" value="{{ coupon_input }}">
+      <button type="submit">適用する</button>
+      {% for reason in coupon_errors %}<span class="field-error">{{ reason }}</span>{% endfor %}
+    </form>
+  {% endif %}
+</section>
+
+<section>
+  <h2>金額</h2>
+  {% include "web/_breakdown.html" with amounts=cart.breakdown %}
+  <p class="hint">割引後小計が5,000円以上の場合、送料は無料です（5,000円未満は送料500円）。</p>
+  {% if cart.items %}<p class="hint">在庫は注文確定時に確保します。価格は注文確定時点の価格で確定します。</p>{% endif %}
+</section>
+<p>
+  {% if cart.items %}<a class="button" href="{% url 'web:checkout' %}">注文手続きへ進む</a>{% endif %}
+  <a href="{% url 'web:product-list' %}">買い物を続ける</a>
+</p>
+{% endblock %}

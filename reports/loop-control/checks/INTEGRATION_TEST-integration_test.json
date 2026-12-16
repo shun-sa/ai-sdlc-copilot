@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "exit_code": 0,
+  "check_id": "integration_test",
+  "errors": [],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

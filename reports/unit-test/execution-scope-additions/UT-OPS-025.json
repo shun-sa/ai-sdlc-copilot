@@ -1,0 +1,15 @@
+{
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_id": "UT-OPS-025",
+  "decision": {
+    "category": "FUNCTIONAL",
+    "basis_requirement_id": "FR-060",
+    "reason": "機能検証（単体テスト）。比較実験の実施対象"
+  }
+}

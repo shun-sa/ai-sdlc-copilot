@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "audit_scope": "ADDR",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "56e2400f6af4775a62cca09952ddbf97a5b24cff0d80ebaee16232483fd86ce9",
+  "errors": [],
+  "warnings": [],
+  "issues": [],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

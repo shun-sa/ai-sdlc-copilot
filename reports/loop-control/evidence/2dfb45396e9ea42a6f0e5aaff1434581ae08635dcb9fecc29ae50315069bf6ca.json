@@ -1,0 +1,14 @@
+﻿{
+    "commands":  [
+                     "docker compose build (exit 0)",
+                     "docker compose run --rm --no-deps -T app ruff check . (exit 0)",
+                     "docker compose run --rm --no-deps -T app python manage.py check (exit 0)",
+                     "docker compose config --quiet (exit 0)"
+                 ],
+    "status":  "PASS",
+    "check_id":  "build",
+    "errors":  [
+
+               ],
+    "audit_scope":  "IMPLEMENTATION"
+}

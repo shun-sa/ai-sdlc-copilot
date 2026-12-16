@@ -1,0 +1,2035 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "agent": "Integration Test Agent",
+  "parent": "SDLC Orchestrator",
+  "generated_at": "2026-12-16T16:28:35.231017+00:00",
+  "status": "SUCCESS",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "completion_basis": "EXPERIMENT_EXECUTION_TARGETS",
+  "completion_note": "round 9 で全実施対象 143件（AI INITIAL の実施対象 122件＋GAP_FILL の実施対象 21件）を実行し全件 PASS（143/143）。IT-DEF-03（IT-GF-053、NFR-SC-07）はProduction 修正と ENV-01 の .env の再生成の後、round 7・8・9 で対象・関連ケースが PASS、round 9 で全実施対象が PASS し解消。round 7 の TEST_ERROR IT-TE-15（一時スタックの許可ホストに ZAP の対象名 app がなく診断が 400 で拒否。round 7：142/143 PASS、FAIL IT-GF-055）は試験環境の Fixture の修正で解消、round 8 の IT-TE-16（IT-037 の同時要求の前提条件の不成立、Flaky の疑い。round 8：142/143 PASS）は変更なしの round 9 と追加3回の反復で再現せず。未解決0件。完了は EXPERIMENT_EXECUTION_TARGETS（実施対象）内の完了であり、EXCLUDED 99件は性能・負荷・耐久・運用系の実測と将来運用・該当なしのケース設計・トレースまで（実行なし）で、全 NFR の達成・本番受入済みを意味しない",
+  "execution_round": 9,
+  "test_summary": {
+    "ai_initial": {
+      "total": 187,
+      "passed": 122,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 65
+    },
+    "ai_gap_fill": {
+      "total": 55,
+      "passed": 21,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 34
+    },
+    "external": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0
+    },
+    "total": {
+      "total": 242,
+      "passed": 143,
+      "failed": 0,
+      "blocked": 0,
+      "excluded": 99
+    }
+  },
+  "execution_summary": {
+    "planned_total": 242,
+    "execution_target_total": 143,
+    "excluded_total": 99,
+    "excluded_case_ids": [
+      "IT-EX-001",
+      "IT-EX-002",
+      "IT-EX-003",
+      "IT-EX-004",
+      "IT-EX-005",
+      "IT-EX-006",
+      "IT-EX-007",
+      "IT-EX-008",
+      "IT-EX-009",
+      "IT-EX-010",
+      "IT-EX-011",
+      "IT-EX-012",
+      "IT-EX-013",
+      "IT-EX-014",
+      "IT-EX-015",
+      "IT-EX-016",
+      "IT-EX-017",
+      "IT-EX-018",
+      "IT-EX-019",
+      "IT-EX-020",
+      "IT-EX-021",
+      "IT-EX-022",
+      "IT-EX-023",
+      "IT-EX-024",
+      "IT-EX-025",
+      "IT-EX-026",
+      "IT-EX-027",
+      "IT-EX-028",
+      "IT-EX-029",
+      "IT-EX-030",
+      "IT-EX-031",
+      "IT-EX-032",
+      "IT-EX-033",
+      "IT-EX-034",
+      "IT-EX-035",
+      "IT-EX-036",
+      "IT-EX-037",
+      "IT-EX-038",
+      "IT-EX-039",
+      "IT-EX-040",
+      "IT-EX-041",
+      "IT-EX-042",
+      "IT-EX-043",
+      "IT-EX-044",
+      "IT-EX-045",
+      "IT-EX-046",
+      "IT-EX-047",
+      "IT-EX-048",
+      "IT-EX-049",
+      "IT-EX-050",
+      "IT-EX-051",
+      "IT-EX-052",
+      "IT-EX-053",
+      "IT-EX-054",
+      "IT-EX-055",
+      "IT-EX-056",
+      "IT-EX-057",
+      "IT-EX-058",
+      "IT-EX-059",
+      "IT-EX-060",
+      "IT-EX-061",
+      "IT-EX-062",
+      "IT-EX-063",
+      "IT-EX-064",
+      "IT-EX-065",
+      "IT-GF-001",
+      "IT-GF-002",
+      "IT-GF-003",
+      "IT-GF-004",
+      "IT-GF-005",
+      "IT-GF-006",
+      "IT-GF-007",
+      "IT-GF-008",
+      "IT-GF-009",
+      "IT-GF-010",
+      "IT-GF-011",
+      "IT-GF-012",
+      "IT-GF-013",
+      "IT-GF-014",
+      "IT-GF-015",
+      "IT-GF-016",
+      "IT-GF-017",
+      "IT-GF-018",
+      "IT-GF-019",
+      "IT-GF-020",
+      "IT-GF-021",
+      "IT-GF-022",
+      "IT-GF-023",
+      "IT-GF-024",
+      "IT-GF-025",
+      "IT-GF-026",
+      "IT-GF-027",
+      "IT-GF-028",
+      "IT-GF-029",
+      "IT-GF-030",
+      "IT-GF-031",
+      "IT-GF-032",
+      "IT-GF-033",
+      "IT-GF-034"
+    ],
+    "passed": 143,
+    "all_planned_pass_rate": 59.09,
+    "execution_pass_rate": 100.0,
+    "by_result": {
+      "PASS": 143,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 99
+    },
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_counts": {
+    "ai_initial": 187,
+    "ai_gap_fill": 55,
+    "external": 0,
+    "total": 242,
+    "execution_targets": 143,
+    "excluded": 99
+  },
+  "coverage": {
+    "initial": {
+      "required": 241,
+      "common": 0,
+      "ai_only": 203,
+      "external_only": 0,
+      "missing": 38,
+      "ai_initial_coverage_rate": 84.23,
+      "external_coverage_rate": null,
+      "combined_initial_coverage_rate": 84.23,
+      "fixed_before_gap_fill": true
+    },
+    "final": {
+      "covered": 241,
+      "missing": 0,
+      "final_coverage_rate": 100.0,
+      "gap_fill_cases": 55
+    },
+    "gaps": [
+      {
+        "coverage_key": "NFR-AV-02:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-001",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-03:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-002",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-04:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-003",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-05:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-004",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-07:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-005",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-08:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-006",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-09:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-007",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-10:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-008",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-11:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-009",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-AV-12:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-010",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-EN-06:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-011",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-EN-07:STATIC_QUALITY",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-035",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-EN-10:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-012",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-EN-13:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-013",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-LG-03:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-014",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-LG-07:DYNAMIC_SECURITY",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-037",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-LG-07:FUNCTIONAL",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-036",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-LG-08:FUNCTIONAL",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-038",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-LG-10:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-015",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-MG-05:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-016",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-MG-06:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-017",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-02:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-018",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-03:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-019",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-08:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-020",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-09:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-021",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-10:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-022",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-14:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-023",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-16:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-024",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-OM-19:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-025",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-PF-12:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-026",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-PF-13:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-027",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-02:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-028",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-13:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-029",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-14:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-030",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-17:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-031",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-20:FUTURE_OPERATIONS",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-032",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-27:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-033",
+        "generation_stage": "GAP_FILL"
+      },
+      {
+        "coverage_key": "NFR-SC-28:NOT_APPLICABLE",
+        "classification": "MISSING",
+        "reason": "AI INITIAL に該当する検証観点のケースがない",
+        "filled_by": "IT-GF-034",
+        "generation_stage": "GAP_FILL"
+      }
+    ]
+  },
+  "test_item_snapshots": {
+    "index": "reports/integration-test/integration-test-item-snapshots.json",
+    "start": {
+      "path": "runs/RUN-20261216T001912-3ab6e572/integration-test-items-start.json",
+      "sha256": "9d9c6368dafa097b5757ce34b315addb36661f1e600a7d83046304ee92a2add3",
+      "summary": {
+        "total": 227,
+        "passed": 114,
+        "pass_rate": 50.22,
+        "by_result": {
+          "PASS": 114,
+          "FAIL": 14,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 227,
+          "execution_target_total": 128,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-EX-001",
+            "IT-EX-002",
+            "IT-EX-003",
+            "IT-EX-004",
+            "IT-EX-005",
+            "IT-EX-006",
+            "IT-EX-007",
+            "IT-EX-008",
+            "IT-EX-009",
+            "IT-EX-010",
+            "IT-EX-011",
+            "IT-EX-012",
+            "IT-EX-013",
+            "IT-EX-014",
+            "IT-EX-015",
+            "IT-EX-016",
+            "IT-EX-017",
+            "IT-EX-018",
+            "IT-EX-019",
+            "IT-EX-020",
+            "IT-EX-021",
+            "IT-EX-022",
+            "IT-EX-023",
+            "IT-EX-024",
+            "IT-EX-025",
+            "IT-EX-026",
+            "IT-EX-027",
+            "IT-EX-028",
+            "IT-EX-029",
+            "IT-EX-030",
+            "IT-EX-031",
+            "IT-EX-032",
+            "IT-EX-033",
+            "IT-EX-034",
+            "IT-EX-035",
+            "IT-EX-036",
+            "IT-EX-037",
+            "IT-EX-038",
+            "IT-EX-039",
+            "IT-EX-040",
+            "IT-EX-041",
+            "IT-EX-042",
+            "IT-EX-043",
+            "IT-EX-044",
+            "IT-EX-045",
+            "IT-EX-046",
+            "IT-EX-047",
+            "IT-EX-048",
+            "IT-EX-049",
+            "IT-EX-050",
+            "IT-EX-051",
+            "IT-EX-052",
+            "IT-EX-053",
+            "IT-EX-054",
+            "IT-EX-055",
+            "IT-EX-056",
+            "IT-EX-057",
+            "IT-EX-058",
+            "IT-EX-059",
+            "IT-EX-060",
+            "IT-EX-061",
+            "IT-EX-062",
+            "IT-EX-063",
+            "IT-EX-064",
+            "IT-EX-065",
+            "IT-GF-001",
+            "IT-GF-002",
+            "IT-GF-003",
+            "IT-GF-004",
+            "IT-GF-005",
+            "IT-GF-006",
+            "IT-GF-007",
+            "IT-GF-008",
+            "IT-GF-009",
+            "IT-GF-010",
+            "IT-GF-011",
+            "IT-GF-012",
+            "IT-GF-013",
+            "IT-GF-014",
+            "IT-GF-015",
+            "IT-GF-016",
+            "IT-GF-017",
+            "IT-GF-018",
+            "IT-GF-019",
+            "IT-GF-020",
+            "IT-GF-021",
+            "IT-GF-022",
+            "IT-GF-023",
+            "IT-GF-024",
+            "IT-GF-025",
+            "IT-GF-026",
+            "IT-GF-027",
+            "IT-GF-028",
+            "IT-GF-029",
+            "IT-GF-030",
+            "IT-GF-031",
+            "IT-GF-032",
+            "IT-GF-033",
+            "IT-GF-034"
+          ],
+          "passed": 114,
+          "all_planned_pass_rate": 50.22,
+          "execution_pass_rate": 89.06,
+          "by_result": {
+            "PASS": 114,
+            "FAIL": 14,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    },
+    "completion": {
+      "path": "runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000004.json",
+      "sha256": "1b7a46cf0a20c4dc3e0a80f52edbc15cba8bb26be02cfcaaa6cc1350d2722f3d",
+      "summary": {
+        "total": 242,
+        "passed": 143,
+        "pass_rate": 59.09,
+        "by_result": {
+          "PASS": 143,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 242,
+          "execution_target_total": 143,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-EX-001",
+            "IT-EX-002",
+            "IT-EX-003",
+            "IT-EX-004",
+            "IT-EX-005",
+            "IT-EX-006",
+            "IT-EX-007",
+            "IT-EX-008",
+            "IT-EX-009",
+            "IT-EX-010",
+            "IT-EX-011",
+            "IT-EX-012",
+            "IT-EX-013",
+            "IT-EX-014",
+            "IT-EX-015",
+            "IT-EX-016",
+            "IT-EX-017",
+            "IT-EX-018",
+            "IT-EX-019",
+            "IT-EX-020",
+            "IT-EX-021",
+            "IT-EX-022",
+            "IT-EX-023",
+            "IT-EX-024",
+            "IT-EX-025",
+            "IT-EX-026",
+            "IT-EX-027",
+            "IT-EX-028",
+            "IT-EX-029",
+            "IT-EX-030",
+            "IT-EX-031",
+            "IT-EX-032",
+            "IT-EX-033",
+            "IT-EX-034",
+            "IT-EX-035",
+            "IT-EX-036",
+            "IT-EX-037",
+            "IT-EX-038",
+            "IT-EX-039",
+            "IT-EX-040",
+            "IT-EX-041",
+            "IT-EX-042",
+            "IT-EX-043",
+            "IT-EX-044",
+            "IT-EX-045",
+            "IT-EX-046",
+            "IT-EX-047",
+            "IT-EX-048",
+            "IT-EX-049",
+            "IT-EX-050",
+            "IT-EX-051",
+            "IT-EX-052",
+            "IT-EX-053",
+            "IT-EX-054",
+            "IT-EX-055",
+            "IT-EX-056",
+            "IT-EX-057",
+            "IT-EX-058",
+            "IT-EX-059",
+            "IT-EX-060",
+            "IT-EX-061",
+            "IT-EX-062",
+            "IT-EX-063",
+            "IT-EX-064",
+            "IT-EX-065",
+            "IT-GF-001",
+            "IT-GF-002",
+            "IT-GF-003",
+            "IT-GF-004",
+            "IT-GF-005",
+            "IT-GF-006",
+            "IT-GF-007",
+            "IT-GF-008",
+            "IT-GF-009",
+            "IT-GF-010",
+            "IT-GF-011",
+            "IT-GF-012",
+            "IT-GF-013",
+            "IT-GF-014",
+            "IT-GF-015",
+            "IT-GF-016",
+            "IT-GF-017",
+            "IT-GF-018",
+            "IT-GF-019",
+            "IT-GF-020",
+            "IT-GF-021",
+            "IT-GF-022",
+            "IT-GF-023",
+            "IT-GF-024",
+            "IT-GF-025",
+            "IT-GF-026",
+            "IT-GF-027",
+            "IT-GF-028",
+            "IT-GF-029",
+            "IT-GF-030",
+            "IT-GF-031",
+            "IT-GF-032",
+            "IT-GF-033",
+            "IT-GF-034"
+          ],
+          "passed": 143,
+          "all_planned_pass_rate": 59.09,
+          "execution_pass_rate": 100.0,
+          "by_result": {
+            "PASS": 143,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    },
+    "comparison": {
+      "first_execution_target_pass_rate": 89.06,
+      "completion_target_pass_rate": 100.0,
+      "execution_pass_rate_change_points": 10.94,
+      "first_execution_scope": {
+        "planned_total": 227,
+        "execution_target_total": 128,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-EX-001",
+          "IT-EX-002",
+          "IT-EX-003",
+          "IT-EX-004",
+          "IT-EX-005",
+          "IT-EX-006",
+          "IT-EX-007",
+          "IT-EX-008",
+          "IT-EX-009",
+          "IT-EX-010",
+          "IT-EX-011",
+          "IT-EX-012",
+          "IT-EX-013",
+          "IT-EX-014",
+          "IT-EX-015",
+          "IT-EX-016",
+          "IT-EX-017",
+          "IT-EX-018",
+          "IT-EX-019",
+          "IT-EX-020",
+          "IT-EX-021",
+          "IT-EX-022",
+          "IT-EX-023",
+          "IT-EX-024",
+          "IT-EX-025",
+          "IT-EX-026",
+          "IT-EX-027",
+          "IT-EX-028",
+          "IT-EX-029",
+          "IT-EX-030",
+          "IT-EX-031",
+          "IT-EX-032",
+          "IT-EX-033",
+          "IT-EX-034",
+          "IT-EX-035",
+          "IT-EX-036",
+          "IT-EX-037",
+          "IT-EX-038",
+          "IT-EX-039",
+          "IT-EX-040",
+          "IT-EX-041",
+          "IT-EX-042",
+          "IT-EX-043",
+          "IT-EX-044",
+          "IT-EX-045",
+          "IT-EX-046",
+          "IT-EX-047",
+          "IT-EX-048",
+          "IT-EX-049",
+          "IT-EX-050",
+          "IT-EX-051",
+          "IT-EX-052",
+          "IT-EX-053",
+          "IT-EX-054",
+          "IT-EX-055",
+          "IT-EX-056",
+          "IT-EX-057",
+          "IT-EX-058",
+          "IT-EX-059",
+          "IT-EX-060",
+          "IT-EX-061",
+          "IT-EX-062",
+          "IT-EX-063",
+          "IT-EX-064",
+          "IT-EX-065",
+          "IT-GF-001",
+          "IT-GF-002",
+          "IT-GF-003",
+          "IT-GF-004",
+          "IT-GF-005",
+          "IT-GF-006",
+          "IT-GF-007",
+          "IT-GF-008",
+          "IT-GF-009",
+          "IT-GF-010",
+          "IT-GF-011",
+          "IT-GF-012",
+          "IT-GF-013",
+          "IT-GF-014",
+          "IT-GF-015",
+          "IT-GF-016",
+          "IT-GF-017",
+          "IT-GF-018",
+          "IT-GF-019",
+          "IT-GF-020",
+          "IT-GF-021",
+          "IT-GF-022",
+          "IT-GF-023",
+          "IT-GF-024",
+          "IT-GF-025",
+          "IT-GF-026",
+          "IT-GF-027",
+          "IT-GF-028",
+          "IT-GF-029",
+          "IT-GF-030",
+          "IT-GF-031",
+          "IT-GF-032",
+          "IT-GF-033",
+          "IT-GF-034"
+        ],
+        "passed": 114,
+        "all_planned_pass_rate": 50.22,
+        "execution_pass_rate": 89.06,
+        "by_result": {
+          "PASS": 114,
+          "FAIL": 14,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      },
+      "completion_execution_scope": {
+        "planned_total": 242,
+        "execution_target_total": 143,
+        "excluded_total": 99,
+        "excluded_case_ids": [
+          "IT-EX-001",
+          "IT-EX-002",
+          "IT-EX-003",
+          "IT-EX-004",
+          "IT-EX-005",
+          "IT-EX-006",
+          "IT-EX-007",
+          "IT-EX-008",
+          "IT-EX-009",
+          "IT-EX-010",
+          "IT-EX-011",
+          "IT-EX-012",
+          "IT-EX-013",
+          "IT-EX-014",
+          "IT-EX-015",
+          "IT-EX-016",
+          "IT-EX-017",
+          "IT-EX-018",
+          "IT-EX-019",
+          "IT-EX-020",
+          "IT-EX-021",
+          "IT-EX-022",
+          "IT-EX-023",
+          "IT-EX-024",
+          "IT-EX-025",
+          "IT-EX-026",
+          "IT-EX-027",
+          "IT-EX-028",
+          "IT-EX-029",
+          "IT-EX-030",
+          "IT-EX-031",
+          "IT-EX-032",
+          "IT-EX-033",
+          "IT-EX-034",
+          "IT-EX-035",
+          "IT-EX-036",
+          "IT-EX-037",
+          "IT-EX-038",
+          "IT-EX-039",
+          "IT-EX-040",
+          "IT-EX-041",
+          "IT-EX-042",
+          "IT-EX-043",
+          "IT-EX-044",
+          "IT-EX-045",
+          "IT-EX-046",
+          "IT-EX-047",
+          "IT-EX-048",
+          "IT-EX-049",
+          "IT-EX-050",
+          "IT-EX-051",
+          "IT-EX-052",
+          "IT-EX-053",
+          "IT-EX-054",
+          "IT-EX-055",
+          "IT-EX-056",
+          "IT-EX-057",
+          "IT-EX-058",
+          "IT-EX-059",
+          "IT-EX-060",
+          "IT-EX-061",
+          "IT-EX-062",
+          "IT-EX-063",
+          "IT-EX-064",
+          "IT-EX-065",
+          "IT-GF-001",
+          "IT-GF-002",
+          "IT-GF-003",
+          "IT-GF-004",
+          "IT-GF-005",
+          "IT-GF-006",
+          "IT-GF-007",
+          "IT-GF-008",
+          "IT-GF-009",
+          "IT-GF-010",
+          "IT-GF-011",
+          "IT-GF-012",
+          "IT-GF-013",
+          "IT-GF-014",
+          "IT-GF-015",
+          "IT-GF-016",
+          "IT-GF-017",
+          "IT-GF-018",
+          "IT-GF-019",
+          "IT-GF-020",
+          "IT-GF-021",
+          "IT-GF-022",
+          "IT-GF-023",
+          "IT-GF-024",
+          "IT-GF-025",
+          "IT-GF-026",
+          "IT-GF-027",
+          "IT-GF-028",
+          "IT-GF-029",
+          "IT-GF-030",
+          "IT-GF-031",
+          "IT-GF-032",
+          "IT-GF-033",
+          "IT-GF-034"
+        ],
+        "passed": 143,
+        "all_planned_pass_rate": 59.09,
+        "execution_pass_rate": 100.0,
+        "by_result": {
+          "PASS": 143,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+      },
+      "first_execution_pass_rate": 50.22,
+      "completion_pass_rate": 59.09,
+      "pass_rate_change_points": 8.87,
+      "first_execution_total": 227,
+      "completion_total": 242,
+      "added_case_ids": [
+        "IT-GF-041",
+        "IT-GF-042",
+        "IT-GF-043",
+        "IT-GF-044",
+        "IT-GF-045",
+        "IT-GF-046",
+        "IT-GF-047",
+        "IT-GF-048",
+        "IT-GF-049",
+        "IT-GF-050",
+        "IT-GF-051",
+        "IT-GF-052",
+        "IT-GF-053",
+        "IT-GF-054",
+        "IT-GF-055"
+      ],
+      "first_execution_cases_at_completion": {
+        "total": 227,
+        "passed": 128,
+        "pass_rate": 56.39,
+        "by_result": {
+          "PASS": 128,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0,
+          "EXCLUDED": 99
+        },
+        "execution_summary": {
+          "planned_total": 227,
+          "execution_target_total": 128,
+          "excluded_total": 99,
+          "excluded_case_ids": [
+            "IT-EX-001",
+            "IT-EX-002",
+            "IT-EX-003",
+            "IT-EX-004",
+            "IT-EX-005",
+            "IT-EX-006",
+            "IT-EX-007",
+            "IT-EX-008",
+            "IT-EX-009",
+            "IT-EX-010",
+            "IT-EX-011",
+            "IT-EX-012",
+            "IT-EX-013",
+            "IT-EX-014",
+            "IT-EX-015",
+            "IT-EX-016",
+            "IT-EX-017",
+            "IT-EX-018",
+            "IT-EX-019",
+            "IT-EX-020",
+            "IT-EX-021",
+            "IT-EX-022",
+            "IT-EX-023",
+            "IT-EX-024",
+            "IT-EX-025",
+            "IT-EX-026",
+            "IT-EX-027",
+            "IT-EX-028",
+            "IT-EX-029",
+            "IT-EX-030",
+            "IT-EX-031",
+            "IT-EX-032",
+            "IT-EX-033",
+            "IT-EX-034",
+            "IT-EX-035",
+            "IT-EX-036",
+            "IT-EX-037",
+            "IT-EX-038",
+            "IT-EX-039",
+            "IT-EX-040",
+            "IT-EX-041",
+            "IT-EX-042",
+            "IT-EX-043",
+            "IT-EX-044",
+            "IT-EX-045",
+            "IT-EX-046",
+            "IT-EX-047",
+            "IT-EX-048",
+            "IT-EX-049",
+            "IT-EX-050",
+            "IT-EX-051",
+            "IT-EX-052",
+            "IT-EX-053",
+            "IT-EX-054",
+            "IT-EX-055",
+            "IT-EX-056",
+            "IT-EX-057",
+            "IT-EX-058",
+            "IT-EX-059",
+            "IT-EX-060",
+            "IT-EX-061",
+            "IT-EX-062",
+            "IT-EX-063",
+            "IT-EX-064",
+            "IT-EX-065",
+            "IT-GF-001",
+            "IT-GF-002",
+            "IT-GF-003",
+            "IT-GF-004",
+            "IT-GF-005",
+            "IT-GF-006",
+            "IT-GF-007",
+            "IT-GF-008",
+            "IT-GF-009",
+            "IT-GF-010",
+            "IT-GF-011",
+            "IT-GF-012",
+            "IT-GF-013",
+            "IT-GF-014",
+            "IT-GF-015",
+            "IT-GF-016",
+            "IT-GF-017",
+            "IT-GF-018",
+            "IT-GF-019",
+            "IT-GF-020",
+            "IT-GF-021",
+            "IT-GF-022",
+            "IT-GF-023",
+            "IT-GF-024",
+            "IT-GF-025",
+            "IT-GF-026",
+            "IT-GF-027",
+            "IT-GF-028",
+            "IT-GF-029",
+            "IT-GF-030",
+            "IT-GF-031",
+            "IT-GF-032",
+            "IT-GF-033",
+            "IT-GF-034"
+          ],
+          "passed": 128,
+          "all_planned_pass_rate": 56.39,
+          "execution_pass_rate": 100.0,
+          "by_result": {
+            "PASS": 128,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 99
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      }
+    }
+  },
+  "errors": {
+    "summary": {
+      "total_errors": 22,
+      "errors_by_origin": {
+        "AI_GENERATED": 22,
+        "EXTERNAL": 0
+      },
+      "errors_by_cause": {
+        "TEST_ERROR": 19,
+        "IMPLEMENTATION_ERROR": 3
+      },
+      "unique_defects": 19,
+      "unresolved": 0
+    },
+    "unresolved": []
+  },
+  "defects": [
+    {
+      "defect_id": "IT-DEF-01",
+      "classification": "IMPLEMENTATION_ERROR",
+      "detected_by_cases": [
+        "IT-077"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": "INITIAL",
+      "requirement_id": "NFR-US-02",
+      "root_cause": "body の min-width: 1280px は縦スクロールバー分（15px）を考慮しておらず、表示領域1280pxで縦スクロールバーがある画面の文書幅が表示幅を超える",
+      "error_location": "app/web/static/web/css/site.css:2",
+      "error_location_identifiable": true,
+      "expected": "表示領域 1280×720 の全画面で横スクロールバーが出ない（scrollWidth ≦ clientWidth）",
+      "actual": "Chrome・Edge とも14画面中7画面で scrollWidth 1280 ＞ clientWidth 1265（先頭 SCR-001）",
+      "route": "IMPLEMENTATION_FIX_REQUIRED（Production Code は結合試験工程で修正しない）",
+      "resolved": true,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "rounds": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "note": "Production の修正後、round 4 で対象ケース（IT-077）が PASS。関連ケース（ブラウザの IT-076・IT-078〜IT-081）も PASS。round 4 の全実施対象は TEST_ERROR 3件（IT-TE-12〜14、本欠陥と無関係）を除き PASS、修正後の round 5 で全実施対象 137/137 PASS"
+      },
+      "resolved_in_round": 4,
+      "fixed_by": "Implementation（app/web/static/web/css/site.css：body の min-width を削除）"
+    },
+    {
+      "defect_id": "IT-DEF-02",
+      "classification": "IMPLEMENTATION_ERROR",
+      "detected_by_cases": [
+        "IT-112"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": "INITIAL",
+      "requirement_id": "NFR-SC-11",
+      "related_adr": [
+        "ADDR-017"
+      ],
+      "root_cause": "app/requirements.txt が djangorestframework を 3.16.1 に固定しており、2026-10-22 公開の CVSS 7.0 以上の既知脆弱性（3.18.2 で修正）を含む版を使っている",
+      "error_location": "app/requirements.txt（djangorestframework==3.16.1）",
+      "error_location_identifiable": true,
+      "expected": "依存ライブラリの CVSS 7.0 以上の既知脆弱性（未対処）0件",
+      "actual": "djangorestframework 3.16.1：GHSA-33wh-fxxf-88vv（7.5）、GHSA-3547-9m27-7rxg（7.5）、GHSA-xw6w-gcfp-cf8m（7.4）の3件。ほか 7.0 未満：djangorestframework の 5.3・4.3 等、pytest 8.4.2 の 6.8（閾値未満のため判定対象外）",
+      "evidence": "reports/integration-test/dependency-audit.json、reports/integration-test/round-3/scoped-command-logs/IT-112-1.txt",
+      "route": "IMPLEMENTATION_FIX_REQUIRED（同じ製品の修正版 3.18.2 以上への更新、ADDR-017。Production Code は結合試験工程で修正しない）",
+      "resolved": true,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "rounds": [
+          3,
+          4,
+          5
+        ],
+        "note": "Production の修正後、round 4 で対象ケース（IT-112）が PASS。関連ケース（依存の更新の影響を受ける API の全ケース・IT-GF-041〜049）も PASS。round 4 の全実施対象は TEST_ERROR 3件（IT-TE-12〜14、本欠陥と無関係）を除き PASS、修正後の round 5 で全実施対象 137/137 PASS"
+      },
+      "resolved_in_round": 4,
+      "fixed_by": "Implementation（app/requirements.txt：djangorestframework==3.18.3、ADDR-017。試験の venv も同じ版へ更新）"
+    },
+    {
+      "defect_id": "IT-DEF-03",
+      "classification": "IMPLEMENTATION_ERROR",
+      "detected_by_cases": [
+        "IT-GF-053"
+      ],
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-07",
+      "related_adr": [
+        "ADDR-013"
+      ],
+      "root_cause": "Production の設定の記入例 .env.example が POSTGRES_USER に値を持ち、README が DB の利用者名に記入例の値を使うよう案内しているため、ENV-01 の DB の利用者名（秘密情報）がリポジトリに含まれる公開の値になっている",
+      "error_location": ".env.example（POSTGRES_USER の行。L13）、README.md（環境別設定一覧 L65「DB名・ユーザーは記入例」）",
+      "error_location_identifiable": true,
+      "expected": "記入例の DJANGO_SECRET_KEY・POSTGRES_USER・POSTGRES_PASSWORD は空欄、ENV-01 の秘密情報の値を含むファイル0件・履歴0件（NFR-SC-07 目標値：平文混入件数0件、8.1 節の秘密情報の定義、ADDR-013 4章）",
+      "actual": "POSTGRES_USER に値あり。ENV-01 の .env の DB 利用者名の値を含むファイル 27件・履歴 9コミット（DJANGO_SECRET_KEY・POSTGRES_PASSWORD の値は0件）",
+      "evidence": "reports/integration-test/junit.xml（test_example_file_and_repository_contain_no_secret_values_including_database_user_name）、reports/integration-test/round-6/it-gf-053-secret-hits.json（ファイル名・件数だけ。値は記録しない）",
+      "route": "IMPLEMENTATION_FIX_REQUIRED（.env.example の POSTGRES_USER を空欄にし、README の案内を『各環境で推測困難な値を設定・秘匿』に改め、ENV-01 の .env の DB 利用者名をリポジトリに含まれない値へ変更する。Production・ENV-01 の .env は結合試験工程で変更しない）",
+      "resolved": true,
+      "rerun": {
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "full_suite": "PASS",
+        "rounds": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "target_case_results": {
+          "round_7": {
+            "IT-GF-053": "PASS"
+          },
+          "round_8": {
+            "IT-GF-053": "PASS"
+          },
+          "round_9": {
+            "IT-GF-053": "PASS"
+          }
+        },
+        "related_case_results": {
+          "round_7": {
+            "IT-104": "PASS",
+            "IT-110": "PASS"
+          },
+          "round_8": {
+            "IT-104": "PASS",
+            "IT-110": "PASS"
+          },
+          "round_9": {
+            "IT-104": "PASS",
+            "IT-110": "PASS"
+          }
+        },
+        "full_suite_result": {
+          "round_7": {
+            "execution_target_total": 143,
+            "passed": 142,
+            "by_result": {
+              "PASS": 142,
+              "FAIL": 1,
+              "ERROR": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "NOT_RUN": 0,
+              "EXCLUDED": 99
+            },
+            "note": "PASS 以外は IT-GF-055（IT-TE-15、本欠陥と無関係の TEST_ERROR）"
+          },
+          "round_8": {
+            "execution_target_total": 143,
+            "passed": 142,
+            "by_result": {
+              "PASS": 142,
+              "FAIL": 1,
+              "ERROR": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "NOT_RUN": 0,
+              "EXCLUDED": 99
+            },
+            "note": "PASS 以外は IT-037（IT-TE-16、同時要求の前提条件の不成立。本欠陥と無関係）"
+          },
+          "round_9": {
+            "execution_target_total": 143,
+            "passed": 143,
+            "by_result": {
+              "PASS": 143,
+              "FAIL": 0,
+              "ERROR": 0,
+              "BLOCKED": 0,
+              "SKIPPED": 0,
+              "NOT_RUN": 0,
+              "EXCLUDED": 99
+            }
+          }
+        },
+        "note": "round 6 で検出。Implementation の修正（.env.example の POSTGRES_USER を空欄、README の案内の改訂）と、Orchestrator による ENV-01 の .env（Git 管理外）の再生成（README の手順どおりの推測困難な値）の後、round 7・8・9 で対象ケース IT-GF-053・関連ケース IT-104・IT-110 が PASS。全実施対象は round 7（IT-TE-15）・round 8（IT-TE-16）で本欠陥と無関係の各1件を除き PASS、round 9 で全件 PASS"
+      },
+      "resolved_in_round": 7,
+      "full_suite_pass_round": 9,
+      "fixed_by": "Implementation（.env.example：POSTGRES_USER を空欄。README.md：DB の利用者名を秘密情報として各環境で推測困難な値を生成・秘匿する案内と生成例・ボリューム再作成の注意へ改訂）。ENV-01 の .env（Git 管理外）はOrchestrator が README の手順で再生成（結合試験工程は Production・.env を変更していない）"
+    }
+  ],
+  "repairs": [
+    {
+      "defect_id": "IT-TE-01",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "日時を進めた後にログインし直す（cart・orders の試験）",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-02",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "要件にない閾値を削除し「要求ごとにアクセスログ1件（request_id 単位）」を検査",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-03",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "都道府県コードを項目名・完全一致の値で検査、禁止項目名を追加",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-04",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "画面・障害時の試験クライアントを raise_request_exception=False にして実際の 500 応答を検査",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-05",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "攻撃文字列の再表示（生・HTML エスケープ・JSON・URL エンコード）を除いて内部情報を判定",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-06",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "Runner の spec の environment に ENV-01 の設定値（SECURE_COOKIES=false 等）を設定",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-07",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "compose.yaml の services を正しく区切って app サービスを解析",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-08",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": ".env.example は存在し無視対象でないことを検査（追跡の前提を削除）",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-09",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "case_checks の python を venv の絶対パスに変更",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-10",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "診断用の注文に在庫のある商品を選ぶ（dast_prepare.py）",
+      "retest_round": 2,
+      "retest_result": "PASS（失敗ケース・関連ケース・全実施対象を再実行し、当該原因の失敗 0件）"
+    },
+    {
+      "defect_id": "IT-TE-11",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "誤検知の記録（app/common/tests/integration/dast_triage.json、DAST-FP-01）と検証付きの判定を dast_gate.py に追加。記録に一致し、かつ毎回の検証要求（パストラバーサルの値8種）が全て通常の画面でファイルの内容を含まない場合だけ対処済みとし、一致しない・検証に失敗した高以上の指摘は従来どおり FAIL（閾値は弱めていない）",
+      "retest_round": 3,
+      "retest_result": "PASS（IT-122：未対処の高以上 0件、誤検知（検証済み）1件。全実施対象を再実行）"
+    },
+    {
+      "defect_id": "IT-DEF-01",
+      "classification": "IMPLEMENTATION_ERROR",
+      "cycle": 1,
+      "change": "Implementation Agent：app/web/static/web/css/site.css の body の min-width を削除（Production Code。結合試験工程では変更していない）",
+      "retest_round": 4,
+      "retest_result": "PASS（IT-077 Chrome・Edge とも全14画面 scrollWidth ≦ clientWidth。round 5 の全実施対象も PASS）"
+    },
+    {
+      "defect_id": "IT-DEF-02",
+      "classification": "IMPLEMENTATION_ERROR",
+      "cycle": 1,
+      "change": "Implementation Agent：app/requirements.txt の djangorestframework を 3.18.3 へ更新（ADDR-017）。結合試験は Runner の venv を pip install -r app/requirements.txt -r app/requirements-dev.txt で更新し、一時スタックのイメージを再ビルド",
+      "retest_round": 4,
+      "retest_result": "PASS（IT-112：19件照合、CVSS 7.0 以上 0件。round 5 も PASS）"
+    },
+    {
+      "defect_id": "IT-TE-12",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "case_checks.IT-097 の ruff を venv（app/requirements-dev.txt の ruff==0.14.14）の絶対パスに変更（IT-TE-09 の python と同じ扱い）。計画の planned_checks（ruff check .）と期待値（指摘0件）は不変",
+      "retest_round": 5,
+      "retest_result": "PASS（All checks passed!）"
+    },
+    {
+      "defect_id": "IT-TE-13",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "dast_server_error_gate.py の判定を、alert 名が Server Error または応答の状態が 5xx の指摘だけを数えるよう修正（4xx の Client Error は数えない）。閾値（5xx 0件）・鮮度の確認は不変",
+      "retest_round": 5,
+      "retest_result": "PASS（システムエラーの応答 0件）"
+    },
+    {
+      "defect_id": "IT-TE-14",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "誤検知の記録 DAST-FP-02（dast_triage.json）と、状態を変える API の真偽条件の対を同じ状態から送る検証（kind=api_post_same_state_pair）を dast_gate.py に追加。記録（pluginid 40018・POST・/api/orders・recipient_name）に一致し、毎回の検証（4条件×カートあり／空）が全て期待どおりの場合だけ対処済み。一致しない・検証に失敗した高以上の指摘は従来どおり FAIL",
+      "retest_round": 5,
+      "retest_result": "PASS（IT-122：未対処の高以上 0件。修正後の判定を round 4 の診断結果へ適用した開発時の確認で未対処0件・誤検知（検証済み）2件。round 5 の再診断では SQL Injection の指摘は再現せず、高以上は DAST-FP-01 の1件を検証付きで対処）"
+    },
+    {
+      "defect_id": "IT-DEF-03",
+      "classification": "IMPLEMENTATION_ERROR",
+      "cycle": 1,
+      "change": "Implementation Agent：.env.example の POSTGRES_USER を空欄にし、README.md の環境別設定一覧・手順を『DB の利用者名・パスワードは秘密情報。各環境で個別に推測困難な値を生成し、README・コミット・試験コードに書かない』に改訂（Production。結合試験工程では変更していない）。ENV-01 の .env は Orchestrator が再生成",
+      "retest_round": 7,
+      "retest_result": "IT-GF-053 round 7 PASS・round 8 PASS・round 9 PASS、関連 IT-104・IT-110 PASS、全実施対象 round 9 143/143 PASS"
+    },
+    {
+      "defect_id": "IT-TE-15",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "一時スタックの上書きファイル（%TEMP%/mc-it-3ab6e572-r7/stack-override.yaml。リポジトリ外の試験環境のFixture）の app に environment DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,app を追加（compose の environment は env_file より優先）。ENV-01 の .env・Production・試験コード・計画・期待値・Runner の実検査コマンドは不変。app を再作成し初期データを --reset で再投入。写し：reports/integration-test/round-8/pre-execution/stack-override.yaml",
+      "retest_round": 8,
+      "retest_result": "IT-GF-055 round 8 PASS・round 9 PASS、関連（同じ診断の経路）IT-122・IT-GF-049・IT-GF-054 round 8・9 PASS、全実施対象 round 9 143/143 PASS"
+    },
+    {
+      "defect_id": "IT-TE-16",
+      "classification": "TEST_ERROR",
+      "cycle": 1,
+      "change": "変更なし（Flaky の疑いの反復。policy flaky_test.repeat_count_when_suspected=3）。試験コード・実施条件（10ms 以内の判定）・期待値は INITIAL のため変更せず、round 9 で全実施対象を再実行し、同じ明示ノードを3回反復",
+      "retest_round": 9,
+      "retest_result": "IT-037 round 9 PASS、反復 3/3 PASS、全実施対象 143/143 PASS"
+    }
+  ],
+  "rounds": [
+    {
+      "execution_round": 1,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 1178,
+      "note": "初回実施（修正前）。実施対象128件中114件 PASS、14件 FAIL（TEST_ERROR 13件・IMPLEMENTATION_ERROR 1件）"
+    },
+    {
+      "execution_round": 2,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 1858,
+      "note": "修正 cycle 1（IT-TE-01〜10）後の再試験。128件中125件 PASS、FAIL 3件（IT-077 IT-DEF-01、IT-112 IT-DEF-02 新規検出、IT-122 IT-TE-11 新規）"
+    },
+    {
+      "execution_round": 3,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 2346,
+      "note": "IT-TE-11 の修正 cycle 1 後の再試験（全実施対象）。128件中126件 PASS、FAIL 2件（IT-077 IT-DEF-01、IT-112 IT-DEF-02、いずれも Production 起因で未解決）"
+    },
+    {
+      "execution_round": 4,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 1879,
+      "note": "Production 修正（IT-DEF-01/02 ほか変更1〜9）後の再試験＋開始後の GAP_FILL 9件（IT-GF-041〜049）を追加。実施対象137件中134件 PASS（IT-077・IT-112 PASS）、FAIL 3件（IT-097 IT-TE-12、IT-122 IT-TE-14、IT-GF-049 IT-TE-13、いずれも TEST_ERROR）"
+    },
+    {
+      "execution_round": 5,
+      "runner_exit_code": 0,
+      "elapsed_seconds": 1869,
+      "note": "IT-TE-12〜14 の修正 cycle 1 後の再試験（全実施対象）。137/137 PASS"
+    },
+    {
+      "execution_round": 6,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 2121,
+      "note": "Quality Review（QR-IT-001〜006）・Security Review（SR-IT-001・002）の申し送りへの対応（共通ループ cycle 1、issue UNRESOLVED-050cbf4f689ef061）後の再試験。開始後の GAP_FILL 6件（IT-GF-050〜055）を追加し、全実施対象 143件を実行：PASS 142件、PASS 以外 ['IT-GF-053']"
+    },
+    {
+      "execution_round": 7,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 1232,
+      "note": "IT-DEF-03（IT-GF-053、NFR-SC-07）の Production 修正と ENV-01 の .env の再生成後の再試験（共通ループ cycle 1）。前回の round 7 の委譲は Git 管理外の .env の消失（ENVIRONMENT_ERROR）で Runner の実行前に BLOCKED（実行・証跡なし）。新しい一時スタック（project mc-it-3ab6e572-r7、新規ボリューム）で全実施対象 143件を実行：PASS 142件、FAIL ['IT-GF-055']（IT-TE-15、TEST_ERROR）。IT-GF-053・IT-104・IT-110 は PASS。IT-122・IT-GF-049・IT-GF-054 の PASS は同じ原因で診断が応答に到達しておらず診断の証跡として無効。結果一式は round-7/"
+    },
+    {
+      "execution_round": 8,
+      "runner_exit_code": 1,
+      "elapsed_seconds": 2270,
+      "note": "IT-TE-15 の修正（一時スタックの上書きファイルだけ。試験コード・計画・期待値は不変）後の全実施対象の再試験：143件中 PASS 142件、FAIL ['IT-037']（IT-TE-16、同時要求の前提条件の不成立、Flaky の疑い）。IT-GF-055・IT-122・IT-GF-049・IT-GF-054・IT-GF-053 は PASS。結果一式は round-8/"
+    },
+    {
+      "execution_round": 9,
+      "runner_exit_code": 0,
+      "elapsed_seconds": 2430,
+      "note": "変更なしの全実施対象の再試験（IT-TE-16 の Flaky の疑いの反復。試験コード・計画・期待値・一時スタックは不変）：143件中 PASS 143件。結果一式は round-9/"
+    }
+  ],
+  "handoff_results": [
+    {
+      "handoff": "Implementation 変更1（site.css：body min-width 削除、IT-DEF-01）",
+      "cases": "IT-077（Chrome・Edge）、関連 IT-076・IT-078〜IT-081",
+      "result": "PASS（round 4・5）"
+    },
+    {
+      "handoff": "Implementation 変更2（djangorestframework 3.18.3、IT-DEF-02）",
+      "cases": "IT-112（venv 更新後に照合）",
+      "result": "PASS（CVSS 7.0 以上 0件、round 4・5）"
+    },
+    {
+      "handoff": "SecurityReview SR-IMPL-005 上限超過（本文・クエリ）→ 400 field=body/query、LOG-02 なし、判定順序 401→403→400、境界",
+      "cases": "IT-GF-041（テストクライアント）、IT-GF-048（waitress の HTTP、chunked を含む）",
+      "result": "PASS"
+    },
+    {
+      "handoff": "SecurityReview SR-IMPL-007 深い入れ子の JSON → 400 field=body、LOG-02 なし、判定順序",
+      "cases": "IT-GF-042、IT-GF-048",
+      "result": "PASS"
+    },
+    {
+      "handoff": "SecurityReview SR-IMPL-006 NUL・対になっていないサロゲート（API の本文・クエリ、画面のフォーム、セッション Cookie、next）→ 400／入力エラー表示／未ログイン、LOG-02 0・DB エラー0・データ変更0",
+      "cases": "IT-GF-043、IT-GF-044、IT-GF-048",
+      "result": "PASS"
+    },
+    {
+      "handoff": "QualityReview・SR-IMPL-006 ログインの使用できない文字（画面・API）→ E-002-02（401／共通の文言）、監査ログ1件（特定時 user_id）、未入力との組合せは E-002-01",
+      "cases": "IT-GF-045、IT-GF-048",
+      "result": "PASS"
+    },
+    {
+      "handoff": "QualityReview・SR-IMPL-008 注文日（終了）9999-12-31 の API・画面 → 200 上限なし、LOG-02 0",
+      "cases": "IT-GF-046",
+      "result": "PASS"
+    },
+    {
+      "handoff": "Implementation 変更6（accounts/middleware.py：形式外のセッション Cookie は未ログイン）",
+      "cases": "IT-GF-044、IT-GF-048",
+      "result": "PASS"
+    },
+    {
+      "handoff": "Implementation 変更8（jsonlog：LOG-05 の孤立サロゲートをエスケープ）",
+      "cases": "IT-GF-047",
+      "result": "PASS（UTF-8 で厳格に符号化しても1件1行、値なし）"
+    },
+    {
+      "handoff": "QualityReview IT-037（NFR-PF-07 の機能面：10並列の注文確定の整合）",
+      "cases": "IT-037",
+      "result": "round 8 FAIL（IT-TE-16：同時要求の前提条件の不成立、Flaky の疑い）→ round 9 PASS・追加3回の反復 PASS（性能・負荷の実測は IT-EX-049・IT-EX-050 で EXCLUDED）"
+    },
+    {
+      "handoff": "SecurityReview DAST 再実施で Server Error 0",
+      "cases": "IT-122（再診断）、IT-GF-049（同じ実行の4件の結果で 5xx を判定）",
+      "result": "PASS（round 5 の再診断で 5xx 0件。High は DAST-FP-01 の1件を検証付きで対処（round 4 の SQL Injection の誤検知 DAST-FP-02 は再現せず）。Medium（CSP 未設定等）は Security Review で受容済みのため記録のみ）"
+    },
+    {
+      "handoff": "Traceability C10（UNIT_TEST scope で単体試験未紐付けの実施対象内 37件）",
+      "cases": "36件は結合試験コードの trace 注釈付き実施対象ケース（実行・PASS）、NFR-EN-11 は実検査コマンド IT-097（ruff check .）でトレース。実測の観点は既存の EXCLUDED ケース（IT-EX-001・010・012・014・015・025・049・050・065、IT-GF-025）で設計・トレース済み（新規の除外追加なし）",
+      "result": "TRACED（INTEGRATION_TEST・FULL の監査で C10 0件。C06 の注釈の不整合18件は試験コードの先頭の注釈を補って解消）"
+    },
+    {
+      "handoff": "QualityReview QR-IT-001（IT-GF-039・040 の定義の文字化け）",
+      "cases": "IT-GF-050（FR-004）、IT-GF-051（FR-025）",
+      "result": "IT-GF-050 PASS、IT-GF-051 PASS（破損した定義は変更せず known_definition_defects に記録）"
+    },
+    {
+      "handoff": "QualityReview QR-IT-002（AC-UC-005-018・019 の未検証）",
+      "cases": "IT-GF-051",
+      "result": "PASS"
+    },
+    {
+      "handoff": "QualityReview QR-IT-003（Web API の診断が ADDR-008 の24操作中22操作）",
+      "cases": "IT-GF-054（IT-122 と合わせて全24操作）",
+      "result": "PASS"
+    },
+    {
+      "handoff": "QualityReview QR-IT-004（IT-122 の実測結果・DAST-FP-02 の検証の証跡）",
+      "cases": "IT-122",
+      "result": "PASS（actual_result を判定結果から記録、誤検知の記録を毎回検証）"
+    },
+    {
+      "handoff": "QualityReview QR-IT-005（NFR-PF-07 の VDC-05 の条件）",
+      "cases": "IT-GF-052",
+      "result": "PASS"
+    },
+    {
+      "handoff": "QualityReview QR-IT-006（round ごとの計画の保存）",
+      "cases": "round-5/・round-6/ に計画を保存",
+      "result": "保存済み（round 4 の実行版の計画は残っていないことを制約に記録）"
+    },
+    {
+      "handoff": "SecurityReview SR-IT-001（秘密情報の定義に照らした IT-104・IT-110 の検査対象の見直し）",
+      "cases": "IT-GF-053",
+      "result": "round 6 FAIL（Production 起因 IT-DEF-03）→ round 7 PASS・round 8 PASS・round 9 PASS（Implementation の修正・ENV-01 の .env の再生成の後）"
+    },
+    {
+      "handoff": "SecurityReview SR-IT-002（画面の診断の全画面への到達・画面の 5xx）",
+      "cases": "IT-GF-055",
+      "result": "round 6 PASS → round 7 FAIL（IT-TE-15：一時スタックの許可ホスト）→ round 8 PASS・round 9 PASS"
+    },
+    {
+      "handoff": "Implementation 変更（IT-DEF-03：.env.example の POSTGRES_USER を空欄、README の案内の改訂）・Orchestrator による ENV-01 の .env の再生成",
+      "cases": "IT-GF-053（対象）、関連 IT-104・IT-110、全実施対象",
+      "result": "IT-GF-053 round 7・8・9 PASS、IT-104 PASS、IT-110 PASS、全実施対象 round 9 143/143 PASS"
+    }
+  ],
+  "criteria_coverage": [
+    {
+      "criterion": "api",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-001",
+        "IT-007",
+        "IT-008",
+        "IT-010",
+        "IT-012",
+        "IT-015",
+        "IT-016",
+        "IT-017",
+        "IT-019",
+        "IT-028",
+        "IT-029",
+        "IT-031",
+        "IT-061",
+        "IT-062",
+        "IT-064",
+        "IT-065",
+        "IT-066",
+        "IT-067",
+        "IT-075",
+        "IT-086",
+        "IT-088",
+        "IT-094",
+        "IT-097",
+        "IT-098",
+        "IT-099",
+        "IT-100",
+        "IT-104",
+        "IT-107",
+        "IT-109",
+        "IT-110",
+        "IT-112",
+        "IT-121",
+        "IT-122",
+        "IT-GF-036",
+        "IT-GF-037",
+        "IT-GF-039",
+        "IT-GF-046",
+        "IT-GF-050",
+        "IT-GF-053",
+        "IT-GF-054"
+      ],
+      "reason": "実施対象 40 件（PASS 40 件）"
+    },
+    {
+      "criterion": "authentication",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-004",
+        "IT-005",
+        "IT-011",
+        "IT-013",
+        "IT-027",
+        "IT-050",
+        "IT-051",
+        "IT-052",
+        "IT-053",
+        "IT-055",
+        "IT-056",
+        "IT-057",
+        "IT-063",
+        "IT-108",
+        "IT-111",
+        "IT-113",
+        "IT-120",
+        "IT-GF-045"
+      ],
+      "reason": "実施対象 18 件（PASS 18 件）"
+    },
+    {
+      "criterion": "database",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-006",
+        "IT-014",
+        "IT-020",
+        "IT-036",
+        "IT-037",
+        "IT-038",
+        "IT-039",
+        "IT-040",
+        "IT-041",
+        "IT-042",
+        "IT-043",
+        "IT-044",
+        "IT-045",
+        "IT-046",
+        "IT-049",
+        "IT-068",
+        "IT-069",
+        "IT-070",
+        "IT-071",
+        "IT-072",
+        "IT-091",
+        "IT-093",
+        "IT-101",
+        "IT-102",
+        "IT-106",
+        "IT-114",
+        "IT-115",
+        "IT-116",
+        "IT-GF-052"
+      ],
+      "reason": "実施対象 29 件（PASS 29 件）"
+    },
+    {
+      "criterion": "end-to-end-flow",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-003",
+        "IT-034",
+        "IT-035",
+        "IT-048",
+        "IT-059",
+        "IT-073",
+        "IT-076",
+        "IT-077",
+        "IT-078",
+        "IT-079",
+        "IT-080",
+        "IT-081",
+        "IT-082",
+        "IT-084",
+        "IT-085",
+        "IT-089",
+        "IT-090",
+        "IT-092",
+        "IT-095",
+        "IT-096",
+        "IT-105",
+        "IT-119",
+        "IT-GF-035",
+        "IT-GF-038",
+        "IT-GF-047"
+      ],
+      "reason": "実施対象 25 件（PASS 25 件）"
+    },
+    {
+      "criterion": "error-handling",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-002",
+        "IT-009",
+        "IT-022",
+        "IT-024",
+        "IT-026",
+        "IT-047",
+        "IT-054",
+        "IT-058",
+        "IT-060",
+        "IT-074",
+        "IT-083",
+        "IT-087",
+        "IT-103",
+        "IT-117",
+        "IT-118",
+        "IT-GF-041",
+        "IT-GF-042",
+        "IT-GF-043",
+        "IT-GF-044",
+        "IT-GF-048",
+        "IT-GF-049",
+        "IT-GF-055"
+      ],
+      "reason": "実施対象 22 件（PASS 22 件）"
+    },
+    {
+      "criterion": "state-transition",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-018",
+        "IT-021",
+        "IT-023",
+        "IT-025",
+        "IT-030",
+        "IT-032",
+        "IT-033",
+        "IT-GF-040",
+        "IT-GF-051"
+      ],
+      "reason": "実施対象 9 件（PASS 9 件）"
+    }
+  ],
+  "environment": {
+    "production_environment_used": false,
+    "type": "ENV-01 相当の使い捨て試験環境（Git 管理外の一時 compose プロジェクト）",
+    "test_runner_host": "Windows 11 Pro（ホスト）上の Python 3.12.9 仮想環境（%TEMP%/mc-it-venv）。round 4 の前に pip install -r app/requirements.txt -r app/requirements-dev.txt で更新（djangorestframework 3.18.3、ruff 0.14.14 ほか固定版）＋Playwright 1.66.0（実ブラウザ操作の試験ツール）。round 7 の前に venv の pip freeze が app/requirements.txt・app/requirements-dev.txt の固定版と一致することを確認",
+    "browsers": "Google Chrome 159.0.8154.58、Microsoft Edge 159.0.4402.55（ホストにインストール済み、ヘッドレス、--hide-scrollbars を外して実ブラウザと同じスクロールバー）",
+    "web_ap_server_in_tests": "waitress 3.0.2（config.serve.server_options と同じ引数、試験プロセス内で起動）",
+    "env01_stack": "round 7〜9：リポジトリの compose.yaml を docker compose -f compose.yaml -f %TEMP%/mc-it-3ab6e572-r7/stack-override.yaml --env-file <リポジトリ直下の .env> -p mc-it-3ab6e572-r7 で起動（新しい project 名・新規ボリューム mc-it-3ab6e572-r7_db-data）。上書きはポート 127.0.0.1:18080・15433、既定ネットワーク名（計画の ZAP の実検査コマンドと同じ mc-it-3ab6e572_default）、round 8 の前から app の DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1,app（IT-TE-15。ZAP の対象名 app を試験用に許可）だけ。app の env_file は compose.yaml どおりリポジトリ直下の .env。ホストの 5432/8000 を使う別実験のコンテナは停止していない。イメージは app/Dockerfile から INSTALL_DEV=true で再ビルド（docker compose up -d --build）、db は postgres:16、migrate と seed/initial_data.json --reset で初期化し、round 8・9 の前にも --reset で再投入（round 8 の前に app を再作成）。終了後に一時スタックだけを停止・削除する（.env は残す）。round 1〜6 は project mc-it-3ab6e572（一時 .env の架空値）",
+    "dast_tool": "OWASP ZAP（zaproxy/zap-stable、docker、一時スタックのネットワーク mc-it-3ab6e572_default）",
+    "vulnerability_database": "OSV（https://osv.dev）。NFR-SC-11 の照合時だけ外部接続",
+    "external_services": "決済サービスは本システム内の模擬機能（ADDR-005）。障害状態は試験支援（ADDR-006）で与える",
+    "secrets": "round 7〜9 の DB 資格情報・秘密鍵は ENV-01 の .env（リポジトリ直下、Git 管理外、git check-ignore 済み、Orchestrator が README の手順で再生成）の値を読み取りだけで使用（削除・変更していない）。scoped-command-spec.json・証跡・ログには値を含めず、Runner の起動時の環境変数（POSTGRES_DB・POSTGRES_USER・POSTGRES_PASSWORD・DJANGO_SECRET_KEY）で与えた。round 1〜6 は一時 .env の架空値"
+  },
+  "database": {
+    "used": true,
+    "type": "PostgreSQL 16（postgres:16 イメージ）",
+    "strategy": "CONTAINER",
+    "instance": "round 7〜9：compose プロジェクト mc-it-3ab6e572-r7-testdb の testdb（tmpfs、127.0.0.1:15432、ENV-01 の .env の資格情報）。pytest-django が test_minicommerce を作成・破棄（round 1〜6 は mc-it-3ab6e572-testdb、架空の資格情報）",
+    "schema_reproducible": true,
+    "schema": "Production の migration を pytest-django が試験DBに適用",
+    "isolation": "既定は試験ごとのトランザクション取消し、同時実行・HTTP・ブラウザの試験は transaction=True（終了時に flush）。試験データは試験ごとに初期データ一括投入で作成",
+    "production_database_used": false,
+    "shared_database_used": false,
+    "production_credentials_used": false,
+    "production_data_used": false
+  },
+  "traceability": {
+    "record_command": "python .github/skills/traceability-audit/scripts/trace_check.py --record-test-run integration_test",
+    "recorded_after_each_round": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8,
+      9
+    ],
+    "not_recorded_rounds": [
+      {
+        "execution_round": 4,
+        "reason": "round 4 の実行後、記録の前に TEST_ERROR（IT-TE-13・14）の試験コードを修正したため、入力が変わった後の古い JUnit を登録しなかった（古い JUnit の再登録禁止に従う）。round 5 の実行直後・入力変更前に記録"
+      }
+    ],
+    "latest": "reports/integration-test/trace-execution.json（round 9 の JUnit の直後、入力変更前に記録。round 7・8 も実行直後・入力変更前に記録し、写しを round-7/・round-8/ の trace-execution.json に保存）",
+    "chain": "Requirement → ADDR（related_adr）→ Implementation（integration_point）→ Unit Test → Integration Test（試験先頭・定義ごとの # trace）",
+    "annotation_fixes": "C06（定義の注釈がファイル先頭の注釈にない）18件を、該当ファイル11件の先頭の # trace に ID を加えて解消（コメントのみ。テストの内容・期待値は不変）。新規ファイルは先頭・各定義に注釈",
+    "expected_fr": "docs/requirements/expected-fr.txt の26件は全て実施対象ケースの requirement_id に含まれる（round 9 の結果は各ケースの結果を参照）",
+    "audit_preview": "trace_check の Auditor を読取りだけで実行（派生表・validation-result は書き換えない）し、INTEGRATION_TEST・FULL とも不合格0件・警告0件を確認。正式な監査は親（Traceability Auditor）が実行する",
+    "round7_9_note": "round 7〜9 は試験コード・計画・期待値を変更せずに実行した。Runner 仕様は execution_round と一時スタックのcompose 引数（project 名・上書きファイル・--env-file）だけを変更し、round 8 の前の IT-TE-15 の修正はリポジトリ外の一時スタックの上書きファイル（app の許可ホスト）だけ。round 9 の実行後も試験コードを変更していない"
+  },
+  "recommended_route": "なし（結合試験工程の完了候補。親は Quality Review・Security Review・Traceability Auditor の INTEGRATION_TEST Scope を実行する）",
+  "limitations": [
+    "Runner は一時 compose のコンテナ内ではなくホスト（Windows 11、Python 3.12.9 venv）で実行した。実ブラウザ（Chrome 159・Edge 159）、docker CLI（一時スタックの停止・再起動、ZAP）、git を使うため。DB は一時 compose の PostgreSQL 16（127.0.0.1:15432、round 7〜9 は project mc-it-3ab6e572-r7-testdb）",
+    "NFR-US の試験は Chrome 159・Edge 159 のヘッドレス（--hide-scrollbars を外して実際のスクロールバー幅を再現）で、表示倍率100%のみ",
+    "NFR-SC-11 の照合は OSV（外部接続）を使用。pytest 8.4.2 の CVSS 6.8 等、閾値未満の指摘は記録のみ",
+    "round 4 の trace 実行記録は、記録の前に試験コードを修正したため登録していない（round 5 で記録）",
+    "EXCLUDED 99件（IT-EX-001〜065：性能・負荷・耐久・運用系の実測、IT-GF-001〜034：将来運用・該当なし）は実行していない",
+    "NFR-SC-29 の ZAP High の誤検知を dast_triage.json に記録し（DAST-FP-01：/admin/skus の sku の Path Traversal、DAST-FP-02：POST /api/orders の recipient_name の SQL Injection）、round 6 から指摘の有無にかかわらず毎回の判定で全記録の検証要求を実行して確かめる（結果は dast-summary.json の triage_verifications）。中の指摘（CSP 未設定等）は閾値外で Security Review が受容済みのため記録のみ",
+    "IT-122（INITIAL）の Web API の定義は状態を終わらせる2操作（明細削除・ログアウト）を含まない（手順は INITIAL のため変えない）。2操作は IT-GF-054 で診断専用の別のログイン状態で診断し、IT-122 と合わせて ADDR-008 の24操作を網羅する。画面のログアウトの操作は巡回から除いている（画面ではなく操作のため。画面の全14種は IT-GF-055 で表示を確認）",
+    "IT-GF-039・040 の定義の文字化けは開始時から固定のため変更していない（読める代替 IT-GF-050・051）。round 4 の実行版の計画（plan_sha256 c1e50975…）は保存されておらず復元できない（round 5 以降は round-N/ に保存）",
+    "開始後の GAP_FILL 15件（round 4：IT-GF-041〜049、round 6：IT-GF-050〜055）は既存の Required Coverage の観点の確認を深めるもので、初期 Coverage 指標（GAP_FILL 前に固定）と Required Coverage は変えていない",
+    "round 7〜9 の一時スタック・試験 DB の資格情報は ENV-01 の .env（リポジトリ直下、Git 管理外）の値。値は証跡・ログ・Report に記録していない（IT-GF-053・IT-110 は値を出力せず件数だけを検査）",
+    "一時スタックの app は ZAP の対象名 app を試験用に許可ホストへ加えて起動した（IT-TE-15。ENV-01 の .env の DJANGO_ALLOWED_HOSTS は変更していない）。round 7 の IT-122・IT-GF-049・IT-GF-054 の PASS は診断が応答に到達していないため診断の証跡として扱わない（round 8・9 の結果を有効とする）",
+    "IT-037 は round 8 に同時要求の前提条件（送信開始時刻の差 10ms 以内）がホストのスレッドのスケジューリングで満たされず停止した（IT-TE-16）。round 9 と追加3回の反復で再現しなかったが、ホストの負荷により再び前提の判定で停止しうる（製品の不適合の見逃しではなく試験の不成立として表れる）"
+  ],
+  "hidden_acceptance_used": false,
+  "definition_integrity": {
+    "known_definition_defects": [
+      {
+        "case_ids": [
+          "IT-GF-039",
+          "IT-GF-040"
+        ],
+        "detected_by": "Quality Review QR-IT-001（INTEGRATION_TEST Scope）",
+        "fields": [
+          "title",
+          "steps",
+          "expected_result",
+          "integration_point（矢印）",
+          "execution_scope.reason"
+        ],
+        "fact": "GAP_FILL のケース定義の日本語が「?」に置き換わり元に戻せない。round 1 の前の計画（round-1/pre-execution）の時点ですでに破損しており、開始版の項目表・execution-scope-lock.json・完了版の項目表・Evidence・scoped-execution.json に固定されている。原因は GAP_FILL の定義を UTF-8 でない経路（コンソールのコードページ等）で書き出したことと、書出し後に読めるかを確かめなかったこと",
+        "handling": "開始時の項目・ID・期待値・実施区分は契約により削除・上書きしない（IT-GF-039・040 は計画に残し、従来どおり実行する）。要件・AC から導いた読める代替の GAP_FILL として IT-GF-050（FR-004、AC-UC-002-013）と IT-GF-051（FR-025、AC-UC-005-018・019）を追加し、同等以上の検証を実施対象にした。以後の書込みは UTF-8（ensure_ascii=False）で行い、書込み後に計画・証跡・試験コードの「??」・U+FFFD を検査する",
+        "replacement_case_ids": {
+          "IT-GF-039": "IT-GF-050",
+          "IT-GF-040": "IT-GF-051"
+        }
+      }
+    ],
+    "note": "IT-GF-039・040 の破損した文字列は開始時から固定のため、本 Evidence の case_results・case_observations にもそのまま転記している（変更・削除しない）。読める代替は IT-GF-050・051",
+    "mojibake_check": {
+      "files": 369,
+      "known_count": 190,
+      "new_count": 0,
+      "known_files": [
+        "reports/integration-test/execution-scope-lock.json",
+        "reports/integration-test/integration-test-evidence.json",
+        "reports/integration-test/integration-test-plan.json",
+        "reports/integration-test/integration-test-report.json",
+        "reports/integration-test/integration-test-report.md",
+        "reports/integration-test/round-6/execution-scope-lock.json",
+        "reports/integration-test/round-6/integration-test-plan.json",
+        "reports/integration-test/round-6/pre-execution/integration-test-plan.json",
+        "reports/integration-test/round-6/scoped-execution.json",
+        "reports/integration-test/round-7/execution-scope-lock.json",
+        "reports/integration-test/round-7/integration-test-plan.json",
+        "reports/integration-test/round-7/pre-execution/integration-test-plan.json",
+        "reports/integration-test/round-7/scoped-execution.json",
+        "reports/integration-test/round-8/execution-scope-lock.json",
+        "reports/integration-test/round-8/integration-test-plan.json",
+        "reports/integration-test/round-8/pre-execution/integration-test-plan.json",
+        "reports/integration-test/round-8/scoped-execution.json",
+        "reports/integration-test/round-9/execution-scope-lock.json",
+        "reports/integration-test/round-9/integration-test-plan.json",
+        "reports/integration-test/round-9/pre-execution/integration-test-plan.json",
+        "reports/integration-test/round-9/scoped-execution.json",
+        "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000001.json",
+        "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000002.json",
+        "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000003.json",
+        "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-start.json",
+        "reports/integration-test/scoped-execution.json"
+      ],
+      "tool_output_count": 4,
+      "tool_output_files": [
+        "reports/integration-test/round-6/dast/dast-summary.json",
+        "reports/integration-test/round-6/dast/zap-api-buyer.json"
+      ],
+      "tool_output_note": "OWASP ZAP の診断結果（zap-*.json）と、それを転記した dast-summary.json の attack の値。ZAP が Web API の定義の例の日本語（診断 太郎）を「?」に置き換えて攻撃値にしたもの（第三者ツールの出力の転記で、本工程の書込みの文字化けではない）",
+      "known_note": "IT-GF-039・040 のケース定義の破損した文字列（round 1 の前から固定。計画・lock・項目表・Evidence・Runner の結果に転記）",
+      "checked_patterns": [
+        "「?」が2文字以上続く文字列",
+        "U+FFFD（置換文字）",
+        "UTF-8 として不正なバイト列"
+      ],
+      "new_locations": []
+    }
+  },
+  "review_changes_round6": [
+    {
+      "issue": "QR-IT-001",
+      "kind": "定義の文字化けの記録と読める代替",
+      "change": "IT-GF-039・040 の定義（開始時から固定）は変更せず、known_definition_defects に破損の事実・原因・扱いを記録。読める代替 IT-GF-050（FR-004、AC-UC-002-013）・IT-GF-051（FR-025、AC-UC-005-018・019）を追加。test_static_review_integration.py の docstring 2か所（_routes・_secret_values）を正しい日本語に修正（コメントのみ）",
+      "cases": [
+        "IT-GF-050",
+        "IT-GF-051"
+      ]
+    },
+    {
+      "issue": "QR-IT-002",
+      "kind": "未検証の AC の追加",
+      "change": "test_cart_integration.py に AC-UC-005-018・019 の Given・Then の全項目（金額内訳6項目・明細・在庫・クーポンの適用・未適用の解除の前後の一致）を確認する試験を追加",
+      "cases": [
+        "IT-GF-051"
+      ]
+    },
+    {
+      "issue": "QR-IT-003",
+      "kind": "診断範囲の不足",
+      "change": "dast_supplement_prepare.py・dast_supplement_gate.py（api）を追加し、明細削除・ログアウトを診断専用の別のログイン状態で1操作ずつ ZAP で診断。ADDR-008 4章の24操作の定義・要求・5xx をアクセスログで判定。dast_prepare.py の説明を更新（IT-122 の手順・閾値は不変）",
+      "cases": [
+        "IT-GF-054"
+      ]
+    },
+    {
+      "issue": "QR-IT-004",
+      "kind": "実測結果の記録",
+      "change": "IT-122 の actual_result を判定結果（件数・誤検知の検証・要件との差異）から作成。dast_gate.py で誤検知の記録を指摘の有無にかかわらず毎回検証（triage_verifications）し、検証の失敗を不合格にした（閾値は不変）",
+      "cases": [
+        "IT-122"
+      ]
+    },
+    {
+      "issue": "QR-IT-005",
+      "kind": "NFR の測定条件での実施",
+      "change": "test_concurrency_integration.py に VDC-05（在庫5・購入者10人・試行ごとに初期化指定の初期データ一括投入）の10並列×10回の試験を追加",
+      "cases": [
+        "IT-GF-052"
+      ]
+    },
+    {
+      "issue": "QR-IT-006",
+      "kind": "round ごとの計画の保存",
+      "change": "round-5/integration-test-plan.json（round 5 の実行版、plan_sha256 一致）と round-6/pre-execution/（実行前の計画・Runner 仕様・Coverage）を保存。round 6 の実行直後・入力変更前に trace の記録を取り、round-6/ に実行結果一式を保存",
+      "cases": []
+    },
+    {
+      "issue": "SR-IT-001",
+      "kind": "要件に照らした検査対象の見直し",
+      "change": "test_static_review_integration.py に要件 8.1 節の秘密情報（秘密鍵・DB の利用者名・パスワード）で記入例・作業ツリー・履歴を検査する試験を追加。test_http_dynamic_integration.py の DB の利用者名の固定値を試験環境の値の参照に変更（試験コードから秘密情報の値を除く）。.env.example（Production 側）は変更しない",
+      "cases": [
+        "IT-GF-053"
+      ]
+    },
+    {
+      "issue": "SR-IT-002",
+      "kind": "画面の到達と 5xx の確認",
+      "change": "dast_supplement_prepare.py・dast_supplement_gate.py（screens）で全画面の URL を明示して ZAP で診断し、アクセスログで全画面の表示（巡回での到達を区別）と診断の期間全体の 5xx・LOG-02 を判定",
+      "cases": [
+        "IT-GF-055"
+      ]
+    }
+  ],
+  "production_nonconformities": []
+}

@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/impl-quality-2","validation_result":"reports/quality-review/validation-result.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"IMPLEMENTATION_QUALITY_ISSUE","artifact":"app/common/middleware.py; app/accounts/middleware.py; app/web/errors.py; app/config/settings.py","requirement_reference":"NFR-OM-01, NFR-OM-11","test_case":"","stable_error_type":"QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-010)"},
+"impact":"ミドルウェア段階のDB障害で500を返すがLOG-02が出ず、障害が記録されない（NFR-OM-01/11、ADDR-010違反）","recommended_route":"IMPLEMENTATION"}

@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/addr-quality-1","validation_result":"reports/quality-review/validation-result.json",
+"signature":{"origin_phase":"ADDR","classification":"ARCHITECTURE_QUALITY_ISSUE","artifact":"docs/addr/ADDR-008.md; docs/addr/ADDR-006.md; docs/addr/ADDR-011.md","requirement_reference":"FR-060, FR-001..FR-045","test_case":"","stable_error_type":"QUALITY_REVIEW_ADDR_BLOCKING(QR-ADDR-001,002,003)"},
+"impact":"API応答項目名未確定で試験と実装が食い違う。ADDR-006のTask担当が実装タスク一覧と矛盾。--resetとWeb操作の同時実行でデッドロックの恐れ","recommended_route":"ADDR"}

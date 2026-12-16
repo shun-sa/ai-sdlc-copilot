@@ -1,0 +1,10 @@
+照合した依存ライブラリ: 19件、既知の脆弱性: 9件、CVSS 7.0 以上: 3件
+  djangorestframework 3.16.1 GHSA-2m8g-3cmr-wg3w score=5.3 (CVSS_V3)
+  djangorestframework 3.16.1 GHSA-33wh-fxxf-88vv score=7.5 (CVSS_V3)
+  djangorestframework 3.16.1 GHSA-3547-9m27-7rxg score=7.5 (CVSS_V3)
+  djangorestframework 3.16.1 GHSA-g47c-3xmw-q6m2 score=4.3 (CVSS_V3)
+  djangorestframework 3.16.1 GHSA-xw6w-gcfp-cf8m score=7.4 (CVSS_V3)
+  djangorestframework 3.16.1 PYSEC-2026-3827 score=5.3 (CVSS_V3)
+  djangorestframework 3.16.1 PYSEC-2026-3828 score=4.3 (CVSS_V3)
+  pytest 8.4.2 GHSA-6w46-j5rx-g56g score=6.8 (CVSS_V3)
+  pytest 8.4.2 PYSEC-2026-1845 score=6.8 (CVSS_V3)

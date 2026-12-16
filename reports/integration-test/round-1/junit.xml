@@ -1,0 +1,565 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="13" skipped="0" tests="134" time="391.571" timestamp="2026-12-16T16:58:07.370080+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_api_token_expires_exactly_24h_after_login_and_after_logout" time="2.820" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_login_api_issues_24h_tokens_and_records_audit_without_credentials" time="2.465" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_login_rotates_session_key_and_rejects_fixed_or_cross_channel_credentials" time="1.879" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_logout_api_invalidates_only_used_token_and_me_requires_login" time="2.171" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_multiple_logins_are_independent_for_api_and_screen" time="2.520" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_accepts_8_and_64_character_boundaries" time="1.815" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_rejects_weak_passwords_on_registration[abc1234]" time="1.353" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_rejects_weak_passwords_on_registration[a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1b]" time="1.205" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_rejects_weak_passwords_on_registration[abcdefgh]" time="1.198" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_rejects_weak_passwords_on_registration[12345678]" time="1.197" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_rejects_weak_passwords_on_registration[user1@example.com]" time="1.210" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_password_policy_rejects_weak_passwords_on_registration[USER1@EXAMPLE.COM]" time="1.233" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_register_api_creates_buyer_then_login_and_me_use_normalized_email" time="1.823" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_register_api_reports_all_invalid_fields_and_checks_input_before_duplicate" time="1.564" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_register_screen_redirects_to_login_and_new_buyer_can_log_in_on_screen" time="1.846" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_registration_cannot_create_admin_or_change_role_via_api_or_screen" time="2.131" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_same_password_is_stored_as_distinct_salted_hashes_for_registration_and_initial_load" time="2.156" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_screen_session_continues_after_29_minutes_and_redirects_to_login_after_31_minutes" time="1.861" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_wrong_password_and_unknown_email_get_identical_failure_on_api_and_screen" time="3.336" /><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_add_item_merges_quantity_and_enforces_limit_stock_and_visibility_rules" time="1.739" /><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_amount_breakdown_matches_requirement_examples_and_is_fixed_on_order" time="5.387"><failure message="KeyError: 'coupon'">shop = &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;
+
+    def test_amount_breakdown_matches_requirement_examples_and_is_fixed_on_order(shop):
+        cases = [
+            ([("BRD-003-L", 1)], None, (4999, 0, 4999, 500, 549, 6048)),
+            ([("POT-005-S", 3)], "SPRING10", (5550, 555, 4995, 500, 549, 6044)),
+            ([("SET-011-A", 2)], "FIX1000", (6000, 1000, 5000, 0, 500, 5500)),
+            ([("CLO-002-WH", 2)], "FIX1000", (800, 800, 0, 500, 50, 550)),
+            ([("BWL-007-WH", 1)], "OFF15", (1999, 299, 1700, 500, 220, 2420)),
+        ]
+        for index, (lines, coupon, expected) in enumerate(cases):
+            email = f"amount{index}@example.com"
+            h.api().post("/api/auth/register", {"email": email, "password": "Amount2027x",
+                                                "password_confirmation": "Amount2027x", "name": "金額 確認"},
+                         format="json")
+            client = h.api(email, "Amount2027x")
+            for code, quantity in lines:
+                h.add_item(client, code, quantity)
+            if coupon:
+                client.post("/api/cart/coupon", {"coupon_code": coupon}, format="json")
+            cart = client.get("/api/cart").json()
+            assert tuple(_amounts(cart).values()) == expected, (lines, coupon)
+            order = h.place_order(client)
+            assert order.status_code == 201
+            assert tuple(_amounts(order.json()).values()) == expected
+            if coupon:
+                assert order.json()["coupon"]["code"] == coupon
+        client = h.api(h.BUYER_A)
+        h.add_item(client, "CLO-002-WH", 8)
+        client.post("/api/cart/coupon", {"coupon_code": "MIN3000"}, format="json")
+        item = _item_id(client.get("/api/cart").json(), "CLO-002-WH")
+        lowered = client.patch(f"/api/cart/items/{item}", {"quantity": 7}, format="json").json()
+        assert lowered["coupon"]["applicable"] is False
+        assert lowered["coupon"]["inapplicable_reason"] == "minimum_purchase_not_met" and lowered["discount_amount"] == 0
+        raised = client.patch(f"/api/cart/items/{item}", {"quantity": 8}, format="json").json()
+        assert raised["coupon"]["applicable"] is True and raised["discount_amount"] == 500
+        other = h.api(h.BUYER_B)
+        h.add_item(other, "POT-005-S", 3)
+        other.post("/api/cart/coupon", {"coupon_code": "OFF15"}, format="json")
+        shop.set_now(h.BASE_TIME.replace(month=5, day=1, hour=0))
+        expired = other.get("/api/cart").json()
+&gt;       assert expired["coupon"]["code"] == "OFF15" and expired["coupon"]["inapplicable_reason"] == "expired"
+               ^^^^^^^^^^^^^^^^^
+E       KeyError: 'coupon'
+
+cart\tests\integration\test_cart_integration.py:254: KeyError</failure></testcase><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_cart_inquiry_creates_exactly_one_empty_active_cart" time="1.581" /><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_change_quantity_recalculates_and_rejects_limit_stock_and_foreign_items" time="2.167" /><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_coupon_apply_and_remove_follow_validity_minimum_and_single_coupon_rules" time="1.993" /><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_delete_items_recalculates_and_keeps_coupon_with_zero_amounts_when_cart_empties" time="1.616" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_admin_sku_list_includes_unpublished_and_applies_all_filters" time="1.710" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_admin_sku_list_rejects_buyer_and_visitor_on_api_and_screen" time="2.132" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_category_list_is_empty_array_without_data" time="0.012" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_category_tree_from_initial_data_is_returned_in_tree_order_with_levels" time="1.204" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_product_detail_lists_skus_by_sku_without_supplier_and_hides_unavailable_products" time="1.241" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_product_search_combines_category_subtree_keyword_sort_and_tax_inclusive_minimum" time="1.338" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_product_search_paging_and_reports_every_invalid_condition" time="1.255" /><testcase classname="app.catalog.tests.integration.test_catalog_integration" name="test_visitor_buyer_and_admin_receive_identical_catalog_results" time="2.657" /><testcase classname="app.common.tests.integration.test_logging_integration" name="test_all_log_types_log01_to_log07_are_produced_with_defined_contents" time="4.035" /><testcase classname="app.common.tests.integration.test_logging_integration" name="test_audit_log_and_status_history_record_each_operation_once_with_defined_fields" time="3.256" /><testcase classname="app.common.tests.integration.test_logging_integration" name="test_audit_logs_and_status_history_are_append_only_through_all_operations" time="3.519" /><testcase classname="app.common.tests.integration.test_logging_integration" name="test_every_log_line_is_json_and_every_access_log_has_required_fields" time="4.021"><failure message="AssertionError: assert 47 &gt; 50&#10; +  where 47 = len([{'duration_ms': 296, 'level': 'INFO', 'log_type': 'access', 'method': 'POST', ...}, {'duration_ms': 296, 'level': 'IN... 'access', 'method': 'GET', ...}, {'duration_ms': 0, 'level': 'INFO', 'log_type': 'access', 'method': 'GET', ...}, ...])">seeded = &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-184/test_every_log_line_is_json_an0')
+
+    def test_every_log_line_is_json_and_every_access_log_has_required_fields(seeded, tmp_path):
+        with h.captured_logs() as lines:
+            _exercise_all_functions(tmp_path, seeded)
+            buyer = h.api(h.BUYER_A)
+            buyer.get("/api/cart")
+            h.api().get("/api/products", {"keyword": "マグ"})
+        events = [json.loads(line) for line in lines]
+        access = [event for event in events if event.get("log_type") == "access"]
+&gt;       assert len(access) &gt; 50
+E       AssertionError: assert 47 &gt; 50
+E        +  where 47 = len([{'duration_ms': 296, 'level': 'INFO', 'log_type': 'access', 'method': 'POST', ...}, {'duration_ms': 296, 'level': 'IN... 'access', 'method': 'GET', ...}, {'duration_ms': 0, 'level': 'INFO', 'log_type': 'access', 'method': 'GET', ...}, ...])
+
+common\tests\integration\test_logging_integration.py:129: AssertionError</failure></testcase><testcase classname="app.common.tests.integration.test_logging_integration" name="test_no_log_or_operator_output_contains_passwords_tokens_or_personal_data" time="3.728"><failure message="AssertionError: assert ['27'] == []&#10;  &#10;  Left contains one more item: '27'&#10;  Use -v to get more diff">seeded = &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-184/test_no_log_or_operator_output0')
+
+    def test_no_log_or_operator_output_contains_passwords_tokens_or_personal_data(seeded, tmp_path):
+        with h.captured_logs() as lines:
+            secrets, outputs, _ = _exercise_all_functions(tmp_path, seeded)
+        assert len(lines) &gt; 100
+        corpus = "\n".join(lines + outputs + [row or "" for row in AuditLog.objects.values_list("detail", flat=True)])
+        found = [secret for secret in secrets if secret and secret in corpus]
+&gt;       assert found == []
+E       AssertionError: assert ['27'] == []
+E         
+E         Left contains one more item: '27'
+E         Use -v to get more diff
+
+common\tests\integration\test_logging_integration.py:110: AssertionError</failure></testcase><testcase classname="app.common.tests.integration.test_logging_integration" name="test_payment_request_logs_are_traceable_by_request_identifier" time="1.717" /><testcase classname="app.common.tests.integration.test_security_integration" name="test_error_responses_for_unknown_paths_bad_requests_and_system_errors_hide_internals" time="2.094"><failure message="django.db.utils.DatabaseError: injected failure">world = {'buyer_a': &lt;rest_framework.test.APIClient object at 0x000001BFF3E85BE0&gt;, 'item': 42, 'order': {'can_cancel': True, 'c...e, 'coupon': None, ...}, 'paid': {'can_cancel': True, 'can_pay': True, 'cancelled_at': None, 'coupon': None, ...}, ...}
+
+    def test_error_responses_for_unknown_paths_bad_requests_and_system_errors_hide_internals(world):
+        client, screen = world["buyer_a"], h.screen(h.BUYER_A)
+        checks = [
+            (client.get("/api/no-such-resource"), 404, "NOT_FOUND"),
+            (client.delete("/api/products"), 405, "METHOD_NOT_ALLOWED"),
+            (client.options("/api/products"), 405, "METHOD_NOT_ALLOWED"),
+            (client.post("/api/orders", "{broken", content_type="application/json"), 400, "VALIDATION_ERROR"),
+            (client.post("/api/orders", "[1, 2]", content_type="application/json"), 400, "VALIDATION_ERROR"),
+            (client.get("/api/orders/" + "9" * 40), 404, "NOT_FOUND"),
+        ]
+        for response, status, code in checks:
+            assert response.status_code == status and h.error_code(response) == code
+            assert set(response.json()["error"]) == {"code", "message", "details", "context"}
+            assert h.internal_info(h.text(response) + json.dumps(dict(response.headers))) == []
+        broken = json.loads(h.text(checks[3][0]))["error"]["details"]
+        assert broken == [{"field": "body", "reason": broken[0]["reason"]}]
+        assert "Allow" in checks[1][0]
+        for path in ("/no-such-screen", "/products/abc", "/orders/999999"):
+            page = screen.get(path)
+            assert page.status_code == 404 and "&lt;title&gt;" in h.text(page) and h.internal_info(h.text(page)) == []
+        world["support"].enable_failure_point("order_place.after_stock_decrement")
+        h.add_item(client, "MUG-001-BL", 1)
+        failed = h.place_order(client)
+        assert failed.status_code == 500 and h.error_code(failed) == "INTERNAL_ERROR"
+        assert failed.json()["error"]["details"] == [] and failed.json()["error"]["context"] == {}
+        assert h.internal_info(h.text(failed)) == []
+&gt;       screen_failed = screen.post("/checkout", dict(h.SHIPPING))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+common\tests\integration\test_security_integration.py:231: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:1156: in post
+    response = super().post(
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:499: in post
+    return self.generic(
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\screen.py:72: in wrapped
+    response = view(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views_cart.py:184: in checkout
+    bundle = orders.place_order(request.user.pk, {name: form_value(request, name) for name in SHIPPING_FIELDS})
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+orders\services.py:250: in place_order
+    _failure_point(FAILURE_POINT_ORDER_AFTER_STOCK)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+name = 'order_place.after_stock_decrement'
+
+    def _failure_point(name):
+        """注文確定途中の障害の差込み点（試験支援が有効で、試験で有効にした点だけ。ADDR-006）。"""
+        if registry.failure_point_active(name):
+&gt;           raise DatabaseError("injected failure")
+E           django.db.utils.DatabaseError: injected failure
+
+orders\services.py:196: DatabaseError</failure></testcase><testcase classname="app.common.tests.integration.test_security_integration" name="test_every_api_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data" time="2.490" /><testcase classname="app.common.tests.integration.test_security_integration" name="test_every_screen_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data" time="2.725" /><testcase classname="app.common.tests.integration.test_security_integration" name="test_injection_strings_in_every_input_are_rejected_or_treated_as_text" time="6.123"><failure message="AssertionError: 1' UNION SELECT password FROM accounts_user--&#10;assert ['\\bSELECT\\b.+\\bFROM\\b'] == []&#10;  &#10;  Left contains one more item: '\\bSELECT\\b.+\\bFROM\\b'&#10;  Use -v to get more diff">world = {'buyer_a': &lt;rest_framework.test.APIClient object at 0x000001BFF44CF9B0&gt;, 'item': 52, 'order': {'can_cancel': True, 'c...e, 'coupon': None, ...}, 'paid': {'can_cancel': True, 'can_pay': True, 'cancelled_at': None, 'coupon': None, ...}, ...}
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-184/test_injection_strings_in_ever0')
+
+    def test_injection_strings_in_every_input_are_rejected_or_treated_as_text(world, tmp_path):
+        marker = tmp_path / "pwned.txt"
+        attacks = ATTACKS + [f"; echo x &gt; {marker}", f"$(touch {marker})", f"`touch {marker}`"]
+        buyer, admin, anonymous = world["buyer_a"], h.api(h.ADMIN_X), h.api()
+        statuses = set()
+        order = world["order"]["order_id"]
+        for attack in attacks:
+            before = h.db_snapshot()
+            responses = [
+                anonymous.post("/api/auth/login", {"email": attack, "password": attack}, format="json"),
+                anonymous.post("/api/auth/register", {"email": attack, "password": attack,
+                                                      "password_confirmation": attack, "name": attack}, format="json"),
+                anonymous.get("/api/products", {"keyword": attack[:50]}),
+                anonymous.get("/api/products", {"category_id": attack, "sort": attack, "page": attack}),
+                anonymous.get(f"/api/products/{attack}"),
+                buyer.post("/api/cart/items", {"sku_id": attack, "quantity": attack}, format="json"),
+                buyer.patch(f"/api/cart/items/{attack}", {"quantity": 1}, format="json"),
+                buyer.post("/api/cart/coupon", {"coupon_code": attack}, format="json"),
+                buyer.post("/api/orders", {key: attack for key in h.SHIPPING}, format="json"),
+                buyer.get("/api/orders", {"page": attack}),
+                buyer.get(f"/api/orders/{attack}"),
+                buyer.post(f"/api/orders/{order}/payment", {"mock_instruction": attack}, format="json"),
+                admin.get("/api/admin/skus", {"sku": attack, "product_name": attack, "supplier_code": attack,
+                                              "low_stock_only": attack, "page": attack}),
+                admin.get("/api/admin/skus", {"product_name": attack}),
+                admin.get("/api/admin/orders", {"order_number": attack, "status": attack, "ordered_from": attack,
+                                                "ordered_to": attack, "email": attack, "page": attack}),
+                admin.get("/api/admin/orders", {"email": attack}),
+                admin.post(f"/api/admin/orders/{world['paid']['order_id']}/ship", {"tracking_number": attack},
+                           format="json"),
+                Client().get("/", {"keyword": attack[:50]}),
+                Client().post("/login", {"email": attack, "password": attack, "next": attack}),
+                h.screen(h.ADMIN_X).get("/admin/orders", {"email": attack, "order_number": attack}),
+            ]
+            for response in responses:
+                statuses.add(response.status_code)
+                assert response.status_code in (200, 302, 400, 401, 404, 409), (attack, response.status_code)
+                visible = h.text(response).replace(attack, "").replace(escape(attack), "").replace(
+                    json.dumps(attack)[1:-1], "")
+&gt;               assert h.internal_info(visible) == [], attack
+E               AssertionError: 1' UNION SELECT password FROM accounts_user--
+E               assert ['\\bSELECT\\b.+\\bFROM\\b'] == []
+E                 
+E                 Left contains one more item: '\\bSELECT\\b.+\\bFROM\\b'
+E                 Use -v to get more diff
+
+common\tests\integration\test_security_integration.py:179: AssertionError</failure></testcase><testcase classname="app.common.tests.integration.test_security_integration" name="test_owasp_measures_for_safe_methods_server_side_rules_ssrf_and_debug_information" time="2.074" /><testcase classname="app.common.tests.integration.test_security_integration" name="test_personal_information_access_is_limited_to_owner_and_admin_and_never_logged" time="3.330" /><testcase classname="app.common.tests.integration.test_security_integration" name="test_personal_information_is_not_returned_to_visitors_or_other_buyers_or_sent_to_payment" time="2.974" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_database_product_is_postgresql_16_in_compose_and_connected_server" time="0.004" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_test_support_reproduces_clock_payment_faults_and_order_failure_states" time="4.095" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_timezone_and_character_encoding_settings_are_jst_and_utf8" time="0.003" /><testcase classname="app.operations.tests.integration.test_initial_data_integration" name="test_failed_load_inserts_zero_rows_and_rerun_with_fixed_file_matches_definition" time="1.229" /><testcase classname="app.operations.tests.integration.test_initial_data_integration" name="test_initial_load_reports_counts_registers_master_data_and_loaded_accounts_can_log_in" time="1.833" /><testcase classname="app.operations.tests.integration.test_initial_data_integration" name="test_initial_load_with_any_violation_loads_nothing_and_lists_every_violation_without_values" time="1.287" /><testcase classname="app.operations.tests.integration.test_initial_data_integration" name="test_reset_load_after_orders_deletes_business_data_keeps_audit_and_invalidates_logins" time="5.902" /><testcase classname="app.operations.tests.integration.test_initial_data_integration" name="test_utf8_definition_keeps_japanese_characters_and_api_screens_use_jst" time="2.445" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_admin_cancel_returns_stock_and_buyer_sees_result" time="2.190" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_admin_detail_ship_and_deliver_record_state_payments_and_tracking_rules" time="2.145"><failure message="assert 401 == 200&#10; +  where 401 = &lt;Response status_code=401, &quot;application/json&quot;&gt;.status_code">store = &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;
+
+    def test_admin_detail_ship_and_deliver_record_state_payments_and_tracking_rules(store):
+        owner, admin = h.api(h.BUYER_A), h.api(h.ADMIN_X)
+        order = _created_order(owner)
+        h.pay(owner, order["order_id"], "decline")
+        store.set_now(h.BASE_TIME + timedelta(minutes=1))
+        h.pay(owner, order["order_id"])
+        detail = admin.get(f"/api/admin/orders/{order['order_id']}")
+        assert detail.status_code == 200
+        body = detail.json()
+        assert body["buyer"] == {"user_id": h.user_id(h.BUYER_A), "email": h.BUYER_A, "name": "購入者 青葉"}
+        assert [(row["result"], row["amount"]) for row in body["payments"]] == [("declined", 5500), ("approved", 5500)]
+        assert body["payments"][0]["transaction_reference"] is None
+        assert re.fullmatch(r"MOCK-[A-Za-z0-9]{16}", body["payments"][1]["transaction_reference"])
+        assert [row["actor_user_id"] for row in body["status_history"]] == [h.user_id(h.BUYER_A)] * 2
+        assert (body["can_ship"], body["can_deliver"], body["can_cancel"]) == (True, False, True)
+        unpaid = _created_order(owner, ("MUG-001-WH", 1))
+        assert h.error_code(admin.post(f"/api/admin/orders/{unpaid['order_id']}/ship",
+                                       {"tracking_number": "A123456789-B123456789-C12345678"}, format="json")) == \
+            "VALIDATION_ERROR"
+        assert h.error_code(admin.post("/api/admin/orders/999999/ship", {"tracking_number": "ABC_123"},
+                                       format="json")) == "VALIDATION_ERROR"
+        for tracking in ("A123456789-B123456789-C12345678", "ABC_123", "伝票123"):
+            refused = admin.post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": tracking},
+                                 format="json")
+            assert refused.status_code == 400 and refused.json()["error"]["details"][0]["field"] == "tracking_number"
+        not_paid = admin.post(f"/api/admin/orders/{unpaid['order_id']}/ship", {}, format="json")
+        assert h.error_code(not_paid) == "INVALID_ORDER_STATUS"
+        assert not_paid.json()["error"]["context"] == {"current_status": "created"}
+        store.set_now(h.BASE_TIME + timedelta(days=1))
+        shipped = admin.post(f"/api/admin/orders/{order['order_id']}/ship",
+                             {"tracking_number": "A123456789-B123456789-C1234567"}, format="json")
+&gt;       assert shipped.status_code == 200
+E       assert 401 == 200
+E        +  where 401 = &lt;Response status_code=401, "application/json"&gt;.status_code
+
+orders\tests\integration\test_order_flow_integration.py:422: AssertionError</failure></testcase><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_admin_order_search_by_number_status_jst_date_range_and_email" time="2.936" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_admin_screens_list_detail_ship_deliver_and_cancel_an_order" time="1.946" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_buyer_cancel_returns_stock_once_keeps_payment_and_is_reflected_in_admin_sku_list" time="3.217" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_buyer_order_detail_shows_coupon_amounts_address_and_dates_without_payment_records" time="2.566" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_end_to_end_purchase_and_fulfilment_flow_over_web_api" time="2.192"><failure message="KeyError: 'status'">store = &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;
+
+    def test_end_to_end_purchase_and_fulfilment_flow_over_web_api(store):
+        visitor = h.api()
+        assert visitor.post("/api/auth/register", {"email": "flow@example.com", "password": "Flow2027pass",
+                                                   "password_confirmation": "Flow2027pass", "name": "通し 試験"},
+                            format="json").status_code == 201
+        buyer = h.api("flow@example.com", "Flow2027pass")
+        product = next(row for row in buyer.get("/api/products", {"keyword": "プレート"}).json()["results"])
+        detail = buyer.get(f"/api/products/{product['product_id']}").json()
+        sku_id = detail["skus"][0]["sku_id"]
+        assert buyer.post("/api/cart/items", {"sku_id": sku_id, "quantity": 3}, format="json").status_code == 200
+        assert buyer.post("/api/cart/coupon", {"coupon_code": "spring10"}, format="json").status_code == 200
+        order = h.place_order(buyer).json()
+        assert order["total_amount"] == 6044
+        store.set_now(h.BASE_TIME + timedelta(minutes=3))
+        assert h.pay(buyer, order["order_id"]).json()["status"] == "paid"
+        assert [row["order_number"] for row in buyer.get("/api/orders").json()["results"]] == [order["order_number"]]
+        admin = h.api(h.ADMIN_X)
+        listed = admin.get("/api/admin/orders", {"email": "flow@"}).json()["results"]
+        assert [(row["order_number"], row["status"]) for row in listed] == [(order["order_number"], "paid")]
+        assert admin.get(f"/api/admin/orders/{order['order_id']}").json()["can_ship"] is True
+        store.set_now(h.BASE_TIME + timedelta(days=1))
+        admin.post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": "TRK-1"}, format="json")
+        store.set_now(h.BASE_TIME + timedelta(days=2))
+        admin.post(f"/api/admin/orders/{order['order_id']}/deliver")
+        final = buyer.get(f"/api/orders/{order['order_id']}").json()
+&gt;       assert final["status"] == "delivered" and final["tracking_number"] == "TRK-1"
+               ^^^^^^^^^^^^^^^
+E       KeyError: 'status'
+
+orders\tests\integration\test_order_flow_integration.py:501: KeyError</failure></testcase><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_failure_during_order_placement_rolls_back_everything[order_place.after_stock_decrement]" time="1.669" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_failure_during_order_placement_rolls_back_everything[order_place.after_order_insert]" time="1.594" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_order_history_lists_own_orders_newest_first_with_paging" time="2.580" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_payment_approve_decline_and_retry_update_order_and_payment_records" time="1.582" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_payment_input_ownership_and_state_errors_follow_requirement_order" time="1.979" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_payment_service_delay_connection_and_invalid_responses_are_integration_errors" time="20.648" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_place_order_allocates_stock_records_order_and_starts_new_cart" time="1.574" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_place_order_rechecks_availability_coupon_and_stock_and_changes_nothing_on_failure" time="2.107" /><testcase classname="app.orders.tests.integration.test_order_flow_integration" name="test_place_order_validates_all_shipping_fields_before_cart_state" time="1.597" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_business_rules_give_the_same_decision_on_screen_and_api" time="2.705" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_every_screen_meets_machine_checkable_jis_x_8341_level_a_criteria" time="2.767" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_jis_level3_and_level4_kanji_are_stored_and_displayed_identically" time="2.757" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_logged_in_buyer_reaches_payment_completion_within_seven_screens" time="2.091" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_multiple_input_errors_are_shown_next_to_each_field_and_inputs_are_kept" time="2.300" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_prefecture_uses_the_47_jis_x_0401_codes_on_api_and_screen" time="2.818" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_prices_show_tax_inclusive_first_with_tax_exclusive_and_breakdown_shows_tax_and_total" time="3.120" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_screen_updates_without_token_or_from_another_origin_are_rejected_and_change_nothing" time="2.988" /><testcase classname="app.web.tests.integration.test_screen_integration" name="test_script_values_in_names_products_and_addresses_are_escaped_on_every_screen" time="2.597" /><testcase classname="app.accounts.tests.integration.test_account_integration" name="test_simultaneous_registration_of_same_normalized_email_creates_one_user" time="4.151" /><testcase classname="app.cart.tests.integration.test_cart_integration" name="test_simultaneous_additions_of_same_sku_never_exceed_ten" time="8.379" /><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_dynamic_probe_for_vul_01_to_vul_13_over_http" time="3.175" /><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_http_probes_against_waitress_never_disclose_internal_information" time="1.647" /><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_injection_payloads_sent_over_http_cause_no_database_error_or_header_injection" time="3.355" /><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_one_start_operation_brings_up_all_env01_components_and_the_product_list" time="19.951" /><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_session_cookie_is_http_only_rotated_at_login_and_unreadable_from_scripts" time="1.958"><failure message="assert 302 == 200">live = ('http://127.0.0.1:65345', &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;)
+
+    def test_session_cookie_is_http_only_rotated_at_login_and_unreadable_from_scripts(live):
+        base, _ = live
+        session = h.HttpSession(base)
+        planted = "p" * 32
+        form_token = session.csrf_token("/login")
+        status, _, cookies, _ = session.request(
+            "POST", "/login", {"email": h.BUYER_A, "password": h.PASSWORDS[h.BUYER_A], "next": "",
+                               "csrfmiddlewaretoken": form_token},
+            headers={"Cookie": f"csrftoken={session.cookie('csrftoken')}; sessionid={planted}", "Origin": base,
+                     "Referer": base + "/login"})
+        assert status == 302
+        session_cookie = next(cookie for cookie in cookies if cookie.startswith("sessionid="))
+        assert "HttpOnly" in session_cookie and "SameSite=Lax" in session_cookie
+        assert session.cookie("sessionid") != planted
+        csrf_cookie = [cookie for cookie in cookies if cookie.startswith("csrftoken=")]
+        assert all("HttpOnly" in cookie for cookie in csrf_cookie)
+&gt;       assert session.request("GET", "/cart")[0] == 200
+E       assert 302 == 200
+
+common\tests\integration\test_http_dynamic_integration.py:240: AssertionError</failure></testcase><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_stopping_the_env01_database_returns_system_errors_without_internal_information" time="21.663" /><testcase classname="app.common.tests.integration.test_http_dynamic_integration" name="test_stored_scripts_do_not_run_in_a_real_browser_and_cross_site_posts_are_rejected" time="5.267" /><testcase classname="app.common.tests.integration.test_security_integration" name="test_database_outage_returns_system_error_without_internal_information" time="1.600"><failure message="django.db.utils.OperationalError: connection to server at &quot;10.0.0.5&quot;, port 5432 failed: password authentication failed for user &quot;secret_db_user&quot;">self = &lt;DatabaseWrapper vendor='postgresql' alias='default'&gt;
+
+    @async_unsafe
+    def ensure_connection(self):
+        """Guarantee that a connection to the database is established."""
+        if self.connection is None:
+            if self.in_atomic_block and self.closed_in_transaction:
+                raise ProgrammingError(
+                    "Cannot open a new connection in an atomic block."
+                )
+            with self.wrap_database_errors:
+&gt;               self.connect()
+
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:279: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:256: in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\postgresql\base.py:332: in get_new_connection
+    connection = self.Database.connect(**conn_params)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1139: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1143: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1198: in _execute_mock_call
+    raise effect
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:279: in ensure_connection
+    self.connect()
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:256: in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\postgresql\base.py:332: in get_new_connection
+    connection = self.Database.connect(**conn_params)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1139: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1143: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;MagicMock name='connect' id='1923967062656'&gt;, args = ()
+kwargs = {'client_encoding': 'UTF8', 'context': &lt;psycopg.adapt.AdaptersMap object at 0x000001BFF3ED6EA0&gt;, 'cursor_factory': &lt;class 'django.db.backends.postgresql.base.Cursor'&gt;, 'dbname': 'test_minicommerce', ...}
+effect = OperationalError('connection to server at "10.0.0.5", port 5432 failed: password authentication failed for user "secret_db_user"')
+
+    def _execute_mock_call(self, /, *args, **kwargs):
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+    
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+&gt;               raise effect
+E               psycopg.OperationalError: connection to server at "10.0.0.5", port 5432 failed: password authentication failed for user "secret_db_user"
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1198: OperationalError
+
+The above exception was the direct cause of the following exception:
+
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-184/test_database_outage_returns_s0')
+test_support = &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;
+
+    @pytest.mark.django_db(transaction=True)
+    def test_database_outage_returns_system_error_without_internal_information(tmp_path, test_support):
+        test_support.set_now(h.BASE_TIME)
+        assert h.load(tmp_path)[0]
+        token = h.api(h.BUYER_A).token
+        connections.close_all()
+        outage = psycopg.OperationalError('connection to server at "10.0.0.5", port 5432 failed: password authentication '
+                                          'failed for user "secret_db_user"')
+        with mock.patch("django.db.backends.postgresql.base.Database.connect", side_effect=outage):
+&gt;           responses = [h.api().get("/api/products"), Client().get("/")]
+                                                       ^^^^^^^^^^^^^^^^^
+
+common\tests\integration\test_security_integration.py:245: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:1127: in get
+    response = super().get(
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:475: in get
+    return self.generic(
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:671: in generic
+    return self.request(**r)
+           ^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:1090: in request
+    self.check_exception(response)
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\client.py:805: in check_exception
+    raise exc_value
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\core\handlers\exception.py:55: in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\core\handlers\base.py:197: in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\views\decorators\http.py:64: in inner
+    return func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\screen.py:72: in wrapped
+    response = view(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+web\views_catalog.py:57: in product_list
+    categories = catalog.list_categories()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+catalog\services.py:77: in list_categories
+    with transaction.atomic():
+         ^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\transaction.py:198: in __enter__
+    if not connection.get_autocommit():
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:454: in get_autocommit
+    self.ensure_connection()
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\test\testcases.py:311: in patched_ensure_connection
+    real_ensure_connection(self, *args, **kwargs)
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:278: in ensure_connection
+    with self.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\utils.py:91: in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:279: in ensure_connection
+    self.connect()
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:256: in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\postgresql\base.py:332: in get_new_connection
+    connection = self.Database.connect(**conn_params)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1139: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1143: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1198: in _execute_mock_call
+    raise effect
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:279: in ensure_connection
+    self.connect()
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\base\base.py:256: in connect
+    self.connection = self.get_new_connection(conn_params)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\utils\asyncio.py:26: in inner
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Temp\mc-it-venv\Lib\site-packages\django\db\backends\postgresql\base.py:332: in get_new_connection
+    connection = self.Database.connect(**conn_params)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1139: in __call__
+    return self._mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1143: in _mock_call
+    return self._execute_mock_call(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;MagicMock name='connect' id='1923967062656'&gt;, args = ()
+kwargs = {'client_encoding': 'UTF8', 'context': &lt;psycopg.adapt.AdaptersMap object at 0x000001BFF3ED6EA0&gt;, 'cursor_factory': &lt;class 'django.db.backends.postgresql.base.Cursor'&gt;, 'dbname': 'test_minicommerce', ...}
+effect = OperationalError('connection to server at "10.0.0.5", port 5432 failed: password authentication failed for user "secret_db_user"')
+
+    def _execute_mock_call(self, /, *args, **kwargs):
+        # separate from _increment_mock_call so that awaited functions are
+        # executed separately from their call, also AsyncMock overrides this method
+    
+        effect = self.side_effect
+        if effect is not None:
+            if _is_exception(effect):
+&gt;               raise effect
+E               django.db.utils.OperationalError: connection to server at "10.0.0.5", port 5432 failed: password authentication failed for user "secret_db_user"
+
+..\..\..\..\AppData\Local\Programs\Python\Python312\Lib\unittest\mock.py:1198: OperationalError</failure></testcase><testcase classname="app.operations.tests.integration.test_initial_data_integration" name="test_manage_py_command_line_exit_codes_and_operator_output" time="3.001" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_double_submission_of_same_cart_creates_one_order" time="5.131" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_admin_and_buyer_cancellations_return_stock_once" time="5.917" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_admin_cancel_and_buyer_payment_match_a_sequential_order" time="6.002" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_admin_cancel_and_shipment_only_one_succeeds" time="5.869" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_buyer_cancellations_return_stock_once" time="5.672" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_payment_and_cancel_match_a_sequential_order" time="5.527" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_payments_register_one_approval" time="5.687" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_simultaneous_shipments_by_two_admins_register_one" time="6.306" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_ten_parallel_order_confirmations_never_allocate_beyond_stock_in_ten_rounds" time="11.594" /><testcase classname="app.orders.tests.integration.test_concurrency_integration" name="test_two_buyers_confirming_last_unit_simultaneously_one_succeeds" time="5.646" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_all_screen_operations_work_in_chrome_and_edge[chrome]" time="6.428" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_all_screen_operations_work_in_chrome_and_edge[msedge]" time="7.035" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_concurrent_resubmission_of_screen_forms_updates_only_once" time="1.965" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[chrome]" time="4.299"><failure message="AssertionError: assert [('/', 1280, ...0, 1265), ...] == []&#10;  &#10;  Left contains 7 more items, first extra item: ('/', 1280, 1265)&#10;  Use -v to get more diff">served = ('http://127.0.0.1:55628', &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;)
+channel = 'chrome'
+
+    @pytest.mark.parametrize("channel", h.BROWSER_CHANNELS)
+    def test_every_screen_fits_1280_by_720_without_horizontal_scrollbar(served, channel):
+        base, _ = served
+        buyer_paths, admin_paths = _all_screen_paths(base)
+        overflow = []
+        with h.browser_page(channel, 1280, 720) as page:
+            for path in ("/register", "/login"):
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            h.browser_login(page, base, h.BUYER_A, h.PASSWORDS[h.BUYER_A])
+            for path in buyer_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            page.context.clear_cookies()
+            h.browser_login(page, base, h.ADMIN_X, h.PASSWORDS[h.ADMIN_X])
+            for path in admin_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+        assert len(overflow) == 14
+&gt;       assert [item for item in overflow if item[1] &gt; item[2]] == []
+E       AssertionError: assert [('/', 1280, ...0, 1265), ...] == []
+E         
+E         Left contains 7 more items, first extra item: ('/', 1280, 1265)
+E         Use -v to get more diff
+
+web\tests\integration\test_browser_integration.py:165: AssertionError</failure></testcase><testcase classname="app.web.tests.integration.test_browser_integration" name="test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[msedge]" time="4.649"><failure message="AssertionError: assert [('/', 1280, ...0, 1265), ...] == []&#10;  &#10;  Left contains 7 more items, first extra item: ('/', 1280, 1265)&#10;  Use -v to get more diff">served = ('http://127.0.0.1:55656', &lt;common.testsupport.SupportRegistry object at 0x000001BFF4018800&gt;)
+channel = 'msedge'
+
+    @pytest.mark.parametrize("channel", h.BROWSER_CHANNELS)
+    def test_every_screen_fits_1280_by_720_without_horizontal_scrollbar(served, channel):
+        base, _ = served
+        buyer_paths, admin_paths = _all_screen_paths(base)
+        overflow = []
+        with h.browser_page(channel, 1280, 720) as page:
+            for path in ("/register", "/login"):
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            h.browser_login(page, base, h.BUYER_A, h.PASSWORDS[h.BUYER_A])
+            for path in buyer_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            page.context.clear_cookies()
+            h.browser_login(page, base, h.ADMIN_X, h.PASSWORDS[h.ADMIN_X])
+            for path in admin_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+        assert len(overflow) == 14
+&gt;       assert [item for item in overflow if item[1] &gt; item[2]] == []
+E       AssertionError: assert [('/', 1280, ...0, 1265), ...] == []
+E         
+E         Left contains 7 more items, first extra item: ('/', 1280, 1265)
+E         Use -v to get more diff
+
+web\tests\integration\test_browser_integration.py:165: AssertionError</failure></testcase><testcase classname="app.web.tests.integration.test_browser_integration" name="test_five_irreversible_operations_ask_for_confirmation_and_change_nothing_when_declined" time="6.394" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_keyboard_only_from_registration_to_payment_and_admin_login_to_shipment" time="5.015" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_repeated_clicks_while_processing_create_one_order_and_one_payment_in_browser" time="4.597" /><testcase classname="app.web.tests.integration.test_browser_integration" name="test_screens_render_without_script_errors_on_a_windows_11_pc_in_both_browsers" time="7.398" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_api_login_state_values_are_generated_from_a_csprng_with_at_least_128_bits" time="0.002" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_application_code_logs_only_through_the_allow_listed_json_logger" time="0.073" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_capacity_can_be_increased_without_program_changes_or_losing_user_state" time="0.069" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_env01_build_and_start_procedure_is_documented_consistently_with_compose" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_environment_setting_list_and_example_file_cover_all_variables_without_secret_values" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_environment_specific_settings_change_without_program_changes" time="1.733" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_every_dependency_has_a_known_license_that_is_not_agpl" time="0.030" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_framework_versions_are_pinned_and_no_spa_framework_or_frontend_build_exists" time="0.053" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_initial_data_contains_no_orders_carts_payments_histories_or_audit_logs" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_initial_data_load_cannot_be_started_from_screens_or_web_api" time="0.007" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_no_code_updates_or_deletes_audit_logs_or_status_history_except_reset_deletion" time="0.022" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_no_credit_card_input_storage_or_transmission_field_exists" time="0.059" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_no_scheduled_job_requires_stopping_the_service" time="0.001"><failure message="AssertionError: assert {'db'} == {'app', 'db'}&#10;  &#10;  Extra items in the right set:&#10;  'app'&#10;  Use -v to get more diff">def test_no_scheduled_job_requires_stopping_the_service():
+        assert not re.search(r"(?im)^\s*(cron|crontab|schedule|celery|apscheduler|beat)\b", COMPOSE + DOCKERFILE)
+        dependencies = (REQUIREMENTS + REQUIREMENTS_DEV).lower()
+        for package in ("celery", "apscheduler", "django-crontab", "django-q", "rq", "schedule"):
+            assert not re.search(rf"(?m)^{re.escape(package)}==", dependencies), package
+        commands = sorted(path.stem for path in (APP / "operations" / "management" / "commands").glob("*.py")
+                          if path.stem != "__init__")
+        assert commands == ["load_initial_data"]
+        services = set(re.findall(r"(?m)^  ([a-z0-9_-]+):\s*$", COMPOSE.split("volumes:")[0]))
+&gt;       assert services == {"app", "db"}
+E       AssertionError: assert {'db'} == {'app', 'db'}
+E         
+E         Extra items in the right set:
+E         'app'
+E         Use -v to get more diff
+
+config\tests\integration\test_static_review_integration.py:95: AssertionError</failure></testcase><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_passwords_are_only_stored_through_one_way_salted_hashing" time="0.027" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_payment_integration_can_be_replaced_without_changing_order_stock_pricing_or_state_logic" time="0.042" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_personal_data_has_no_log_export_or_external_transmission_path" time="0.026" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_production_settings_cannot_enable_test_states_and_default_to_secure_values" time="1.067" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_production_web_ap_server_is_waitress_and_django_dev_server_is_not_used" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_published_ports_are_bound_to_loopback_and_database_is_reached_internally" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_python_version_is_3_12_in_image_tooling_and_runtime" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_repository_and_history_contain_no_secret_values" time="0.031"><failure message="AssertionError: assert ('.env' not in ['.github/agents/acceptance-test-executor.agent.md', '.github/agents/acceptance-test-prepare.agent.md', '.github/agent...hub/agents/architecture.agent.md', '.github/agents/evaluation.agent.md', '.github/agents/failure-triage.agent.md', ...] and '.env.example' in ['.github/agents/acceptance-test-executor.agent.md', '.github/agents/acceptance-test-prepare.agent.md', '.github/agent...hub/agents/architecture.agent.md', '.github/agents/evaluation.agent.md', '.github/agents/failure-triage.agent.md', ...])">def test_repository_and_history_contain_no_secret_values():
+        tracked = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], capture_output=True, timeout=60)
+        assert tracked.returncode == 0
+        files = [name for name in tracked.stdout.decode("utf-8").split("\0") if name]
+&gt;       assert ".env" not in files and ".env.example" in files
+E       AssertionError: assert ('.env' not in ['.github/agents/acceptance-test-executor.agent.md', '.github/agents/acceptance-test-prepare.agent.md', '.github/agent...hub/agents/architecture.agent.md', '.github/agents/evaluation.agent.md', '.github/agents/failure-triage.agent.md', ...] and '.env.example' in ['.github/agents/acceptance-test-executor.agent.md', '.github/agents/acceptance-test-prepare.agent.md', '.github/agent...hub/agents/architecture.agent.md', '.github/agents/evaluation.agent.md', '.github/agents/failure-triage.agent.md', ...])
+
+config\tests\integration\test_static_review_integration.py:480: AssertionError</failure></testcase><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_runs_on_container_runtime_without_platform_or_os_specific_dependencies" time="0.031" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_screens_do_not_reference_external_urls_or_cdns" time="0.005" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_specified_commercial_transactions_notice_is_out_of_scope_by_document_and_routes" time="0.001" /><testcase classname="app.config.tests.integration.test_static_review_integration" name="test_verification_data_is_fictional_and_no_production_data_restore_is_provided" time="5.018" /></testsuite><testsuite name="scope_checks"><testcase classname="scope_checks" name="IT-097" time="0.030999999988125637" /><testcase classname="scope_checks" name="IT-112" time="0.21900000001187436"><failure message="Static command returned nonzero" /></testcase><testcase classname="scope_checks" name="IT-122" time="784.7969999999914"><failure message="Static command returned nonzero" /></testcase></testsuite></testsuites>

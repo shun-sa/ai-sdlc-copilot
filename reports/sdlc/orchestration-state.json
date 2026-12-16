@@ -1,0 +1,33 @@
+{
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "current_phase": "FULL",
+  "phase_status": "COMPLETE",
+  "last_successful_phase": "FULL",
+  "invalidated_phases": [],
+  "waiting_for_user": false,
+  "failure_count": 15,
+  "unresolved_issue_ids": [],
+  "repair_cycles_by_signature": {
+    "UNRESOLVED-1509b079e3ffaee7": {"phase": "ARCHITECTURE", "issue": "QR-ARCH-001..003", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-9b228d4582496a18": {"phase": "ADDR", "issue": "QR-ADDR-001..003", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-697f2045899334c8": {"phase": "ADDR", "issue": "QR-ADDR-009", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-92c56ab6eb65f7f2": {"phase": "ARCHITECTURE", "issue": "QR-IMPL-001 (NFR-EN-08)", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-a25f136dca55d277": {"phase": "IMPLEMENTATION", "issue": "QR-IMPL-002", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-50d45049af45a31b": {"phase": "IMPLEMENTATION", "issue": "QR-IMPL-010", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-30854b5b4dd7d728": {"phase": "IMPLEMENTATION", "issue": "UT-DEF-001", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-c2ea98e13c726303": {"phase": "IMPLEMENTATION", "issue": "IT-DEF-01", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-753954b0b08d253c": {"phase": "IMPLEMENTATION", "issue": "IT-DEF-02", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-14dd3c87d11c6859": {"phase": "IMPLEMENTATION", "issue": "SR-IMPL-005", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-2d14dee46d8a69cd": {"phase": "IMPLEMENTATION", "issue": "SR-IMPL-006", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-631dbd1f4c3e0281": {"phase": "IMPLEMENTATION", "issue": "SR-IMPL-007", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-4308d6a3baf50331": {"phase": "IMPLEMENTATION", "issue": "QR-IMPL-017", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-050cbf4f689ef061": {"phase": "INTEGRATION_TEST", "issue": "QR-IT-001..003", "repairs": 1, "state": "RESOLVED"},
+    "UNRESOLVED-edabec3f57e96c69": {"phase": "IMPLEMENTATION", "issue": "IT-DEF-03", "repairs": 1, "state": "RESOLVED"}
+  },
+  "resume_from": null,
+  "notes": [
+    "Runtime state only; not a source of truth.",
+    "phase-ARCHITECTURE.json / phase-ADDR.json were issued before the NFR-EN-08 send-back; post-send-back assurance is fixed in reports/architecture/design-gate.json and architecture-gate.json (both current PASS). Re-issuing those loop decisions requires re-running ARCHITECTURE/ADDR scope assurance.",
+    "Completion is within EXPERIMENT_EXECUTION_TARGETS (FUNCTIONAL_STATIC_20261215); it does not mean all NFRs are achieved. Human requirements review was not performed (ASM-REQ-001)."
+  ]
+}

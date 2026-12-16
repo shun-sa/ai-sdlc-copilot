@@ -1,0 +1,51 @@
+{# trace: ADDR-008, ADDR-014 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}商品詳細{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+<dl class="detail">
+  <dt>商品コード</dt><dd>{{ product.code }}</dd>
+  <dt>所属分類</dt>
+  <dd>{% for link in product.category_links.all %}<a href="{% url 'web:product-list' %}?category_id={{ link.category_id }}">{{ link.category.name }}</a>{% if not forloop.last %}、{% endif %}{% empty %}－{% endfor %}</dd>
+  <dt>商品説明</dt><dd class="multiline">{{ product.description|dash|linebreaksbr }}</dd>
+</dl>
+<h2>規格・価格・在庫</h2>
+<table class="list">
+  <thead><tr><th>SKU</th><th>規格名</th><th>価格</th><th>在庫数量</th><th>在庫状況</th></tr></thead>
+  <tbody>
+  {% for sku in skus %}
+    <tr>
+      <td>{{ sku.sku }}</td><td>{{ sku.spec_name }}</td><td>{{ sku.price|price_pair }}</td>
+      <td>{{ sku.stock_quantity }}個</td><td>{% if sku.pk in in_stock_ids %}在庫あり{% else %}在庫切れ{% endif %}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if can_add_to_cart %}
+  {% if all_out_of_stock %}
+    <p class="notice">この商品は現在すべての規格が在庫切れのため、カートに入れられません。</p>
+  {% else %}
+  <form method="post" action="{% url 'web:product-add-to-cart' product.pk %}" data-once>
+    {% csrf_token %}
+    <input type="hidden" name="return_to" value="{% url 'web:product-detail' product.pk %}">
+    <p>
+      <label for="sku_id">規格<span class="required">（必須）</span></label>
+      <select id="sku_id" name="sku_id">
+        {% for sku in skus %}
+          <option value="{{ sku.pk }}"{% if sku.pk not in in_stock_ids %} disabled{% endif %}{% if form.sku_id == sku.pk|stringformat:"d" %} selected{% endif %}>{{ sku.spec_name }}（{{ sku.sku }}）</option>
+        {% endfor %}
+      </select>
+      {% for reason in field_errors|field_errors:"sku_id" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+    </p>
+    <p>
+      <label for="quantity">数量<span class="required">（必須）</span></label>
+      <input type="text" id="quantity" name="quantity" value="{{ form.quantity }}" inputmode="numeric" size="4">
+      {% for reason in field_errors|field_errors:"quantity" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+    </p>
+    <button type="submit">カートに入れる</button>
+  </form>
+  {% endif %}
+{% endif %}
+<p><a href="{% url 'web:product-list' %}">商品一覧へ戻る</a></p>
+{% endblock %}

@@ -1,0 +1,90 @@
+{
+  "version": 3,
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "method": "inline-annotation",
+  "source_baseline_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+  "trace_map": {
+    "path": "reports/traceability/trace-map.json",
+    "version": 3
+  },
+  "coverage": {
+    "expected_fr_to_implementation": {
+      "covered": 26,
+      "total": 26,
+      "rate": 100.0,
+      "unreachable": []
+    },
+    "requirement_to_addr": {
+      "covered": 69,
+      "total": 184,
+      "rate": 37.5
+    },
+    "requirement_to_implementation": {
+      "covered": 104,
+      "total": 184,
+      "rate": 56.5
+    },
+    "requirement_to_unit_test": {
+      "covered": 53,
+      "total": 184,
+      "rate": 28.8
+    },
+    "requirement_to_integration_test": {
+      "covered": 141,
+      "total": 184,
+      "rate": 76.6
+    }
+  },
+  "expected_fr": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004",
+    "FR-010",
+    "FR-011",
+    "FR-012",
+    "FR-020",
+    "FR-021",
+    "FR-022",
+    "FR-023",
+    "FR-024",
+    "FR-025",
+    "FR-026",
+    "FR-030",
+    "FR-031",
+    "FR-032",
+    "FR-033",
+    "FR-034",
+    "FR-040",
+    "FR-041",
+    "FR-042",
+    "FR-043",
+    "FR-044",
+    "FR-045",
+    "FR-060"
+  ],
+  "excluded_fr": {},
+  "annotation_stats": {
+    "code": {
+      "files": 105,
+      "annotated_files": 105,
+      "trace_lines": 386,
+      "symbol_annotations": 281
+    },
+    "unit_test": {
+      "files": 41,
+      "annotated_files": 41,
+      "trace_lines": 562,
+      "symbol_annotations": 508
+    },
+    "integration_test": {
+      "files": 21,
+      "annotated_files": 21,
+      "trace_lines": 253,
+      "symbol_annotations": 231
+    }
+  },
+  "issues": [],
+  "workflow_unresolved": []
+}

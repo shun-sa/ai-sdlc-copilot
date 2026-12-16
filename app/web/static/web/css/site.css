@@ -1,0 +1,36 @@
+/* MiniCommerce 共通スタイル（外部フォント・外部画像を使わない。UI-35）。画面幅1280px以上を想定（UI-03）。 */
+/* 表示領域の幅1280px（縦スクロールバー表示時は内側の幅がそれより狭い）で横スクロールを出さないよう、body に固定の最小幅を置かず表示領域の幅に合わせる（UI-03、NFR-US-02）。 */
+body { font-family: sans-serif; margin: 0; color: #222; }
+.site-header { background: #f3f5f8; border-bottom: 1px solid #ccd; padding: 8px 24px; }
+.global-nav { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.global-nav .brand { font-weight: bold; font-size: 1.2em; }
+.inline-form { display: inline-flex; align-items: center; gap: 4px; margin: 0; }
+.verification-banner { margin: 6px 0 0; padding: 4px 8px; background: #fff4cc; border: 1px solid #e0c060; font-weight: bold; }
+main { padding: 16px 24px; }
+.messages .message { padding: 8px; margin: 4px 0; border: 1px solid #ccc; }
+.message-success { background: #eaf7ea; border-color: #8c8; }
+.message-error { background: #fdecec; border-color: #d88; }
+.message-info { background: #eef3fb; border-color: #8ac; }
+.field-error { color: #b00; margin-left: 8px; }
+.field-errors { color: #b00; }
+.warning { color: #b00; display: block; }
+.notice { background: #eef3fb; padding: 6px; }
+.hint { color: #555; font-size: 0.9em; }
+.required { color: #b00; font-size: 0.85em; }
+table.list { border-collapse: collapse; margin: 8px 0; }
+table.list th, table.list td { border: 1px solid #ccd; padding: 4px 8px; vertical-align: top; }
+table.breakdown th { text-align: left; padding-right: 24px; }
+table.breakdown td { text-align: right; }
+table.breakdown tr.total { font-weight: bold; }
+dl.detail { display: grid; grid-template-columns: max-content auto; gap: 4px 16px; }
+dl.detail dt { font-weight: bold; }
+dl.detail dd { margin: 0; white-space: pre-wrap; word-break: break-all; }
+.layout-2col { display: flex; gap: 24px; }
+.category-list { min-width: 240px; }
+.category-list ul { list-style: none; padding: 0; }
+.category-list .level-2 { padding-left: 16px; }
+.category-list .level-3 { padding-left: 32px; }
+.pagination { display: flex; gap: 8px; margin: 8px 0; }
+.search-panel { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.button { display: inline-block; padding: 4px 12px; border: 1px solid #446; background: #e8ecf8; text-decoration: none; }
+button[disabled] { opacity: 0.6; cursor: progress; }

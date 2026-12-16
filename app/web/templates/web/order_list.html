@@ -1,0 +1,32 @@
+{# trace: ADDR-008 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}注文履歴一覧{% endblock %}
+{% block content %}
+<h1>注文履歴一覧</h1>
+{% if search_errors %}
+  <div class="messages" role="alert"><p class="message message-error">検索条件に誤りがあります。条件を指定し直してください。</p></div>
+  <ul class="field-errors">{% for item in search_errors %}<li>{{ item }}</li>{% endfor %}</ul>
+{% elif page %}
+  {% if page.results %}
+    <p>全{{ page.total_count }}件（{{ page.first_index }}〜{{ page.last_index }}件目を表示）</p>
+    <table class="list">
+      <thead><tr><th>注文番号</th><th>注文日時</th><th>状態</th><th>合計（税込）</th><th>合計点数</th></tr></thead>
+      <tbody>
+      {% for order in page.results %}
+        <tr>
+          <td><a href="{% url 'web:order-detail' order.pk %}">{{ order.order_number }}</a></td>
+          <td>{{ order.ordered_at|datetime_jp }}</td>
+          <td>{{ order.status|status_label }}</td>
+          <td>{{ order.total_amount|yen }}</td>
+          <td>{{ order.total_quantity|default:0 }}点</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% include "web/_pagination.html" %}
+  {% else %}
+    <p>注文履歴はありません。</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

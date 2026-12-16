@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/impl-quality-7","validation_result":"reports/loop-control/checks/IMPLEMENTATION-quality-qr017.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"EXPECTED_BEHAVIOR_MISMATCH","artifact":"app/accounts/services.py","requirement_reference":"FR-002","test_case":"","stable_error_type":"QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-017)"},
+"impact":"ログインで不正文字入力が400と項目別理由になり、認証失敗(E-002-02)と区別され監査ログも記録されない（FR-002 6.2.3、BR-UC-002-002、AC-UC-002-005違反）","recommended_route":"IMPLEMENTATION"}

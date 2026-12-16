@@ -1,0 +1,11 @@
+{
+ "definitions": [
+  "openapi-supp-cart-delete.json",
+  "openapi-supp-logout.json"
+ ],
+ "operations": [
+  "DELETE /api/cart/items/{cart_item_id}",
+  "POST /api/auth/logout"
+ ],
+ "sessions": "購入者で診断専用に新たにログインした2つのログイン状態（明細削除用・ログアウト用。値は記録しない）"
+}

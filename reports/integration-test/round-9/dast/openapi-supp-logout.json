@@ -1,0 +1,24 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "MiniCommerce Web API（購入者・ログアウト）",
+  "version": "1"
+ },
+ "servers": [
+  {
+   "url": "http://app:8000"
+  }
+ ],
+ "paths": {
+  "/api/auth/logout": {
+   "post": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  }
+ }
+}

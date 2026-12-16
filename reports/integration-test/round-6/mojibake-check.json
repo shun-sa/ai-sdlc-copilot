@@ -1,0 +1,36 @@
+{
+ "files": 183,
+ "known_count": 118,
+ "new_count": 0,
+ "known_files": [
+  "reports/integration-test/execution-scope-lock.json",
+  "reports/integration-test/integration-test-evidence.json",
+  "reports/integration-test/integration-test-plan.json",
+  "reports/integration-test/integration-test-report.json",
+  "reports/integration-test/integration-test-report.md",
+  "reports/integration-test/round-6/execution-scope-lock.json",
+  "reports/integration-test/round-6/integration-test-plan.json",
+  "reports/integration-test/round-6/pre-execution/integration-test-plan.json",
+  "reports/integration-test/round-6/scoped-execution.json",
+  "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000001.json",
+  "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000002.json",
+  "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000003.json",
+  "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-start.json",
+  "reports/integration-test/scoped-execution.json"
+ ],
+ "tool_output_count": 8,
+ "tool_output_files": [
+  "reports/integration-test/dast/dast-summary.json",
+  "reports/integration-test/dast/zap-api-buyer.json",
+  "reports/integration-test/round-6/dast/dast-summary.json",
+  "reports/integration-test/round-6/dast/zap-api-buyer.json"
+ ],
+ "tool_output_note": "OWASP ZAP の診断結果（zap-*.json）と、それを転記した dast-summary.json の attack の値。ZAP が Web API の定義の例の日本語（診断 太郎）を「?」に置き換えて攻撃値にしたもの（第三者ツールの出力の転記で、本工程の書込みの文字化けではない）",
+ "known_note": "IT-GF-039・040 のケース定義の破損した文字列（round 1 の前から固定。計画・lock・項目表・Evidence・Runner の結果に転記）",
+ "checked_patterns": [
+  "「?」が2文字以上続く文字列",
+  "U+FFFD（置換文字）",
+  "UTF-8 として不正なバイト列"
+ ],
+ "new": []
+}

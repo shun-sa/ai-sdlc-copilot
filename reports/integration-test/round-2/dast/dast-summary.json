@@ -1,0 +1,300 @@
+{
+  "tool": "OWASP ZAP (zaproxy/zap-stable)",
+  "target": "ENV-01（一時スタック）全画面・全Web API",
+  "threshold": "重大度 高以上 0件",
+  "high_or_above": [
+    [
+      "zap-full-admin.json",
+      "Path Traversal"
+    ]
+  ],
+  "missing_reports": [],
+  "reports": {
+    "zap-full-buyer.json": {
+      "alerts": [
+        {
+          "risk": "Medium",
+          "plugin": "20012",
+          "alert": "Anti-CSRF Tokens Check",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "plugin": "40040",
+          "alert": "CORS Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "plugin": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Medium",
+          "plugin": "10098",
+          "alert": "Cross-Domain Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "plugin": "10106",
+          "alert": "HTTP Only Site",
+          "instances": 1
+        },
+        {
+          "risk": "Low",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+          "instances": 4
+        },
+        {
+          "risk": "Low",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 4
+        },
+        {
+          "risk": "Low",
+          "plugin": "10063",
+          "alert": "Permissions Policy Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "90027",
+          "alert": "Cookie Slack Detector",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 8
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10049",
+          "alert": "Storable and Cacheable Content",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10104",
+          "alert": "User Agent Fuzzer",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10031",
+          "alert": "User Controllable HTML Element Attribute (Potential XSS)",
+          "instances": 2
+        }
+      ]
+    },
+    "zap-full-admin.json": {
+      "alerts": [
+        {
+          "risk": "High",
+          "plugin": "6",
+          "alert": "Path Traversal",
+          "instances": 1
+        },
+        {
+          "risk": "Medium",
+          "plugin": "40040",
+          "alert": "CORS Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "plugin": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Medium",
+          "plugin": "10098",
+          "alert": "Cross-Domain Misconfiguration",
+          "instances": 2
+        },
+        {
+          "risk": "Medium",
+          "plugin": "10106",
+          "alert": "HTTP Only Site",
+          "instances": 1
+        },
+        {
+          "risk": "Low",
+          "plugin": "90027",
+          "alert": "Cookie Slack Detector",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Embedder-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "plugin": "10063",
+          "alert": "Permissions Policy Header Not Set",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10024",
+          "alert": "Information Disclosure - Sensitive Information in URL",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 7
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10049",
+          "alert": "Storable and Cacheable Content",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10104",
+          "alert": "User Agent Fuzzer",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10031",
+          "alert": "User Controllable HTML Element Attribute (Potential XSS)",
+          "instances": 11
+        }
+      ]
+    },
+    "zap-api-buyer.json": {
+      "alerts": [
+        {
+          "risk": "Low",
+          "plugin": "100000",
+          "alert": "A Server Error response code was returned by the server",
+          "instances": 2
+        },
+        {
+          "risk": "Low",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "plugin": "100001",
+          "alert": "Unexpected Content-Type was returned",
+          "instances": 11
+        },
+        {
+          "risk": "Informational",
+          "plugin": "100000",
+          "alert": "A Client Error response code was returned by the server",
+          "instances": 54
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10111",
+          "alert": "Authentication Request Identified",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 1
+        }
+      ]
+    },
+    "zap-api-admin.json": {
+      "alerts": [
+        {
+          "risk": "Medium",
+          "plugin": "10038",
+          "alert": "Content Security Policy (CSP) Header Not Set",
+          "instances": 1
+        },
+        {
+          "risk": "Low",
+          "plugin": "100000",
+          "alert": "A Server Error response code was returned by the server",
+          "instances": 4
+        },
+        {
+          "risk": "Low",
+          "plugin": "90004",
+          "alert": "Cross-Origin-Resource-Policy Header Missing or Invalid",
+          "instances": 5
+        },
+        {
+          "risk": "Low",
+          "plugin": "10063",
+          "alert": "Permissions Policy Header Not Set",
+          "instances": 1
+        },
+        {
+          "risk": "Low",
+          "plugin": "100001",
+          "alert": "Unexpected Content-Type was returned",
+          "instances": 11
+        },
+        {
+          "risk": "Informational",
+          "plugin": "100000",
+          "alert": "A Client Error response code was returned by the server",
+          "instances": 44
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10111",
+          "alert": "Authentication Request Identified",
+          "instances": 1
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10049",
+          "alert": "Non-Storable Content",
+          "instances": 5
+        },
+        {
+          "risk": "Informational",
+          "plugin": "10112",
+          "alert": "Session Management Response Identified",
+          "instances": 4
+        }
+      ]
+    }
+  }
+}

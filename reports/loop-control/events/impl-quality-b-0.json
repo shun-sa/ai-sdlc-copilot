@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/impl-quality-1-b","validation_result":"reports/quality-review/validation-result.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"IMPLEMENTATION_QUALITY_ISSUE","artifact":"pytest.ini; conftest.py","requirement_reference":"NFR-EN-11","test_case":"","stable_error_type":"QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-002)"},
+"impact":"pytest基盤がADDR-007（各アプリのtests/）と矛盾し、Runnerのapp/実行時にテストIDが一致しない。ルートconftest/testsがruff対象外","recommended_route":"IMPLEMENTATION"}

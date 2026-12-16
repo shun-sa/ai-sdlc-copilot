@@ -1,0 +1,6 @@
+# MiniCommerce 開発・試験用依存（ENV-01。本番イメージでは INSTALL_DEV=false で導入しない）
+# NFR-OM-06（pytest＋pytest-django）、NFR-EN-11（ruff）、分岐カバレッジ計測（coverage）
+pytest==8.4.2
+pytest-django==4.11.1
+coverage==7.10.7
+ruff==0.14.14

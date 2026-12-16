@@ -1,0 +1,38 @@
+{
+  "case_id": "IT-037",
+  "defect_id": "IT-TE-16",
+  "node": "orders/tests/integration/test_concurrency_integration.py::test_ten_parallel_order_confirmations_never_allocate_beyond_stock_in_ten_rounds",
+  "execution_round_after": 9,
+  "purpose": "round 8 の同時要求の前提条件の不成立（Flaky の疑い）の反復確認。試験コード・計画・期待値は不変。Runner の JUnit・証跡は上書きしない",
+  "policy": "flaky_test.repeat_count_when_suspected=3",
+  "repeats": [
+    {
+      "number": 1,
+      "started_at": "2026-12-16T16:27:10.991666+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "1 passed in 16.79s",
+      "log": "reports/integration-test/round-9/it-037-repeat-1.log",
+      "sha256": "38613ac3d2d68b517673bfea1c4fc340f1960618b2e501f14fcff7587fa495f4"
+    },
+    {
+      "number": 2,
+      "started_at": "2026-12-16T16:27:30.438001+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "1 passed in 16.10s",
+      "log": "reports/integration-test/round-9/it-037-repeat-2.log",
+      "sha256": "c184bacd709f5fd3cafaf44c8a81466aa8f47b9793c7fbda308acb31f5395844"
+    },
+    {
+      "number": 3,
+      "started_at": "2026-12-16T16:27:48.322604+00:00",
+      "exit_code": 0,
+      "result": "PASS",
+      "summary": "1 passed in 16.31s",
+      "log": "reports/integration-test/round-9/it-037-repeat-3.log",
+      "sha256": "b79a5c929c4deda0ba787bb70ef81b678e2d758f67c49af062b9a265d0cef5c1"
+    }
+  ],
+  "all_passed": true
+}

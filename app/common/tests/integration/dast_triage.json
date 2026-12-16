@@ -1,0 +1,59 @@
+{
+  "description": "OWASP ZAP の重大度 高以上の指摘のうち、誤検知と判定して検証付きで対処したもの（NFR-SC-29：指摘を対処し再診断）。判定は dast_gate.py が毎回の診断の後に検証要求で確かめ、検証に失敗した場合は対処済みとしない。",
+  "entries": [
+    {
+      "id": "DAST-FP-01",
+      "pluginid": "6",
+      "alert": "Path Traversal",
+      "path": "/admin/skus",
+      "param": "sku",
+      "role": "admin",
+      "first_detected": "RUN-20261216T001912-3ab6e572 execution_round 2（zap-full-admin.json、confidence Low）",
+      "reason": "sku は在庫単位一覧の SKU 前方一致の検索条件（FR-040、catalog.services の ORM による絞込み）で、ファイル・ディレクトリを参照しない。ZAP は URL の最後のパス要素（skus）を値として送った応答の差で判定しており（confidence Low）、ファイルの内容は返していない",
+      "verification": "管理者でログインし、sku にパストラバーサルの値（ZAP の攻撃値 skus を含む）を送り、全応答が200の在庫単位一覧（該当なし）で、ファイルの内容（/etc/passwd・win.ini・ソースコード）の特徴を含まないことを確かめる",
+      "probe_values": [
+        "skus",
+        "../../../../etc/passwd",
+        "..\\..\\..\\..\\windows\\win.ini",
+        "/etc/passwd",
+        "....//....//....//etc/passwd",
+        "file:///etc/passwd",
+        "%2e%2e%2f%2e%2e%2fetc%2fpasswd",
+        "../config/settings.py"
+      ],
+      "probe_query": {
+        "low_stock_only": "false",
+        "product_name": "ZAP",
+        "supplier_code": "SUP-001"
+      },
+      "expected_marker": "該当する在庫単位はありません"
+    },
+    {
+      "id": "DAST-FP-02",
+      "kind": "api_post_same_state_pair",
+      "pluginid": "40018",
+      "alert": "SQL Injection",
+      "method": "POST",
+      "path": "/api/orders",
+      "param": "recipient_name",
+      "role": "buyer",
+      "first_detected": "RUN-20261216T001912-3ab6e572 execution_round 4（zap-api-buyer.json、confidence Medium、攻撃値「（例の値） AND 1=1 -- 」「（例の値） AND 1=2 -- 」）",
+      "reason": "POST /api/orders（FR-030 注文確定）は状態を変える要求で、成功すると利用者のカートが空になり、以後の同じ要求は CART_EMPTY（409）になる。ZAP は並行して他の要求（カート追加等）も送るため、真偽条件の対の応答の差はカートの状態の違いによるもので、SQL の評価によるものではない。recipient_name は ORM（Django のパラメーター渡し）で保存され、文字列の連結による SQL は Production Code にない（生の SQL は定数・バインド変数だけ）",
+      "verification": "購入者で Web API にログインし、同じ状態（カートに在庫のある商品1個）から recipient_name に真偽条件の対（「診断 太郎 AND 1=1 -- 」「診断 太郎 AND 1=2 -- 」と引用符の対）を送ると、どれも 201 で注文が作られ、値が文字列としてそのまま（前後の空白の除去だけ、CMN-15）保存される。カートが空の状態からは、どれも 409 CART_EMPTY になる。条件で結果が変わらないことを毎回の判定で確かめる",
+      "probe_base": "診断 太郎 ",
+      "probe_conditions": [
+        "AND 1=1 -- ",
+        "AND 1=2 -- ",
+        "' AND '1'='1",
+        "' AND '1'='2"
+      ],
+      "probe_body": {
+        "postal_code": "1000001",
+        "prefecture": "13",
+        "address1": "診断区1-2-3",
+        "address2": "",
+        "phone_number": "0312345678"
+      }
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{# trace: ADDR-008 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}注文完了{% endblock %}
+{% block content %}
+<h1>注文完了</h1>
+<p class="message message-success">ご注文を受け付けました。</p>
+<dl class="detail">
+  <dt>注文番号</dt><dd>{{ bundle.order.order_number }}</dd>
+  <dt>合計（税込）</dt><dd>{{ bundle.order.total_amount|yen }}</dd>
+  <dt>注文状態</dt><dd>{{ bundle.order.status|status_label }}</dd>
+</dl>
+{% if bundle.can_pay %}
+  <p>お支払いの完了後に出荷します。</p>
+  <p><a class="button" href="{% url 'web:order-payment' bundle.order.pk %}">支払へ進む</a></p>
+{% endif %}
+<p><a href="{% url 'web:order-detail' bundle.order.pk %}">注文詳細を見る</a></p>
+{% endblock %}

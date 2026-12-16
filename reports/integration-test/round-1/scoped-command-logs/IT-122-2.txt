@@ -1,0 +1,14 @@
+ERROR [Errno 5] Failed to connect to ZAP after 480 seconds
+2026-12-16 08:12:40,952 I/O error: [Errno 5] Failed to connect to ZAP after 480 seconds
+Traceback (most recent call last):
+  File "/zap/zap-full-scan.py", line 329, in main
+    wait_for_zap_start(zap, timeout * 60)
+  File "/zap/zap_common.py", line 326, in wait_for_zap_start
+    raise IOError(
+OSError: [Errno 5] Failed to connect to ZAP after 480 seconds
+Found Java version 17.0.21.1
+Available memory: 64177 MB
+Using JVM args: -Xmx16044m
+Failed due to invalid parameters: [-daemon, -port, 55367, -host, 0.0.0.0, -config, database.recoverylog=false, -config, api.disablekey=true, -config, api.addrs.addr.name=.*, -config, api.addrs.addr.regex=true, -config, spider.maxDuration=2, -config, stats.pkg.fullscan-api=1, -addonupdate, -addoninstall, pscanrulesBeta, -addoninstall, ascanrulesBeta, -configfile, /zap/wrk/zap-buyer.prop]
+No such file: /zap/wrk/zap-buyer.prop
+Use '-h' for more details.

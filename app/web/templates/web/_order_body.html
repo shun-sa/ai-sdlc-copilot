@@ -1,0 +1,47 @@
+{# trace: ADDR-008, ADDR-009 #}
+{% load mc_format %}
+<dl class="detail">
+  <dt>注文番号</dt><dd>{{ bundle.order.order_number }}</dd>
+  <dt>状態</dt><dd>{{ bundle.order.status|status_label }}</dd>
+  <dt>注文日時</dt><dd>{{ bundle.order.ordered_at|datetime_jp }}</dd>
+  <dt>支払日時</dt><dd>{{ bundle.order.paid_at|datetime_jp }}</dd>
+  <dt>出荷日時</dt><dd>{{ bundle.order.shipped_at|datetime_jp }}</dd>
+  <dt>配達完了日時</dt><dd>{{ bundle.order.delivered_at|datetime_jp }}</dd>
+  <dt>キャンセル日時</dt><dd>{{ bundle.order.cancelled_at|datetime_jp }}</dd>
+  <dt>配送伝票番号</dt><dd>{{ bundle.order.tracking_number|dash }}</dd>
+</dl>
+<h2>注文明細</h2>
+<table class="list">
+  <thead><tr><th>SKU</th><th>商品名</th><th>規格名</th><th>単価</th><th>数量</th><th>明細金額</th></tr></thead>
+  <tbody>
+  {% for item in bundle.items %}
+    <tr><td>{{ item.sku_code }}</td><td>{{ item.product_name }}</td><td>{{ item.spec_name }}</td><td>{{ item.unit_price|price_pair }}</td><td>{{ item.quantity }}</td><td>{{ item.line_amount|yen }}（税抜）</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>クーポン</h2>
+{% if bundle.order.coupon_code %}
+  <p>{{ bundle.order.coupon_code }} {{ bundle.order|discount_text }}</p>
+{% else %}
+  <p>クーポンなし</p>
+{% endif %}
+<h2>金額</h2>
+{% include "web/_breakdown.html" with amounts=bundle.order %}
+<h2>配送先</h2>
+<dl class="detail">
+  <dt>受取人氏名</dt><dd>{{ bundle.address.recipient_name }}</dd>
+  <dt>郵便番号</dt><dd>{{ bundle.address.postal_code|postal }}</dd>
+  <dt>都道府県</dt><dd>{{ bundle.address.prefecture|prefecture_label }}</dd>
+  <dt>住所1（市区町村・番地）</dt><dd>{{ bundle.address.address1 }}</dd>
+  <dt>住所2（建物名・部屋番号）</dt><dd>{{ bundle.address.address2|dash }}</dd>
+  <dt>電話番号</dt><dd>{{ bundle.address.phone_number }}</dd>
+</dl>
+<h2>状態履歴</h2>
+<table class="list">
+  <thead><tr><th>変更日時</th><th>変更前状態</th><th>変更後状態</th><th>実行者</th>{% if show_actor_id %}<th>実行者の利用者ID</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for entry in bundle.history %}
+    <tr><td>{{ entry.changed_at|datetime_jp }}</td><td>{{ entry.from_status|status_label }}</td><td>{{ entry.to_status|status_label }}</td><td>{{ entry.actor_role|role_label }}</td>{% if show_actor_id %}<td>{{ entry.actor_user_id }}</td>{% endif %}</tr>
+  {% endfor %}
+  </tbody>
+</table>

@@ -1,0 +1,15 @@
+{
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "sdlc_completed_at": "2026-12-16T17:17:26.985866+00:00",
+  "status": "COMPLETE",
+  "measurement_window": {
+    "start": "2026-12-16T00:35:06.482238+00:00",
+    "end": "2026-12-16T17:01:39.929413+00:00",
+    "elapsed_seconds": 59193.447175,
+    "integration_result": "PASS",
+    "quality_pass_elapsed_seconds": 59193.447175,
+    "finalized": true,
+    "unallocated_seconds": 0.0,
+    "clock_anomalies": []
+  }
+}

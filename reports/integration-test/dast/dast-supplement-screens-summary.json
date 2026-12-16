@@ -1,0 +1,230 @@
+{
+ "mode": "screens",
+ "threshold": "重大度 高以上の未対処 0件、5xx 0件、全画面を診断で表示",
+ "alert_counts": {
+  "Medium": 2,
+  "Low": 8,
+  "Informational": 8
+ },
+ "high_or_above_unaddressed": [],
+ "high_or_above_addressed_false_positive": [],
+ "server_error_findings": [],
+ "access_log": {
+  "window_start": "2026-12-16T15:57:15.914226+00:00",
+  "requests": 32559,
+  "scope": "全要求（画面・Web API・静的ファイル）",
+  "status_5xx": 0,
+  "error_logs_log02": 0,
+  "status_counts": {
+   "200": 21887,
+   "201": 30,
+   "204": 1,
+   "302": 1150,
+   "400": 3945,
+   "401": 459,
+   "403": 185,
+   "404": 3841,
+   "405": 510,
+   "409": 551
+  }
+ },
+ "screens": [
+  {
+   "screen": "SCR-001",
+   "displayed": 5216,
+   "phases": [
+    "full-admin",
+    "full-buyer",
+    "url-list（補足の画面の診断）",
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-002",
+   "displayed": 3400,
+   "phases": [
+    "full-admin",
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/products/19",
+    "/products/20",
+    "/products/21"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-003",
+   "displayed": 2,
+   "phases": [
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/register"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-004",
+   "displayed": 5,
+   "phases": [
+    "url-list（補足の画面の診断）",
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/login"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-005",
+   "displayed": 1362,
+   "phases": [
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/cart"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-006",
+   "displayed": 1758,
+   "phases": [
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/checkout"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-007",
+   "displayed": 1,
+   "phases": [
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/orders/36/complete"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-008",
+   "displayed": 2,
+   "phases": [
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/orders/22/payment",
+    "/orders/36/payment"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-009",
+   "displayed": 39,
+   "phases": [
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/orders"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-010",
+   "displayed": 1024,
+   "phases": [
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/orders/22",
+    "/orders/36"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-101",
+   "displayed": 1157,
+   "phases": [
+    "full-admin",
+    "url-list（補足の画面の診断）",
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/admin/skus"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-102",
+   "displayed": 1523,
+   "phases": [
+    "full-admin",
+    "url-list（補足の画面の診断）",
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/admin/orders"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-103",
+   "displayed": 38,
+   "phases": [
+    "full-admin",
+    "url-list（補足の画面の診断）"
+   ],
+   "sample_paths": [
+    "/admin/orders/22",
+    "/admin/orders/36"
+   ],
+   "ok": true
+  },
+  {
+   "screen": "SCR-901",
+   "displayed": 1945,
+   "by_status": {
+    "403": 2,
+    "404": 1943
+   },
+   "phases": [
+    "full-admin",
+    "full-buyer",
+    "url-list（補足の画面の診断）"
+   ],
+   "ok": true
+  }
+ ],
+ "reached_in_full_scan": [
+  "SCR-001",
+  "SCR-002",
+  "SCR-005",
+  "SCR-006",
+  "SCR-008",
+  "SCR-009",
+  "SCR-010",
+  "SCR-101",
+  "SCR-102",
+  "SCR-103",
+  "SCR-901"
+ ],
+ "reached_only_in_url_list_scan": [
+  "SCR-003",
+  "SCR-004",
+  "SCR-007"
+ ],
+ "problems": []
+}

@@ -1,0 +1,34 @@
+{
+  "source_baseline_sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+  "status": "FAIL",
+  "audit_scope": "INTEGRATION_TEST",
+  "criteria": {
+    "discovered": [
+      "architecture-quality",
+      "cross-phase-consistency",
+      "implementation-quality",
+      "integration-test-quality",
+      "requirements-quality",
+      "unit-test-quality"
+    ],
+    "total": 6,
+    "pass": 5,
+    "not_applicable": 0,
+    "fail": 1
+  },
+  "issues": {
+    "total": 34,
+    "unresolved": 18,
+    "blocking": 3
+  },
+  "errors": [
+    "Applicable criterion is not PASS: integration-test-quality",
+    "Unresolved blocking Quality Review Issue(s): 3"
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

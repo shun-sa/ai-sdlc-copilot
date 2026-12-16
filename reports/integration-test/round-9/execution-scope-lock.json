@@ -1,0 +1,1147 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "cases": {
+    "IT-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-01",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-12",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-15",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-16",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-18",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-21",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-24",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-063": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-01",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-064": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-065": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-066": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-11",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-067": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-068": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-069": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-070": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-04",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-071": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-13",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-072": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-073": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-05",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-074": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-075": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-076": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-01",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-077": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-02",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-078": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-06",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-079": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-07",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-080": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-09",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-081": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-082": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-03",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-083": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-04",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-084": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-05",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-085": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-08",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-086": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-087": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-09",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-088": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-089": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-AV-01",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-090": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-01",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-091": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-02",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-092": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-03",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-093": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-094": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-05",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-095": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-08",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-096": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-09",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-097": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-11",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-098": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-12",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-099": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-LG-01",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-100": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-LG-04",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-101": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-LG-05",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-102": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-MG-01",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-103": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-104": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-105": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-OM-19",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-106": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-PF-16",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-107": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-PF-17",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-108": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-01",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-109": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-110": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-07",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-111": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-112": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-11",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-113": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-15",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-114": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-115": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-25",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-116": {
+      "category": "STATIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-26",
+      "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+    },
+    "IT-117": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-118": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-119": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-120": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-121": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-21",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-122": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-SC-29",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-EX-001": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-01",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-002": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-02",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-003": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-03",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-004": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-04",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-005": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-05",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-006": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-07",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-007": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-08",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-008": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-11",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-009": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-AV-12",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-010": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-03",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-011": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-012": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-05",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-013": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-EN-06",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-014": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-015": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-LG-06",
+      "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-016": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-02",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-017": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-03",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-018": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-04",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-019": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-07",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-020": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-08",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-021": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-022": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-02",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-023": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-03",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-024": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-04",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-025": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-05",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-026": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-027": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-08",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-028": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-09",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-029": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-10",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-030": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-11",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-031": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-13",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-032": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-14",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-033": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-15",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-034": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-16",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-035": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-036": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-037": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-01",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-038": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-01",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-039": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-02",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-040": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-02",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-041": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-03",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-042": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-03",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-043": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-04",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-044": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-04",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-045": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-05",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-046": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-05",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-047": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-06",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-048": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-06",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-049": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-050": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-051": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-08",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-052": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-09",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-053": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-09",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-054": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-10",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-055": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-11",
+      "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-056": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-11",
+      "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-057": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-13",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-058": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-PF-14",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-059": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-14",
+      "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-060": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-15",
+      "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-061": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-15",
+      "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-062": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-02",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-063": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-064": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-20",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-EX-065": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-SC-26",
+      "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+    },
+    "IT-GF-001": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-02",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-002": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-03",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-003": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-04",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-004": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-05",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-005": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-07",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-006": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-08",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-007": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-AV-09",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-008": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-AV-10",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-009": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-11",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-010": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-AV-12",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-011": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-EN-06",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-012": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-EN-10",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-013": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-EN-13",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-014": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-LG-03",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-015": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-LG-10",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-016": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-MG-05",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-017": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-MG-06",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-018": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-02",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-019": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-03",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-020": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-08",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-021": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-09",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-022": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-10",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-023": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-14",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-024": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-16",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-025": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-OM-19",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-026": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-PF-12",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-027": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-PF-13",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-028": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-SC-02",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-029": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-13",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-030": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-14",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-031": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-17",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-032": {
+      "category": "FUTURE_OPERATIONS",
+      "basis_requirement_id": "NFR-SC-20",
+      "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+    },
+    "IT-GF-033": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-27",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-034": {
+      "category": "NOT_APPLICABLE",
+      "basis_requirement_id": "NFR-SC-28",
+      "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+    },
+    "IT-GF-035": {
+      "category": "STATIC_QUALITY",
+      "basis_requirement_id": "NFR-EN-07",
+      "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+    },
+    "IT-GF-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-07",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-GF-037": {
+      "category": "DYNAMIC_SECURITY",
+      "basis_requirement_id": "NFR-LG-07",
+      "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+    },
+    "IT-GF-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-08",
+      "reason": "機能検証（結合試験）。比較実験の実施対象"
+    },
+    "IT-GF-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "?????????????????????INITIAL ?? FR-001 ?????????????????????????????????"
+    },
+    "IT-GF-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-025",
+      "reason": "?????????????????????INITIAL ?? FR-024 ?????????????????????????????????"
+    }
+  }
+}

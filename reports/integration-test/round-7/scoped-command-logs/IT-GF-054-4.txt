@@ -1,0 +1,2 @@
+{"mode": "api", "threshold": "重大度 高以上の未対処 0件、5xx 0件、ADDR-008 の全操作を診断", "alert_counts": {"Low": 2, "Informational": 4}, "high_or_above_unaddressed": [], "high_or_above_addressed_false_positive": [], "server_error_findings": [], "access_log": {"window_start": "2026-12-16T14:53:09.979036+00:00", "requests": 5522, "scope": "Web API の要求（/api/）", "status_5xx": 0, "error_logs_log02": 0, "status_counts": {"200": 20, "201": 4, "400": 5494, "409": 4}}, "addr_008_operations": 24, "problems": []}
+補足の診断（api）：問題 0件

@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/impl-security-5","validation_result":"reports/security-review/validation-result.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"ERROR_LOGGING_SECURITY_ISSUE","artifact":"app/common/api.py","requirement_reference":"NFR-OM-01, NFR-SC-10","test_case":"","stable_error_type":"SECURITY_REVIEW_IMPLEMENTATION_BLOCKING(SR-IMPL-005)"},
+"impact":"2.5MiB超のJSON本文で未認証APIを含め500とLOG-02が発生し、外部から監視アラートを誘発できる（ADDR-008・LOG-02出力条件に反する）","recommended_route":"IMPLEMENTATION"}

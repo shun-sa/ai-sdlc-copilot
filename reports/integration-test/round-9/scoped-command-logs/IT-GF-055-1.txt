@@ -1,0 +1,1 @@
+診断の補足（screens）の準備が完了しました：['openapi-supp-screens-buyer.json', 'openapi-supp-screens-admin.json']

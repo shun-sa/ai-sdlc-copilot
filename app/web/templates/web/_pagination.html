@@ -1,0 +1,13 @@
+{# trace: ADDR-008 #}
+{% if links %}
+<nav class="pagination" aria-label="ページ移動">
+  <span>{{ links.current }}ページ目／全{{ links.last }}ページ</span>
+  {% if links.previous %}<a href="?{% if paging_query %}{{ paging_query }}&amp;{% endif %}page={{ links.previous }}">前へ</a>{% endif %}
+  {% if links.show_first %}<a href="?{% if paging_query %}{{ paging_query }}&amp;{% endif %}page=1">1</a> …{% endif %}
+  {% for number in links.numbers %}
+    {% if number == links.current %}<strong aria-current="page">{{ number }}</strong>{% else %}<a href="?{% if paging_query %}{{ paging_query }}&amp;{% endif %}page={{ number }}">{{ number }}</a>{% endif %}
+  {% endfor %}
+  {% if links.show_last %}… <a href="?{% if paging_query %}{{ paging_query }}&amp;{% endif %}page={{ links.last }}">{{ links.last }}</a>{% endif %}
+  {% if links.next %}<a href="?{% if paging_query %}{{ paging_query }}&amp;{% endif %}page={{ links.next }}">次へ</a>{% endif %}
+</nav>
+{% endif %}

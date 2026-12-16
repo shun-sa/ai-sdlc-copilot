@@ -1,0 +1,45 @@
+{
+  "users": [
+    {"email": "admin1@example.com", "password": "EnvOneAdmin01", "name": "検証 管理者一", "role": "admin"},
+    {"email": "admin2@example.com", "password": "EnvOneAdmin02", "name": "検証 管理者二", "role": "admin"},
+    {"email": "buyer1@example.com", "password": "EnvOneBuyer01", "name": "検証 購入者一", "role": "buyer"},
+    {"email": "buyer2@example.com", "password": "EnvOneBuyer02", "name": "検証 購入者二", "role": "buyer"}
+  ],
+  "suppliers": [
+    {"code": "SUP-001", "name": "架空雑貨卸 株式会社"},
+    {"code": "SUP-002", "name": "架空テキスタイル 合同会社"}
+  ],
+  "categories": [
+    {"code": "kitchen", "name": "キッチン", "display_order": 10},
+    {"code": "kitchen-cup", "name": "カップ・マグ", "parent_code": "kitchen", "display_order": 10},
+    {"code": "kitchen-cup-glass", "name": "グラス", "parent_code": "kitchen-cup", "display_order": 20},
+    {"code": "kitchen-plate", "name": "皿", "parent_code": "kitchen", "display_order": 20},
+    {"code": "textile", "name": "ファブリック", "display_order": 20},
+    {"code": "textile-towel", "name": "タオル", "parent_code": "textile", "display_order": 10},
+    {"code": "stationery", "name": "文具", "display_order": 30}
+  ],
+  "products": [
+    {"code": "KC-0101", "name": "陶器マグカップ", "description": "架空の検証用商品です。\n電子レンジ対応。", "category_codes": ["kitchen-cup"], "registered_at": "2027-03-01T10:00:00+09:00"},
+    {"code": "KC-0102", "name": "耐熱グラス", "description": "架空の検証用商品です。", "category_codes": ["kitchen-cup-glass"], "registered_at": "2027-03-02T10:00:00+09:00"},
+    {"code": "KP-0201", "name": "木製プレート", "description": "", "category_codes": ["kitchen-plate"], "registered_at": "2027-03-03T10:00:00+09:00"},
+    {"code": "TX-0301", "name": "コットンフェイスタオル", "description": "架空の検証用商品です。", "category_codes": ["textile-towel", "textile"], "registered_at": "2027-03-04T10:00:00+09:00"},
+    {"code": "ST-0401", "name": "方眼ノート", "description": "架空の検証用商品です（全規格在庫切れ）。", "category_codes": ["stationery"], "registered_at": "2027-03-05T10:00:00+09:00"},
+    {"code": "ST-0402", "name": "非公開の検証用ペン", "description": "非公開商品の検証用です。", "is_published": false, "category_codes": ["stationery"], "registered_at": "2027-03-06T10:00:00+09:00"}
+  ],
+  "skus": [
+    {"sku": "KC-0101-WH", "product_code": "KC-0101", "supplier_code": "SUP-001", "spec_name": "ホワイト", "price": 1500, "stock_quantity": 20},
+    {"sku": "KC-0101-BL", "product_code": "KC-0101", "supplier_code": "SUP-001", "spec_name": "ブルー", "price": 1500, "stock_quantity": 3},
+    {"sku": "KC-0102-S", "product_code": "KC-0102", "supplier_code": "SUP-001", "spec_name": "S", "price": 800, "stock_quantity": 12},
+    {"sku": "KC-0102-L", "product_code": "KC-0102", "supplier_code": "SUP-001", "spec_name": "L", "price": 1200, "stock_quantity": 0},
+    {"sku": "KP-0201-M", "product_code": "KP-0201", "supplier_code": "SUP-001", "spec_name": "M", "price": 2400, "stock_quantity": 8},
+    {"sku": "TX-0301-GR", "product_code": "TX-0301", "supplier_code": "SUP-002", "spec_name": "グレー", "price": 999, "stock_quantity": 30},
+    {"sku": "TX-0301-NV", "product_code": "TX-0301", "supplier_code": "SUP-002", "spec_name": "ネイビー", "price": 999, "stock_quantity": 5},
+    {"sku": "ST-0401-A5", "product_code": "ST-0401", "supplier_code": "SUP-002", "spec_name": "A5", "price": 450, "stock_quantity": 0},
+    {"sku": "ST-0402-BK", "product_code": "ST-0402", "supplier_code": "SUP-002", "spec_name": "黒", "price": 300, "stock_quantity": 50}
+  ],
+  "coupons": [
+    {"code": "WELCOME500", "name": "検証用 500円引き", "discount_type": "fixed_amount", "discount_value": 500, "min_purchase_amount": 3000, "valid_from": "2026-01-01T00:00:00+09:00", "valid_to": "2030-12-31T23:59:59+09:00"},
+    {"code": "TEN-OFF", "name": "検証用 10%引き", "discount_type": "percentage", "discount_value": 10, "valid_from": "2026-01-01T00:00:00+09:00", "valid_to": "2030-12-31T23:59:59+09:00"},
+    {"code": "FUTURE-COUPON", "name": "検証用 有効期間前", "discount_type": "fixed_amount", "discount_value": 1000, "valid_from": "2031-01-01T00:00:00+09:00", "valid_to": "2031-12-31T23:59:59+09:00"}
+  ]
+}

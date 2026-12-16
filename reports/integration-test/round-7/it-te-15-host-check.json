@@ -1,0 +1,43 @@
+{
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "execution_round": 7,
+  "defect_id": "IT-TE-15",
+  "purpose": "round 7 の ZAP の診断（IT-122・IT-GF-049・IT-GF-054・IT-GF-055）が一時スタックの app に届いた要求の状態を確認する（件数だけ。値・クエリ・秘密情報は記録しない）",
+  "runner_started_at": "2026-12-16T14:44:21.744625+00:00",
+  "dast_window_start_local": "2026-12-16T23:53:09.994152+09:00",
+  "access_status_counts_since_runner_start": {
+    "200": 216,
+    "201": 6,
+    "302": 5,
+    "400": 9277,
+    "405": 44,
+    "409": 4,
+    "500": 5
+  },
+  "access_status_counts_dast_window": {
+    "200": 201,
+    "201": 5,
+    "302": 3,
+    "400": 9277,
+    "405": 44,
+    "409": 4
+  },
+  "host_header_checks": [
+    {
+      "host": "app:8000",
+      "path": "/",
+      "status": 400
+    },
+    {
+      "host": "127.0.0.1:18080",
+      "path": "/",
+      "status": 200
+    },
+    {
+      "host": "localhost:18080",
+      "path": "/",
+      "status": 200
+    }
+  ],
+  "finding": "ZAP の対象 http://app:8000（docker の一時ネットワーク内の名前）への要求は Host「app:8000」となり、round 7 の一時スタックの DJANGO_ALLOWED_HOSTS（ENV-01 の .env の値：localhost・127.0.0.1 のみ）に含まれないため Django が全て 400 で拒否した（DisallowedHost。django.security のログは出力しない設定）。診断は画面・API の実際の応答に到達していない"
+}

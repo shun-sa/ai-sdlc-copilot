@@ -1,0 +1,2 @@
+﻿{"action":"RESOLVED","run_id":"RUN-20261216T001912-3ab6e572/unit-validator-2","validation_result":"reports/loop-control/checks/UNIT_TEST-unit_test.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"IMPLEMENTATION_ERROR","artifact":"app/accounts/services.py","requirement_reference":"FR-001","test_case":"accounts/tests/unit/test_services.py::test_normalize_email_does_not_change_non_english_letters","stable_error_type":"email_normalization_non_ascii_lowercase"}}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\shuns\Desktop\project\ai-sdlc-copilot\app\common\tests\integration\dast_prepare.py", line 170, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "C:\Users\shuns\Desktop\project\ai-sdlc-copilot\app\common\tests\integration\dast_prepare.py", line 153, in main
+    sku = next(row["sku_id"] for row in detail["skus"] if row["in_stock"])
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+StopIteration

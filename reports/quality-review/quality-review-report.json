@@ -1,0 +1,2282 @@
+{
+  "report_type": "quality-review-report",
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "generated_at": "2026-12-17T02:16:30+09:00",
+  "agent": "Quality Review Agent（Parent：SDLC Orchestrator）",
+  "review_cycle": {
+    "loop": "FULL Scope 最終品質レビュー（SDLC 全体）",
+    "previous_report_audit_scope": "INTEGRATION_TEST",
+    "previous_report_status": "PASS",
+    "previous_report_generated_at": "2026-12-17T01:49:02+09:00",
+    "note": "過去の Phase 単位 PASS を流用せず、要件〜結合試験の全成果物を現行の SHA-256 で再確認し独立に評価した。成果物は修正していない。他 Agent は起動していない。experiment_recorder.py は実行していない。リポジトリ直下の .env は読取り・削除・変更していない。前回の指摘 ID（36件）を継続管理し、本文が破損していた QR-IT-001〜007 を再構成した。"
+  },
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "execution_scope_note": "比較実験の試験実施範囲 docs/requirements/test-execution-scope.json（FUNCTIONAL_STATIC_20261215）と docs/ai-sdlc/experiment-execution-scope.md に従う。単体は計画465件・実施対象456件・EXCLUDED 9件、結合は計画242件・実施対象143件・EXCLUDED 99件で、除外は性能・負荷・耐久・運用系の実測と将来運用・該当なしの観点に限られ（NFR 分類名による一括除外なし）、全要件のケース設計・トレースを保持している。完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成を意味しない。",
+  "source_baseline_sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+  "source_baseline": {
+    "path": "reports/addr/implementation-handoff.json",
+    "sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+    "design_manifest_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+    "design_gate_sha256": "62e9ea78abe891f754a21b7222e545c929df2518a931b526b37a839182d60ad2",
+    "architecture_gate_sha256": "702d1c02174f09b432857c51ca44a28188126bd984de73ef3146de203ee3bca0",
+    "addr_result_sha256": "ab0582966b109d92faed85e8baed3736189d3983732e7136eecfb6e441c22d3b"
+  },
+  "policy": {
+    "path": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+    "sha256": "b300ce00288e38b71a4fa887c5597c14c584c49d52290736e10bcead903891de",
+    "blocking_severities": [
+      "CRITICAL",
+      "HIGH",
+      "MEDIUM"
+    ],
+    "allow_unresolved_blocking_issue": false
+  },
+  "criteria_loaded": [
+    {
+      "criterion": "architecture-quality",
+      "path": ".github/skills/quality-review/criteria/architecture-quality.criterion.md",
+      "sha256": "15c7a10b80827fc85c5957c2cf4c69746d495225bd098456974f7901600e6637"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "path": ".github/skills/quality-review/criteria/cross-phase-consistency.criterion.md",
+      "sha256": "ac58fb91d067f8de84d825514e696c014ea25199a4906b8598bbc4f97dba1dd4"
+    },
+    {
+      "criterion": "implementation-quality",
+      "path": ".github/skills/quality-review/criteria/implementation-quality.criterion.md",
+      "sha256": "64343aad621e4aaae900d3ca86a6bd0472c53309e61153d9a9e0cb806b336306"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "path": ".github/skills/quality-review/criteria/integration-test-quality.criterion.md",
+      "sha256": "4dddccbea348556e4696a9caae7bb99278005b9708781f71360591c5d13d640d"
+    },
+    {
+      "criterion": "requirements-quality",
+      "path": ".github/skills/quality-review/criteria/requirements-quality.criterion.md",
+      "sha256": "a23a77891d0b81529a613644c340203c7e86accb0ecb7b5421eb44e3ebbc1fa8"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "path": ".github/skills/quality-review/criteria/unit-test-quality.criterion.md",
+      "sha256": "49ebc05c767d9e8b7cb6877150b6063baa3b999a8427a0aa4cc9f43dfd29b15b"
+    }
+  ],
+  "upstream_gates": {
+    "unit_test_validation": {
+      "path": "reports/unit-test/validation-result.json",
+      "sha256": "a8dfafef2676a939412293a285e9d9f32afd17d5a41e25809653ef7b779b09c1",
+      "status": "PASS",
+      "audit_scope": null
+    },
+    "integration_test_validation": {
+      "path": "reports/integration-test/validation-result.json",
+      "sha256": "aca55e80e0639ba7bcd7aeae1ee5f7a45d9b2c63b2506edb81fb7f0d6302874f",
+      "status": "PASS",
+      "audit_scope": null
+    },
+    "traceability_validation": {
+      "path": "reports/traceability/validation-result.json",
+      "sha256": "4d8be61dbcc96c1f0ac486cf7be8ca5a987a8c2f26d8d0b268521a1ffce6453c",
+      "status": "PASS",
+      "audit_scope": "FULL"
+    },
+    "security_review_validation": {
+      "path": "reports/security-review/validation-result.json",
+      "sha256": "994562a61e733208ec6c2a2b285205516bae10f8bb944622a8d03052a3434edf",
+      "status": "PASS",
+      "audit_scope": "FULL"
+    },
+    "loop_control_unresolved": {
+      "status": "CLEAR",
+      "issues": []
+    },
+    "implementation_build": {
+      "commands": [
+        "docker compose build (exit 0)",
+        "ruff check --no-cache . (exit 0)",
+        "manage.py check (exit 0)",
+        "makemigrations --check --dry-run (exit 0)",
+        "docker compose config --quiet (exit 0)"
+      ],
+      "status": "PASS",
+      "check_id": "build",
+      "errors": [],
+      "audit_scope": "IMPLEMENTATION"
+    },
+    "independently_confirmed": [
+      "docker compose config --quiet（exit 0）",
+      "ruff 固定版相当の規則選択（--select E4,E7,E9,F,W,TID251 --no-cache）で All checks passed"
+    ]
+  },
+  "reviewed_artifacts": {
+    "requirements": [
+      {
+        "path": "docs/requirements/requirements.md",
+        "sha256": "ce42f4c5bab604a29bcdefdcb7e7dab168d1d219cabca56fd0a9846b8d2a0494"
+      },
+      {
+        "path": "docs/requirements/functional_requirements.md",
+        "sha256": "dd638590b1a546d67d66586b2412ffaaadde5f5fc184f0df0e6332fd404eb254"
+      },
+      {
+        "path": "docs/requirements/non_functional_requirements.md",
+        "sha256": "ba2a98d68bfa1387c8c659f32ac314f532bf3e8416705daf7a180431ece39bec"
+      },
+      {
+        "path": "docs/requirements/data_requirements.md",
+        "sha256": "9feafa172c2259eb45ed2a68148e43a0d6146d48da2cf0f3e41860200dbd8dba"
+      },
+      {
+        "path": "docs/requirements/external_interface_requirements.md",
+        "sha256": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090"
+      },
+      {
+        "path": "docs/requirements/ui_report_requirements.md",
+        "sha256": "879166788e70e1c8894d7da4bb0dcbbb80037723f575920a48a46f151d112a60"
+      },
+      {
+        "path": "docs/requirements/use-case-user-story-index.md",
+        "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+      },
+      {
+        "path": "docs/requirements/glossary.md",
+        "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+      },
+      {
+        "path": "docs/requirements/business_requirements.md",
+        "sha256": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb"
+      },
+      {
+        "path": "docs/requirements/expected-fr.txt",
+        "sha256": "5254cc0cb57bc9c7201c9da34ba84719acc2656e192fb3252c2060869e2637f0"
+      },
+      {
+        "path": "docs/requirements/requirements_quality_checklist.md",
+        "sha256": "00ee9d50545bf3c35abb03d4657bb9a16dc4d14189c21acd3ad8c058d15322a6"
+      },
+      {
+        "path": "docs/requirements/test-execution-scope-policy.json",
+        "sha256": "330f7cb6e863d89dc2266611d18e3597a342cb023f5205c9a3ebb8c7cec67c68"
+      },
+      {
+        "path": "docs/requirements/test-execution-scope.json",
+        "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277"
+      },
+      {
+        "path": ".github/project-context/project-ai-steering.md",
+        "sha256": "ba652169edb92378aec2099fbeb405981e46c96a2ce59abaa0281699244a7a7f"
+      },
+      {
+        "path": "inputs/minicommerce/provided-project-constraints.md",
+        "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8"
+      },
+      {
+        "path": "reports/requirements/input-mapping.md",
+        "sha256": "29c0325f7de2ef697a25b769f9f9fddcf94624e78ad5ac5b8baafb1c32d02bb2"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-001.md",
+        "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-002.md",
+        "sha256": "46e89d5c6d1301c96ceb07dce4b3e28a42dc8c7653861ed4d3fa93387557dc96"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-003.md",
+        "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-004.md",
+        "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-005.md",
+        "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-006.md",
+        "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-007.md",
+        "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-008.md",
+        "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-009.md",
+        "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-010.md",
+        "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-011.md",
+        "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-012.md",
+        "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+      },
+      {
+        "path": "docs/requirements/use-cases/UC-013.md",
+        "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+      }
+    ],
+    "architecture": [
+      {
+        "path": "reports/architecture/design-manifest.json",
+        "sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6"
+      },
+      {
+        "path": "docs/architecture/db-logical-design.md",
+        "sha256": "78526909bbe54a6e8fc37fc350821ae25f79cc2e949ee8a5b0a1a8cd2a0feab0"
+      },
+      {
+        "path": "docs/architecture/implementation-task-list.md",
+        "sha256": "25eaf722ed6b8f0eb5f23d653f1878518eb2ec5c29c3beedbf58b89d414b436b"
+      },
+      {
+        "path": "docs/architecture/files/FILE-001.md",
+        "sha256": "2ca867cc995c5509de6c0ba2c1447ce7d27fac298e3245f211bad8a1d71cd2d2"
+      },
+      {
+        "path": "reports/architecture/cross-artifact-consistency.md",
+        "sha256": "b3b2c5a76db86e12339e066c2045c069ee3ad6917e829a0f5942f56cb951675a"
+      },
+      {
+        "path": "reports/architecture/design-gate.json",
+        "sha256": "62e9ea78abe891f754a21b7222e545c929df2518a931b526b37a839182d60ad2"
+      },
+      {
+        "path": "reports/architecture/architecture-gate.json",
+        "sha256": "702d1c02174f09b432857c51ca44a28188126bd984de73ef3146de203ee3bca0"
+      }
+    ],
+    "addr": [
+      {
+        "path": "docs/addr/ADDR-001.md",
+        "sha256": "9547c789c5e921e54d3c4886ea28c00ab802a6ab4741291ff6dc04c24dae347b"
+      },
+      {
+        "path": "docs/addr/ADDR-002.md",
+        "sha256": "80018a3890a3baee7c93f1c503bd35ffd08f1dc3476011f7b5a9dfdcc9f3f918"
+      },
+      {
+        "path": "docs/addr/ADDR-003.md",
+        "sha256": "08546a1aeb549d85a1d0ff646f96dfa1833bc0f5da7fb6939ec8ecae3ac64b23"
+      },
+      {
+        "path": "docs/addr/ADDR-004.md",
+        "sha256": "760dd3167b49a7256ec88237e5656b5cf3e1db6d1f63f412782f38a292b08c90"
+      },
+      {
+        "path": "docs/addr/ADDR-005.md",
+        "sha256": "cac4e7c661f76535380a8a49cd9a1dd8793251b36d6b08760019635152568683"
+      },
+      {
+        "path": "docs/addr/ADDR-006.md",
+        "sha256": "e8c11995f4bf9fb600a963deb909c3ac1809f662f38521c28188841e59e5ba51"
+      },
+      {
+        "path": "docs/addr/ADDR-007.md",
+        "sha256": "fc2d1d5f675254cd501bd0420e950ccf4bf6bc6b747b28b5fc7022cdf6a41517"
+      },
+      {
+        "path": "docs/addr/ADDR-008.md",
+        "sha256": "a2ce717771ecf2422320a39572fcf767ef9f200a42fb3f2096cd913a6870a31c"
+      },
+      {
+        "path": "docs/addr/ADDR-009.md",
+        "sha256": "9b21ba2168b1dbea24227ce1d5126a6e4cd201e12539acfb8450edb000a2d1f8"
+      },
+      {
+        "path": "docs/addr/ADDR-010.md",
+        "sha256": "103b421225d611d00a992c2a8f74891c4e8114534513d1b21ae9bb4210f838f6"
+      },
+      {
+        "path": "docs/addr/ADDR-011.md",
+        "sha256": "8cf279ab65715465c54cbebaf9b6a6118b4994093a1a8681c0b3b957b35a305c"
+      },
+      {
+        "path": "docs/addr/ADDR-012.md",
+        "sha256": "c230fcc6e4f10dbb7318f73b32897db215a1db2263ac39e6316774b4ebf8884c"
+      },
+      {
+        "path": "docs/addr/ADDR-013.md",
+        "sha256": "99eda9675ff57d19124cf1a07e5254eddb843b5d7a281218b67d13e42106cc18"
+      },
+      {
+        "path": "docs/addr/ADDR-014.md",
+        "sha256": "cdc10307676514eb760bc8674b4f645ba203f9a44751bfa4af9f6f29f2d6539b"
+      },
+      {
+        "path": "docs/addr/ADDR-015.md",
+        "sha256": "c47077db081ddf6975d8062dbac121ab9d54ab221afc7aa526e2a1342661edce"
+      },
+      {
+        "path": "docs/addr/ADDR-017.md",
+        "sha256": "f54eb117ff6557c3c82ab37018e95d2f3d46a921342aeba786841cd86a4fd792"
+      },
+      {
+        "path": "reports/architecture/addr-result.json",
+        "sha256": "ab0582966b109d92faed85e8baed3736189d3983732e7136eecfb6e441c22d3b"
+      },
+      {
+        "path": "reports/addr/implementation-handoff.json",
+        "sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f"
+      }
+    ],
+    "implementation": [
+      "app/（accounts・audit・cart・catalog・common・config・operations・orders・payments・pricing・web の Production Code。tests/ を除く）",
+      {
+        "path": "compose.yaml",
+        "sha256": "71c5c34d5ddf3c7cf63ae41a6315ff834aa0eaa1699045e195c8a3463600dea2"
+      },
+      {
+        "path": ".env.example",
+        "sha256": "b33177f6ba95b549b404d8272a933bb77cb4f001e680db3b993d9c5877e45b8b"
+      },
+      {
+        "path": "README.md",
+        "sha256": "e13b147df22aaaaf0eccfb5c9705da407bcee48a509aa47967b1555985515a8a"
+      },
+      {
+        "path": "app/requirements.txt",
+        "sha256": "d9a22f786e6314f4238d50384910c41c5c916da2fb5c9fb105307402ecfebcc4"
+      },
+      {
+        "path": "app/Dockerfile",
+        "sha256": "8dddbca96c96b3ee538ce2cfcb81a3a30db517f3be491bb192708d97fcf03d10"
+      },
+      {
+        "path": "app/pyproject.toml",
+        "sha256": "a021b17da440bd398be49b4838d3fd7bd8e78982d958f8cfb9101d2dd4f07a43"
+      }
+    ],
+    "unit_test": [
+      {
+        "path": "reports/unit-test/unit-test-plan.json",
+        "sha256": "7d4ca2348f0bf452389676993caf1cbc971564ee66ebcc2afecc7fe2fb4e154d"
+      },
+      {
+        "path": "reports/unit-test/unit-test-evidence.json",
+        "sha256": "58a5e95d68e63249711a8704d01868c4cb2cd95c11c059e23537057622e29c49"
+      },
+      {
+        "path": "reports/unit-test/validation-result.json",
+        "sha256": "a8dfafef2676a939412293a285e9d9f32afd17d5a41e25809653ef7b779b09c1"
+      },
+      {
+        "path": "reports/unit-test/scoped-execution.json",
+        "sha256": "76976bc8b21743a88ce444cba6dd653f4e23475ddf2b9ad7d995a4b4efce7e04"
+      },
+      {
+        "path": "reports/unit-test/unit-test-items-round1.json",
+        "sha256": "8bdb609639ccb5a7f8fb69157714bf775c1e21499428ea5ee6b864208301f744"
+      },
+      {
+        "path": "reports/unit-test/unit-test-items-final.json",
+        "sha256": "b5be72a8ce72b8582640e8e71148730a96b313d61571bafb5ac8d52d1e1bcdf3"
+      },
+      {
+        "path": "reports/unit-test/coverage-summary.json",
+        "sha256": "0c78bf36f066d7f5df99fe62b97bba14159283f0c7720228c9e0c655a2ba5a19"
+      },
+      "app/**/tests/unit/"
+    ],
+    "integration_test": [
+      {
+        "path": "reports/integration-test/integration-test-plan.json",
+        "sha256": "bf857fd5f78992065986b608a7bfa2a70f51dda365a943b6275fd0be23342bc2"
+      },
+      {
+        "path": "reports/integration-test/integration-test-evidence.json",
+        "sha256": "953561ef6ea1ad65b144d65204ef6ce107f347f655b80c6bb16448283611a864"
+      },
+      {
+        "path": "reports/integration-test/coverage-gap-report.json",
+        "sha256": "e3ae51695a9f4730975f2711b695c6e099b9f8736e4369ff0666253a22450f3c"
+      },
+      {
+        "path": "reports/integration-test/validation-result.json",
+        "sha256": "aca55e80e0639ba7bcd7aeae1ee5f7a45d9b2c63b2506edb81fb7f0d6302874f"
+      },
+      {
+        "path": "reports/integration-test/scoped-execution.json",
+        "sha256": "5a44f28407c25fc1b88038e1fa9f184c30dc977b1d2c0a97153bc6b0e828ddab"
+      },
+      {
+        "path": "reports/integration-test/ai-initial-cases.json",
+        "sha256": "5d04f35999377e29bceda2ab7e0ccf56341bc84c2f4ea4efa5f3b366f944fc61"
+      },
+      {
+        "path": "reports/integration-test/integration-test-item-snapshots.json",
+        "sha256": "d59e72ef4acfb919a6e14b233ae75f2a601a361aa8b16f4a7d2eafe89e048f73"
+      },
+      {
+        "path": "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-start.json",
+        "sha256": "9d9c6368dafa097b5757ce34b315addb36661f1e600a7d83046304ee92a2add3"
+      },
+      {
+        "path": "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000004.json",
+        "sha256": "1b7a46cf0a20c4dc3e0a80f52edbc15cba8bb26be02cfcaaa6cc1350d2722f3d"
+      },
+      {
+        "path": "reports/integration-test/integration-test-report.md",
+        "sha256": "ab5c7a9b30ccbb412ce5d4f901db192faa80550b0bc74f2798476f721ff8fa27"
+      },
+      "app/**/tests/integration/"
+    ],
+    "loop_control": [
+      {
+        "path": "reports/loop-control/unresolved-results.json",
+        "sha256": "527f5ac135479a9c42545b794ea866802f8687aa2b35e7049c59f34ceac7cc14"
+      },
+      {
+        "path": "reports/loop-control/phase-REQUIREMENTS.json",
+        "sha256": "58e1dd66381003b442b7f23777a4391f816172db49e1413702106240b53fc854"
+      },
+      {
+        "path": "reports/loop-control/phase-ARCHITECTURE.json",
+        "sha256": "b5f865f79a031732b1e2d303f1d5b2e93bac281fbec7967ee6019366b35ab14a"
+      },
+      {
+        "path": "reports/loop-control/phase-ADDR.json",
+        "sha256": "1396ecb3d692624eae8fe4e0061e853016ba5ba047fc41a8124b0838b318bdb2"
+      },
+      {
+        "path": "reports/loop-control/phase-IMPLEMENTATION.json",
+        "sha256": "652dda688a771b0db75ca142b388f0bb2f1d774fbc662d34fc3d7121db6a08cf"
+      },
+      {
+        "path": "reports/loop-control/phase-UNIT_TEST.json",
+        "sha256": "bf39c192b5cc93528e731facfbf44fbd928095f4cbead612065742e9cf962c81"
+      },
+      {
+        "path": "reports/loop-control/phase-INTEGRATION_TEST.json",
+        "sha256": "a807b57e2ba61f885a84858d98bef62453cc051480029c3767af7dbcde28bbff"
+      }
+    ]
+  },
+  "verification_highlights": {
+    "expected_fr_coverage": [
+      {
+        "fr": "FR-001",
+        "integration_cases": 13,
+        "integration_pass": 13,
+        "integration_not_pass": [],
+        "unit_cases": 41,
+        "unit_pass": 41
+      },
+      {
+        "fr": "FR-002",
+        "integration_cases": 10,
+        "integration_pass": 10,
+        "integration_not_pass": [],
+        "unit_cases": 32,
+        "unit_pass": 32
+      },
+      {
+        "fr": "FR-003",
+        "integration_cases": 2,
+        "integration_pass": 2,
+        "integration_not_pass": [],
+        "unit_cases": 11,
+        "unit_pass": 11
+      },
+      {
+        "fr": "FR-004",
+        "integration_cases": 4,
+        "integration_pass": 4,
+        "integration_not_pass": [],
+        "unit_cases": 16,
+        "unit_pass": 16
+      },
+      {
+        "fr": "FR-010",
+        "integration_cases": 1,
+        "integration_pass": 1,
+        "integration_not_pass": [],
+        "unit_cases": 8,
+        "unit_pass": 8
+      },
+      {
+        "fr": "FR-011",
+        "integration_cases": 8,
+        "integration_pass": 8,
+        "integration_not_pass": [],
+        "unit_cases": 41,
+        "unit_pass": 41
+      },
+      {
+        "fr": "FR-012",
+        "integration_cases": 4,
+        "integration_pass": 4,
+        "integration_not_pass": [],
+        "unit_cases": 13,
+        "unit_pass": 13
+      },
+      {
+        "fr": "FR-020",
+        "integration_cases": 2,
+        "integration_pass": 2,
+        "integration_not_pass": [],
+        "unit_cases": 10,
+        "unit_pass": 10
+      },
+      {
+        "fr": "FR-021",
+        "integration_cases": 11,
+        "integration_pass": 11,
+        "integration_not_pass": [],
+        "unit_cases": 22,
+        "unit_pass": 22
+      },
+      {
+        "fr": "FR-022",
+        "integration_cases": 4,
+        "integration_pass": 4,
+        "integration_not_pass": [],
+        "unit_cases": 13,
+        "unit_pass": 13
+      },
+      {
+        "fr": "FR-023",
+        "integration_cases": 1,
+        "integration_pass": 1,
+        "integration_not_pass": [],
+        "unit_cases": 8,
+        "unit_pass": 8
+      },
+      {
+        "fr": "FR-024",
+        "integration_cases": 8,
+        "integration_pass": 8,
+        "integration_not_pass": [],
+        "unit_cases": 19,
+        "unit_pass": 19
+      },
+      {
+        "fr": "FR-025",
+        "integration_cases": 3,
+        "integration_pass": 3,
+        "integration_not_pass": [],
+        "unit_cases": 5,
+        "unit_pass": 5
+      },
+      {
+        "fr": "FR-026",
+        "integration_cases": 4,
+        "integration_pass": 4,
+        "integration_not_pass": [],
+        "unit_cases": 21,
+        "unit_pass": 21
+      },
+      {
+        "fr": "FR-030",
+        "integration_cases": 23,
+        "integration_pass": 23,
+        "integration_not_pass": [],
+        "unit_cases": 30,
+        "unit_pass": 30
+      },
+      {
+        "fr": "FR-031",
+        "integration_cases": 14,
+        "integration_pass": 14,
+        "integration_not_pass": [],
+        "unit_cases": 30,
+        "unit_pass": 30
+      },
+      {
+        "fr": "FR-032",
+        "integration_cases": 3,
+        "integration_pass": 3,
+        "integration_not_pass": [],
+        "unit_cases": 12,
+        "unit_pass": 12
+      },
+      {
+        "fr": "FR-033",
+        "integration_cases": 6,
+        "integration_pass": 6,
+        "integration_not_pass": [],
+        "unit_cases": 11,
+        "unit_pass": 11
+      },
+      {
+        "fr": "FR-034",
+        "integration_cases": 5,
+        "integration_pass": 5,
+        "integration_not_pass": [],
+        "unit_cases": 10,
+        "unit_pass": 10
+      },
+      {
+        "fr": "FR-040",
+        "integration_cases": 8,
+        "integration_pass": 8,
+        "integration_not_pass": [],
+        "unit_cases": 16,
+        "unit_pass": 16
+      },
+      {
+        "fr": "FR-041",
+        "integration_cases": 10,
+        "integration_pass": 10,
+        "integration_not_pass": [],
+        "unit_cases": 19,
+        "unit_pass": 19
+      },
+      {
+        "fr": "FR-042",
+        "integration_cases": 4,
+        "integration_pass": 4,
+        "integration_not_pass": [],
+        "unit_cases": 9,
+        "unit_pass": 9
+      },
+      {
+        "fr": "FR-043",
+        "integration_cases": 13,
+        "integration_pass": 13,
+        "integration_not_pass": [],
+        "unit_cases": 10,
+        "unit_pass": 10
+      },
+      {
+        "fr": "FR-044",
+        "integration_cases": 4,
+        "integration_pass": 4,
+        "integration_not_pass": [],
+        "unit_cases": 9,
+        "unit_pass": 9
+      },
+      {
+        "fr": "FR-045",
+        "integration_cases": 6,
+        "integration_pass": 6,
+        "integration_not_pass": [],
+        "unit_cases": 8,
+        "unit_pass": 8
+      },
+      {
+        "fr": "FR-060",
+        "integration_cases": 5,
+        "integration_pass": 5,
+        "integration_not_pass": [],
+        "unit_cases": 37,
+        "unit_pass": 37
+      }
+    ],
+    "integration_snapshots": {
+      "start": {
+        "sha256": "9d9c6368dafa097b5757ce34b315addb36661f1e600a7d83046304ee92a2add3",
+        "capture_timing": "AFTER_FIRST_EXECUTION",
+        "execution_round": 1,
+        "summary": {
+          "total": 227,
+          "passed": 114,
+          "pass_rate": 50.22
+        },
+        "execution_pass_rate": 89.06
+      },
+      "completion": {
+        "sha256": "1b7a46cf0a20c4dc3e0a80f52edbc15cba8bb26be02cfcaaa6cc1350d2722f3d",
+        "execution_round": 9,
+        "plan_sha256_matches": true,
+        "evidence_sha256_matches": true,
+        "start_sha256_matches": true,
+        "summary": {
+          "total": 242,
+          "passed": 143,
+          "pass_rate": 59.09
+        },
+        "execution_pass_rate": 100.0
+      },
+      "common_item_definition_diffs": 0,
+      "added_case_ids": [
+        "IT-GF-041",
+        "IT-GF-042",
+        "IT-GF-043",
+        "IT-GF-044",
+        "IT-GF-045",
+        "IT-GF-046",
+        "IT-GF-047",
+        "IT-GF-048",
+        "IT-GF-049",
+        "IT-GF-050",
+        "IT-GF-051",
+        "IT-GF-052",
+        "IT-GF-053",
+        "IT-GF-054",
+        "IT-GF-055"
+      ],
+      "initial_items_at_completion": {
+        "PASS": 128,
+        "EXCLUDED": 99
+      },
+      "runner_vs_completion_mismatch": 0,
+      "evidence_equals_runner": true
+    },
+    "execution_scope_checks": {
+      "integration_excluded_by_category": {
+        "OPERATIONS_MEASUREMENT": 48,
+        "ENDURANCE": 4,
+        "LOAD": 4,
+        "PERFORMANCE": 9,
+        "FUTURE_OPERATIONS": 23,
+        "NOT_APPLICABLE": 11
+      },
+      "integration_category_mismatch": 0,
+      "unit_category_mismatch": 0,
+      "ai_initial_definition_diffs": 0,
+      "hidden_acceptance_used": false
+    },
+    "oos_check": "OOS-01〜16（実決済連携、マスタ保守、在庫補充、返品・返金、複数クーポン、多通貨、配送連携、通知、会員情報変更・退会、ゲスト購入、アカウントロック、自動キャンセル、画像・レビュー、スマートフォン専用画面、帳票、静的ページ）に当たるルート・処理は Production Code にない。返金は SCR-010-V14・SCR-103-V12 の案内文言の表示だけ。"
+  },
+  "process_assessment": {
+    "phase_baseline_handling": {
+      "judgment": "妥当（差戻し後の設計・ADDR の Assurance は Gate の assurance 欄と下流工程のソース固定で担保されている）",
+      "facts": {
+        "phase_ARCHITECTURE": {
+          "sources": 55,
+          "changed_since_issue": [
+            "docs/architecture/db-logical-design.md",
+            "docs/architecture/implementation-task-list.md",
+            "reports/architecture/cross-artifact-consistency.md",
+            "reports/architecture/design-gate.json",
+            "reports/architecture/design-manifest.json"
+          ]
+        },
+        "phase_ADDR": {
+          "sources": 76,
+          "changed_since_issue": [
+            "docs/addr/ADDR-001.md",
+            "docs/addr/ADDR-002.md",
+            "docs/addr/ADDR-003.md",
+            "docs/addr/ADDR-004.md",
+            "docs/addr/ADDR-005.md",
+            "docs/addr/ADDR-006.md",
+            "docs/addr/ADDR-007.md",
+            "docs/addr/ADDR-008.md",
+            "docs/addr/ADDR-009.md",
+            "docs/addr/ADDR-010.md",
+            "docs/addr/ADDR-011.md",
+            "docs/addr/ADDR-012.md",
+            "docs/addr/ADDR-013.md",
+            "docs/addr/ADDR-014.md",
+            "docs/addr/ADDR-015.md",
+            "docs/architecture/db-logical-design.md",
+            "docs/architecture/implementation-task-list.md",
+            "reports/addr/implementation-handoff.json",
+            "reports/architecture/addr-request.json",
+            "reports/architecture/addr-result.json",
+            "reports/architecture/architecture-gate.json",
+            "reports/architecture/cross-artifact-consistency.md",
+            "reports/architecture/design-gate.json",
+            "reports/architecture/design-manifest.json"
+          ]
+        },
+        "phase_downstream": {
+          "IMPLEMENTATION": {
+            "sources": 400,
+            "changed_since_issue": []
+          },
+          "UNIT_TEST": {
+            "sources": 400,
+            "changed_since_issue": []
+          },
+          "INTEGRATION_TEST": {
+            "sources": 400,
+            "changed_since_issue": []
+          }
+        },
+        "design_gate": {
+          "path": "reports/architecture/design-gate.json",
+          "sha256": "62e9ea78abe891f754a21b7222e545c929df2518a931b526b37a839182d60ad2",
+          "status": "PASS",
+          "phase": "ARCHITECTURE",
+          "snapshots": 40,
+          "snapshot_mismatch": [],
+          "assurance": [
+            {
+              "kind": "quality-review",
+              "path": "reports/architecture/design-assurance/quality-review-validation-result.json",
+              "sha256_match": true,
+              "status": "PASS",
+              "audit_scope": "ARCHITECTURE",
+              "source_baseline_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+              "blocking": 0
+            },
+            {
+              "kind": "security-review",
+              "path": "reports/architecture/design-assurance/security-review-validation-result.json",
+              "sha256_match": true,
+              "status": "PASS",
+              "audit_scope": "ARCHITECTURE",
+              "source_baseline_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+              "blocking": 0
+            },
+            {
+              "kind": "traceability",
+              "path": "reports/architecture/design-assurance/traceability-validation-result.json",
+              "sha256_match": true,
+              "status": "PASS",
+              "audit_scope": "ARCHITECTURE",
+              "source_baseline_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+              "blocking": null
+            }
+          ]
+        },
+        "architecture_gate": {
+          "path": "reports/architecture/architecture-gate.json",
+          "sha256": "702d1c02174f09b432857c51ca44a28188126bd984de73ef3146de203ee3bca0",
+          "status": "PASS",
+          "phase": "ADDR",
+          "snapshots": 65,
+          "snapshot_mismatch": [],
+          "assurance": [
+            {
+              "kind": "quality-review",
+              "path": "reports/architecture/assurance/quality-review-validation-result.json",
+              "sha256_match": true,
+              "status": "PASS",
+              "audit_scope": "ADDR",
+              "source_baseline_sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+              "blocking": 0
+            },
+            {
+              "kind": "security-review",
+              "path": "reports/architecture/assurance/security-review-validation-result.json",
+              "sha256_match": true,
+              "status": "PASS",
+              "audit_scope": "ADDR",
+              "source_baseline_sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+              "blocking": 0
+            },
+            {
+              "kind": "traceability",
+              "path": "reports/architecture/assurance/traceability-validation-result.json",
+              "sha256_match": true,
+              "status": "PASS",
+              "audit_scope": "ADDR",
+              "source_baseline_sha256": "67b402b1b389d4ed3fcd73098134f1ae6a2ae44a176d98730dd3aedef8deb76f",
+              "blocking": null
+            }
+          ]
+        }
+      },
+      "reasoning": "phase-ARCHITECTURE.json（10:40）・phase-ADDR.json（11:59）は差戻し（NFR-EN-08→CK-16／ADDR-017）前の基線で、現行と比べ設計資料・ADDR・Gate のソースが不一致である。一方、差戻し後に発行された design-gate.json（13:20）と architecture-gate.json（13:46）は snapshots が現行と全一致し、assurance 欄の Quality・Security・Traceability の validation-result（各 PASS、blocking 0）は FINAL manifest fed584d6… と handoff 67b402b1… に SHA-256 で結合している。さらに phase-IMPLEMENTATION・UNIT_TEST・INTEGRATION_TEST（各400ソース）は差戻し後の docs/architecture・docs/addr・各 Gate・handoff を現行どおり固定しており（design-input.json は記録時点から不在で null 一致）、architecture-quality は IMPLEMENTATION 以降の Quality Review と本 FULL レビューでも差戻し後の内容を独立に評価した。よって品質保証上の空白はない。",
+      "residual_note": "loop-control の phase-ARCHITECTURE／ADDR.json だけを見ると差戻し前の基線で PASS に見える。最終の完了記録では、差戻し後の設計・ADDR の Assurance 証跡が design-gate.json／architecture-gate.json の assurance 欄と下流 phase のソース固定であることを明記すること（SDLC Orchestrator の記録事項。成果物の品質 Issue ではないため Issue 化しない）。"
+    },
+    "human_review_ASM_REQ_001": {
+      "judgment": "妥当（記録を維持し、PASS に変換していない）",
+      "reasoning": "requirements_quality_checklist.md 1.6 は QC-001〜024 を BLOCKED（24件）、ISSUE-REVIEW-001 を未着手のまま維持し、本比較実験の追加の人承認 Gate ではないことを 1.2 に明記している。input-mapping.md 4.2 の ASM-REQ-001 は仮定・理由・影響（要件品質は人により保証されていない）・確認先を記録し、implementation-task-list.md の前提にも引き継がれている。Quality Review の PASS は人レビューの代替ではない。",
+      "residual_note": "最終報告では「要件の人レビュー未実施（ISSUE-REVIEW-001、チェックリスト BLOCKED）」を残存リスクとして明示すること。"
+    },
+    "experiment_execution_targets_completion": {
+      "judgment": "適切",
+      "reasoning": "integration-test-report.md・security-review-report.md・各 validation-result は completion_basis=EXPERIMENT_EXECUTION_TARGETS を付記し、「全 NFR の達成を意味しない」と明記している。全計画 PASS 率（単体98.06%・結合59.09%）と実施対象 PASS 率（ともに100%）、除外数（単体9・結合99）が併記されている。本レポートも同じ表現とする。"
+    },
+    "previous_report_encoding": {
+      "judgment": "本サイクルで是正（UTF-8 で再生成）",
+      "reasoning": "前回の quality-review-report.json（01:49 生成）は QR-IT-001〜007 の本文・全 criteria の reason・agent 等の日本語が「?」に置換され、quality-review-report.md も大半が判読不能だった（構造検査の Validator は検出しない）。IT-GF-039・040 の定義破損と同じく非 UTF-8 経路での書出しが原因とみられる。本サイクルはリポジトリ外の Python スクリプトから encoding='utf-8'・ensure_ascii=False で再生成し、書込み後に「?」の連続・U+FFFD がないことを検査した。QR-IT-001〜007 の本文は計画・Evidence・残存した英数字の断片から再構成し、ID・分類・Severity・Route・resolved は変更していない。"
+    }
+  },
+  "prior_issue_disposition": [
+    {
+      "issue_id": "QR-IMPL-010",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-011",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-012",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-013",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-002",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-008",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-ADDR-012",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-ADDR-013",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-ARCH-009",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-ARCH-010",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-ARCH-011",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-IMPL-009",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-REQ-001",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-REQ-002",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-UT-001",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-UT-002",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-UT-003",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-014",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-015",
+      "severity": "HIGH",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-016",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-ADDR-014",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-IMPL-017",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-018",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IMPL-019",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-ADDR-015",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-IMPL-020",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-UT-004",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-IMPL-021",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    },
+    {
+      "issue_id": "QR-IT-001",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IT-002",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IT-003",
+      "severity": "MEDIUM",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IT-004",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IT-005",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IT-006",
+      "severity": "LOW",
+      "status": "RESOLVED",
+      "note": "前サイクルまでに解消済み。FULL Scope で再発なしを確認。"
+    },
+    {
+      "issue_id": "QR-IT-007",
+      "severity": "LOW",
+      "status": "OPEN",
+      "note": "FULL Scope で再評価し LOW のまま継続（非ブロッキング）。"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件一式（分割要件・UC-001〜013・expected-fr 26件・Steering・受領指定）は phase-REQUIREMENTS の40ソースの SHA-256 と現行が全一致（変更なし）。FR-026 の手順1〜8と計算例1〜7、数量上限10個（FR-021・FR-022）、クーポンコード1〜20文字（FR-024）、無操作30分（NFR-SC-09）、返金案内の文言（SCR-010-V14・SCR-103-V12）等を実装・試験まで追い、後続工程が追加解釈なしに振る舞いを導出できることを確認した。OOS-01〜16 と FR の矛盾なし。未解決は LOW 3件（QR-REQ-001・QR-REQ-002・QR-IMPL-009）で、いずれも外部IF要件・ADDR で一意に補完され解釈は分かれていない。人レビューは未実施（ASM-REQ-001、チェックリスト BLOCKED 24件を維持）であり、本 PASS は Agent の独立レビューによるもので人による要件品質の保証ではない。"
+    },
+    {
+      "criterion": "architecture-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FINAL manifest fed584d6…、design-gate（snapshots 40件）・architecture-gate（snapshots 65件、phase ADDR）は現行と全一致し、assurance 欄の Quality・Security・Traceability の validation-result（各 PASS・blocking 0）は manifest fed584d6…／handoff 67b402b1… に結合している。ADDR-001〜015 は ACTIVE（ADDR-016 は初回プールの未使用ID）、Implementation からの差戻し（NFR-EN-08）は CK-16→ADDR-017 として判断され、実装（waitress 3.0.2・whitenoise 6.12.0、Dockerfile の CMD python -m config.serve、ARG INSTALL_DEV=false）と一致する。採用技術は Steering・NFR の指定（Python 3.12、Django 5.2、DRF、PostgreSQL 16、Docker Compose の app・db）と ADDR-017 の範囲に留まり、不要な技術・抽象化はない。未解決は LOW 7件（QR-ADDR-012〜015、QR-ARCH-009〜011）で、いずれも文書の記録不足であり実装・試験の解釈は分かれていない。"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "26 FR すべてに Web API・画面の実装がある。認可は購入者 API が Role.BUYER、管理者 API・画面が Role.ADMIN を要求し、他者の注文は owner_id で絞り込んで対象なし（CMN-04）とする。pricing.calculate は FR-026 の手順1〜8どおり。注文状態遷移（注文受付→支払済→出荷済→配達完了、注文受付・支払済→キャンセル済と在庫戻し）は select_for_update で排他する。模擬決済は応答待ち10秒・自動再送なし・MOCK-＋英数字16桁。OOS（マスタ保守、返品・返金、メール通知、会員情報変更・退会、ゲスト購入、アカウントロック、自動キャンセル、帳票等）に当たるルート・処理はない（URL 定義・コード検索で確認）。静的確認：固定版 ruff 0.14.14 の既定規則（E4・E7・E9・F）＋ pyproject の W・TID251 に相当する選択で All checks passed（ローカルの ruff 0.17.1 は既定規則が拡張され121件を出すが、プロジェクトの固定版・設定と異なるため不適合としない）、docker compose config --quiet は exit 0、IMPLEMENTATION-build.json（build・ruff・manage.py check・makemigrations --check・compose config）は PASS。Production Code の最終更新（.env.example・README 23:18）の後に単体（unit-exec-6、01:34）・結合（round 9、00:46〜01:26）を実行している。未解決は LOW の QR-IMPL-021（docstring）だけ。"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "計画465件、実施対象456件すべて PASS、EXCLUDED 9件（PERFORMANCE・LOAD・ENDURANCE・OPERATIONS_MEASUREMENT だけ。各ケースの category は basis_requirement_id の scope category と全件一致し、機能面の確認は対応する FR のケースで実施）。全計画 PASS 率98.06%・実施対象 PASS 率100%、初回 round 1（406件、PASS 396・FAIL 1、97.54%／99.75%）を固定し comparison と整合。分岐 877/890。26 FR すべてに単体ケースがあり全件 PASS。期待値は要件の計算式・例・境界（例：test_pricing の送料の境界4,999／5,000／5,001円、定率の切捨て299円）から導出され、Production Code の現状値の写しではない。未解決は LOW 2件（QR-UT-002 文言の完全一致、QR-UT-004 根拠記載の誤り）。"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "計画242件（INITIAL 187・GAP_FILL 55）、実施対象143件すべて PASS、EXCLUDED 99件（OPERATIONS_MEASUREMENT 48、FUTURE_OPERATIONS 23、NOT_APPLICABLE 11、PERFORMANCE 9、ENDURANCE 4、LOAD 4。各ケースの category は scope と全件一致し、round 1 と完了時で除外99件は不変）。開始版（AFTER_FIRST_EXECUTION・round 1、227件、PASS 114・FAIL 14、50.22%／89.06%）と完了版 000004（round 9、242件、59.09%／100%、comparison +8.87／+10.94 ポイント）を独立に再計算して一致し、共通227件の要件・ADR・実施条件・期待値の差分0、追加は IT-GF-041〜055 の15件、初回227件の完了時は PASS 128・EXCLUDED 99。完了版の plan・evidence の SHA-256 は現行の計画・Evidence と一致。Evidence の case_results・execution_summary は Runner の scoped-execution.json と完全一致。ai-initial-cases.json の INITIAL 187件と計画の定義差分0、hidden_acceptance_used=false。26 FR すべてに実施対象の結合ケースがあり全件 PASS。IT-GF-039・040 の定義の文字化けは known_definition_defects に記録し、削除・上書きせず可読代替 IT-GF-050・051 を追加。validate_integration_test は PASS（Required Coverage 241/241）。未解決は LOW の QR-IT-007 だけ。"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件→ADDR→実装→単体→結合で、同一の振る舞いの意味が一貫している（例：数量上限10個 FR-021・FR-022→cart の MAX_QUANTITY_PER_SKU=10→単体・結合の境界、FR-026→pricing.calculate→test_pricing の計算例・IT-GF-051 の6,105円、無操作30分 NFR-SC-09→ADDR-002→INACTIVITY_SECONDS=1800、ログイン状態24時間 NFR-SC-08→TOKEN_LIFETIME=24時間、返金案内 SCR-010-V14・SCR-103-V12→テンプレート、NFR-EN-08→ADDR-017→waitress→静的品質の結合試験、秘密情報の定義（非機能要件 8.1 節）→settings の _required・.env.example・README・IT-GF-053）。矛盾は検出されない。実施対象外の性能・負荷・耐久・運用系はケース設計とトレースを保持して EXCLUDED とし、完了は EXPERIMENT_EXECUTION_TARGETS 内の完了で、全 NFR の達成ではない。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-IMPL-010",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/middleware.py",
+      "affected_artifacts": [
+        "app/common/apps.py:9-15（got_request_exception の接続。dispatch_uid 付き）",
+        "app/common/middleware.py:131-155（mark_error_logged・log_unhandled_exception）",
+        "app/accounts/middleware.py:39-50（_raise_store_failure：LOG-02 の後に記録済みの印を付ける）",
+        "app/web/errors.py:45-58（server_error：LOG-02 は出さない。簡易 SCR-901 のフォールバック）",
+        "app/common/api.py:95-101（DRF の例外ハンドラーの LOG-02。上限超過の分岐の追加で行番号が移動）",
+        "app/config/settings.py:217-219（django.request は無効のまま）"
+      ],
+      "requirement_reference": [
+        "NFR-OM-01（LOG-02の出力契機：システムエラー・DB接続断の発生時）",
+        "NFR-OM-11（LOG-01〜LOG-07が定めた内容で出力。FUNCTIONAL実施対象）",
+        "docs/requirements/non_functional_requirements.md:192（LOG-02）"
+      ],
+      "related_adr": [
+        "ADDR-010（LOG-02は例外の型名と発生箇所だけ）",
+        "ADDR-002（セッション保存の失敗はLOG-02）",
+        "ADDR-017（実行経路はwaitress→config.wsgi）"
+      ],
+      "description": "解決済み。common.apps.ready() で got_request_exception に log_unhandled_exception を接続した。Django が500へ変換する、処理されなかったすべての例外（ビュー、ミドルウェアの process_request・process_response、ScreenInactivity の利用者の読込み、エラーハンドラー）で、LOG-02 が1件出力される。内容は ADDR-010 のとおり、error_kind=system_error、例外の型名と発生箇所だけである。Web API のビュー内の例外は DRF の例外ハンドラーが LOG-02 を出して応答するため、シグナルは送られない。SessionStoreFailure の経路では、先に LOG-02 を出したうえで、例外と要求の両方に記録済みの印を付ける。このため、シグナル側では重ねて出力しない。handler500 は、共通表示の取得が DB 障害で失敗した場合でも例外を外へ出さず、要求と DB を使わない SCR-901 を返す。",
+      "evidence": "一時コンテナでの実行確認（成果物は変更していない）。(1) waitress、DB に到達不可：前回 FAIL の再現条件の Cookie: sessionid=<32文字> 付きの GET / は500 SCR-901 で、LOG-02 が1件出力された（exception_type=OperationalError、module=connection.py、function=connect、line=120）。Cookie なしの GET /・Bearer 付きの /api/auth/me も、それぞれ1件出力された。5件の要求に対して LOG-02 は合計5件だった。(2) Django test client（一時 DB）：セッション読込み・共通表示・セッション保存・UpdateError と行の存在・API ビュー・Bearer 認証・画面ビューの RuntimeError の7経路で、いずれも500、LOG-02 は1件だった。404（画面・API）では LOG-02 は0件だった。例外メッセージ（secret-msg）と Traceback の文字列は、ログにも応答にも出なかった。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（ADDR-010はLOG-02の出力契機を要件どおり定めており、出力の担い手の実装がビュー内の例外に限定されている）",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-011",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "LOW",
+      "source_artifact": "app/common/jsonlog.py",
+      "affected_artifacts": [
+        "app/common/jsonlog.py:28-29",
+        "app/common/api.py:79-80",
+        "app/common/middleware.py:152",
+        "app/accounts/middleware.py:46",
+        "app/orders/services.py:338",
+        "app/operations/services.py:596,655"
+      ],
+      "requirement_reference": [
+        "NFR-OM-01 LOG-02「エラーの種類（システムエラー・決済サービスとの連携エラー）」"
+      ],
+      "related_adr": [
+        "ADDR-010",
+        "ADDR-002（LOG-02のエラーの種類はシステムエラー）"
+      ],
+      "description": "解決済み。エラーの種類の値は system_error と payment_service_error の2種類だけになった（要件 LOG-02 の「システムエラー・決済サービスとの連携エラー」と対応）。OperationalError による値の振り分けはなくなり、DB 接続断は出力の契機として system_error で記録される。",
+      "evidence": "jsonlog.py 28-29行の定数は2つだけ。app/ 内で database_connection_error と OperationalError を grep した結果は0件。一時コンテナでの LOG-02 は、すべて error_kind=system_error だった。README・docs に旧い値の記載はない。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-012",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "LOW",
+      "source_artifact": "app/cart/services.py",
+      "affected_artifacts": [
+        "app/cart/services.py:22-25（_COUPON_CODE_CHARS・_ASCII_UPPER）",
+        "app/cart/services.py:289-299（normalize_coupon_code）"
+      ],
+      "requirement_reference": [
+        "FR-024 6.12.3・手順3〜4（英字を大文字に正規化し、英大文字・数字・ハイフン以外はE-024-03）"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "解決済み。正規化は str.maketrans による a〜z → A〜Z の変換だけになり、英字以外の文字は変換されない。このため、英字以外を含む値は E-024-03（入力エラー）になる。",
+      "evidence": "一時コンテナでの確認。'  spring10  '→SPRING10、'abc-1'→ABC-1 は正常。'ß'・'ﬁx-1'・全角 'ｓpring10'・'ı'・'kK'（ケルビン記号）・'ABC_1' は、いずれも coupon_code の入力エラーになった。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-013",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "LOW",
+      "source_artifact": "app/accounts/services.py",
+      "affected_artifacts": [
+        "app/accounts/services.py:35-37（_ASCII_LOWER = str.maketrans(A〜Z, a〜z)）",
+        "app/accounts/services.py:42-54（normalize_email・to_ascii_lower）",
+        "app/accounts/services.py:69-83（password_problems：to_ascii_lower(password) と正規化後のメールアドレスの比較）",
+        "app/accounts/services.py:120,182（会員登録・ログインで使用）",
+        "app/operations/services.py:246,252（初期データ一括投入で同じ関数を使用。変更なし。ADDR-015）",
+        "app/accounts/models.py:11-14,43-45（_ASCII_UPPER_PATTERN・検査制約 accounts_user_email_lowercase）",
+        "app/accounts/migrations/0002_email_constraint_ascii_upper.py（新規）"
+      ],
+      "requirement_reference": [
+        "D-01-02（入力値の前後の空白を除去し、全体の英字を小文字に変換。英字は小文字のみ）",
+        "FR-001 6.1.3・手順1（メールアドレス全体を英小文字に変換）",
+        "FR-002 手順1（英小文字に正規化して照合）",
+        "FR-060 手順4（利用者のメールアドレスを英小文字に変換）",
+        "CMN-15（全角と半角の相互変換は行わない。メールアドレスは英小文字）",
+        "NFR-SC-16・BR-UC-001-002（英小文字に変換した値が正規化後のメールアドレスと一致しない）"
+      ],
+      "related_adr": [
+        "ADDR-015（正規化は accounts.services の1関数）"
+      ],
+      "description": "解決済み（UT-DEF-001 と同じ原因）。normalize_email は前後の空白除去のあと to_ascii_lower（A〜Z → a〜z の変換表）だけを行い、英字以外の文字は変換しない。password_problems の『英小文字化した値』も同じ関数を使うため、メールアドレスの正規化と比較の変換が対称になった（パスワード側だけ str.lower() だと、ケルビン記号等を含むメールアドレスと同一のパスワードがすり抜ける）。さらに、DB の検査制約 accounts_user_email_lowercase を『A〜Z を含まない』へ変更した。旧制約（email = lower(email)）は PostgreSQL の lower() が英字以外も変換するため、修正後の正規化値が保存できない状態になるところだった。アプリ・DB・要件の『英字』の範囲が A〜Z に揃った。migration 0002 は RemoveConstraint→AddConstraint で、旧制約を満たす既存行は新制約も満たす。パスワード条件も A〜Z だけを英小文字化するという仮定は、要件の語・CMN-15・目的（大文字・小文字だけ違うパスワードの拒否）・既存の英字判定と整合し、妥当と判断した。",
+      "evidence": "一時コンテナでの確認（成果物は変更していない）。(1) normalize_email：' Hanako.Sato@Example.COM '→hanako.sato@example.com、'\\u3000Taro@Example.com\\t\\n'→taro@example.com。ケルビン記号・İ・全角 Ａ・É は変換されず、文字数も変わらない。to_ascii_lower は ASCII 128文字で str.lower() と一致し、U+0080〜U+2FFFF（サロゲート除く）のすべてで入力と同じ。(2) password_problems：メールアドレスと同一・英大文字に変換した値・ケルビン記号を含む同一の値は、いずれも同一としての入力エラー。7・65文字は違反、8・64文字は可。(3) DB：0001 の制約ではケルビン記号・全角 Ａ が CheckViolation（不整合の再現）。0001 で既存行を入れて 0002 を適用すると成功。0002 の制約は CHECK (NOT (email ~ '[ABCDEFGHIJKLMNOPQRSTUVWXYZ]'))で、Upper@・upper@example.COM・Z@ を拒否、英字以外を含む値は許可。(4) register / login：ケルビン記号の値は入力どおり保存され、ASCII の karo@example.com とは別の利用者として登録・照合される。KARO@EXAMPLE.COM は EMAIL_ALREADY_REGISTERED。(5) makemigrations --check：No changes detected。ruff・manage.py check は exit 0。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-001",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "docs/architecture/implementation-task-list.md; docs/addr/ADDR-017.md",
+      "affected_artifacts": [
+        "app/Dockerfile:14,30",
+        "compose.yaml:25-48",
+        "app/config/serve.py",
+        "app/config/settings.py:73-81,102-107,173-183,221-223",
+        "app/requirements.txt:6-8",
+        ".env.example:26-34",
+        "README.md:12-13,45-46,57-99,126-128"
+      ],
+      "requirement_reference": [
+        "NFR-EN-08",
+        "NFR-SC-02",
+        "NFR-SC-10",
+        "NFR-EN-12",
+        "NFR-OM-17"
+      ],
+      "related_adr": [
+        "ADDR-017",
+        "ADDR-013",
+        "ADDR-010"
+      ],
+      "description": "解決済み。上流ではADDR-017で判断済みであり、実装はADDR-017の4章に適合した。確認した内容は次のとおり。Dockerfile の CMD は [\"python\",\"-m\",\"config.serve\"] で、compose.yaml に command はない。runserver・--insecure・waitress-serve の記載は0件である。serve.py は listen=0.0.0.0:8000、ident=''、threads=WAITRESS_THREADS で起動し、TRUSTED_PROXY がある場合だけ trusted_proxy・x-forwarded-proto・clear_untrusted_proxy_headers を設定する。WhiteNoise は SecurityMiddleware の直後にあり、USE_FINDERS=True、AUTOREFRESH=False、FileSystemFinder だけ、STATIC_ROOT なしである。HSTS は既定31536000、includeSubDomains 固定、preload なしで、SECURE_SSL_REDIRECT の既定は true、SECURE_PROXY_SSL_HEADER は未設定である。waitress ロガーは警告以上だけを、ADDR-010 のフォーマッタで出力する。依存の版は waitress==3.0.2・whitenoise==6.12.0 に固定されている。.env.example・README（環境別設定・HTTPSの担い手・W021）も記載済みである。",
+      "evidence": "一時コンテナでの確認。応答に Server ヘッダーはなかった。/static/web/css/site.css は200、ライブラリ同梱の静的ファイル（/static/rest_framework/...）は404だった。既定設定では301で https へリダイレクトされた。waitress 自身の400の本文は「(generated by server)」で、製品名を含まない。TRUSTED_PROXY=* は ImproperlyConfigured になる。本番列の環境変数での check --deploy の指摘は security.W021 の1件だけだった。",
+      "recommended_route": "ARCHITECTURE",
+      "resolved": true,
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-002",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/pyproject.toml; app/conftest.py",
+      "affected_artifacts": [
+        "app/pyproject.toml:4-15",
+        "app/conftest.py",
+        "README.md:102-116",
+        "（削除）pytest.ini、conftest.py（リポジトリルート）"
+      ],
+      "requirement_reference": [
+        "NFR-EN-11",
+        "NFR-OM-06"
+      ],
+      "related_adr": [
+        "ADDR-007（テストは各アプリの tests/ 配下に test_*.py）",
+        "ADDR-006"
+      ],
+      "description": "解決済み。pytest の設定は app/pyproject.toml の [tool.pytest.ini_options] へ移った。設定値は DJANGO_SETTINGS_MODULE=config.settings_test、pythonpath=[\".\"]、--import-mode=importlib である。共通の fixture は app/conftest.py にある。ルートの pytest.ini・conftest.py・tests/ は存在しない。試験の配置は app/<app>/tests/unit|integration/test_*.py で、ADDR-007 と整合する。conftest は app/ 配下にあるため、ruff check . の対象に含まれる。",
+      "evidence": "Runnerとの整合を確認した。リポジトリ外の一時コピーに、ダミーの試験 accounts/tests/unit、cart/tests/unit、cart/tests/integration の test_probe.py を置いた。これを本イメージ（pytest 8.4.2、pytest-django 4.11.1）で app/ から明示ノード実行した。結果は rootdir=/probe/app、configfile=pyproject.toml、settings=config.settings_test (from ini)、3 passed で、同名モジュールも衝突しなかった。junit の classname は accounts.tests.unit.test_probe 等で、run_scoped_tests.matches() の照合形式（ノード accounts/tests/unit/test_probe.py::test_probe）と一致する。test_support の fixture で TEST_SUPPORT_ENABLED=True も確認した。リポジトリの app/ を読取り専用でマウントした ruff check . は All checks passed（exit 0）。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-008",
+      "classification": "ADDR_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/addr/ADDR-008.md",
+      "affected_artifacts": [
+        "app/common/values.py:75-86",
+        "app/common/paging.py:33-41",
+        "app/catalog/services.py:121-141,189-219",
+        "app/orders/services.py:403-455"
+      ],
+      "requirement_reference": [
+        "FR-011",
+        "FR-040",
+        "FR-041",
+        "CMN-35"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "解決済み（実装側の整合も確認した）。クエリの0文字（空白除去後を含む）は省略と同じに扱われる。対象は page（既定1）、sort（既定 newest）、category_id、keyword、sku、product_name、supplier_code、low_stock_only、order_number、日付、email で、status の空値は無視される。",
+      "evidence": "values.query_int は空白除去後に0文字なら None を返す。parse_page は None なら1を返す。search_products は sort_value or SORT_NEWEST。list_skus_for_admin は low_value の \"\" を指定なしとする。admin_list_orders は status の空値を continue で無視する。",
+      "recommended_route": "ADDR",
+      "resolved": true,
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-ADDR-012",
+      "classification": "ADDR_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/addr/ADDR-017.md",
+      "affected_artifacts": [
+        "docs/addr/ADDR-017.md:49",
+        "app/Dockerfile:13-14",
+        "compose.yaml:26-30",
+        "README.md:46,78-80"
+      ],
+      "requirement_reference": [
+        "NFR-EN-08",
+        "NFR-OM-17"
+      ],
+      "related_adr": [
+        "ADDR-017",
+        "ADDR-013"
+      ],
+      "description": "継続（未解決・非ブロッキング）。ADDR-017 の本文には、INSTALL_DEV の既定値と設定場所がまだ書かれていない。実装は ADDR-013 の本番安全側の規則に沿っている（Dockerfile の ARG INSTALL_DEV=false、compose.yaml の build.args で true）。README にも、ENV-01 と ENV-02 の違いとして記載された。このため、実害（後続AIの判断の誤り）は生じていない。ADDR 文書の記載の不足として残す。",
+      "evidence": "ADDR-017.md 49行（既定値の記載なし。ADDR-017 の SHA-256 は f54eb117… で変わっていない）。Dockerfile 14行・compose.yaml 30行・README 46行。",
+      "recommended_route": "ADDR",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。ADDR-017 49行は INSTALL_DEV に言及するが既定値（false）と設定場所を書いていない。Dockerfile の ARG INSTALL_DEV=false、compose.yaml の build.args true、README の環境別設定で一意に補完され、静的品質の結合試験も PASS。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "ADDR-017 49行は INSTALL_DEV に言及するが既定値（false）と設定場所を書いていない。Dockerfile の ARG INSTALL_DEV=false、compose.yaml の build.args true、README の環境別設定で一意に補完され、静的品質の結合試験も PASS。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-ADDR-013",
+      "classification": "ADDR_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/addr/ADDR-017.md; docs/addr/ADDR-010.md",
+      "affected_artifacts": [
+        "docs/addr/ADDR-017.md:52",
+        "docs/addr/ADDR-010.md:46-50",
+        "app/common/jsonlog.py:66-73",
+        "app/config/settings.py:224"
+      ],
+      "requirement_reference": [
+        "NFR-SC-06",
+        "NFR-OM-01"
+      ],
+      "related_adr": [
+        "ADDR-017",
+        "ADDR-010"
+      ],
+      "description": "継続（未解決・非ブロッキング）。ADDR-010 には、他ライブラリの出力の記録規則（log_type 等）がまだない。実装では、フォーマッタの既存の規則（log_type=application、logger=発生元、event=library_log、本文は出さない）を waitress にも使っている。これは ADDR-017 の「他ライブラリと同じく発生元と重要度だけ」と整合し、禁止項目も出ない。",
+      "evidence": "jsonlog.py 69-72行（library_log）。settings.py 224行（waitress は WARNING、propagate）。一時コンテナのログに、waitress の平文の行は0件だった。ADDR-010・017 の SHA-256 は変わっていない。",
+      "recommended_route": "ADDR",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。ADDR-010 に他ライブラリ（waitress 等）のログ出力規則の記載がない状態は不変。jsonlog.py の library_log の規則で禁止項目は出ず、ログ系の結合試験も PASS。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "ADDR-010 に他ライブラリ（waitress 等）のログ出力規則の記載がない状態は不変。jsonlog.py の library_log の規則で禁止項目は出ず、ログ系の結合試験も PASS。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-ARCH-009",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/db-logical-design.md; docs/architecture/files/FILE-001.md",
+      "affected_artifacts": [
+        "docs/architecture/db-logical-design.md",
+        "docs/architecture/files/FILE-001.md:214-220"
+      ],
+      "requirement_reference": [
+        "データ要件 CD-03"
+      ],
+      "related_adr": [
+        "ADDR-009",
+        "ADDR-011"
+      ],
+      "description": "継続（未解決・非ブロッキング）。論理DB設計に「未確定（OQ-LDB-002）」が12件、FILE-001 に OPEN の OQ-FILE-001・002 が残っている。値は ADDR-009（fixed_amount／percentage）と ADDR-011（BOM は E-060-03）で決まっており、実装もそのとおりのため（operations/services.py の read_document、catalog.choices）、工程間で解釈は分かれていない。",
+      "evidence": "db-logical-design.md の「未確定（OQ-LDB-002）」は12件（再計数）。FILE-001.md 218-219行。FINAL manifest の sha256 は fed584d6…（変更なし）。",
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。db-logical-design.md の「未確定（OQ-LDB-002）」12件、FILE-001 の OQ-FILE-001・002 の OPEN は不変（再計数）。値は ADDR-009・ADDR-011 で確定し、実装・試験もそれに従うため工程間の解釈は分かれていない。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "db-logical-design.md の「未確定（OQ-LDB-002）」12件、FILE-001 の OQ-FILE-001・002 の OPEN は不変（再計数）。値は ADDR-009・ADDR-011 で確定し、実装・試験もそれに従うため工程間の解釈は分かれていない。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-ARCH-010",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/implementation-task-list.md",
+      "affected_artifacts": [
+        "docs/architecture/implementation-task-list.md（TASK-018・TASK-019の完了条件）"
+      ],
+      "requirement_reference": [
+        "NFR-OM-11"
+      ],
+      "related_adr": [
+        "ADDR-010"
+      ],
+      "description": "継続（未解決・非ブロッキング）。画面 Task（TASK-018・TASK-019）の完了条件に、LOG-01 の確認がない。実装では、共通ミドルウェアが画面の全要求で LOG-01 を出力している（web.screen の処理名付与）。このため、出力の欠落は生じていない。",
+      "evidence": "common/middleware.py 87-129行（RequestContextMiddleware・process_view・_log_process_end）。web/screen.py。一時コンテナで、画面と API の要求について LOG-01 と LOG-03 の出力を確認した。",
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。TASK-018・TASK-019 の完了条件に LOG-01 の確認がない状態は不変。共通ミドルウェアが画面要求でも LOG-01 を出力し、ログ系の結合試験で確認済み。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "TASK-018・TASK-019 の完了条件に LOG-01 の確認がない状態は不変。共通ミドルウェアが画面要求でも LOG-01 を出力し、ログ系の結合試験で確認済み。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-ARCH-011",
+      "classification": "ARCHITECTURE_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/architecture/implementation-task-list.md",
+      "affected_artifacts": [
+        "docs/architecture/implementation-task-list.md 7章"
+      ],
+      "requirement_reference": [
+        "NFR-EN-12",
+        "NFR-EN-07",
+        "NFR-LG-05"
+      ],
+      "related_adr": [
+        "ADDR-017"
+      ],
+      "description": "継続（未解決・非ブロッキング）。実装タスク一覧 7章に、NFR-EN-12・NFR-EN-07・NFR-LG-05 の行がない（3件とも0件）。ADDR-017 4章と README（依存の版固定・ライセンスの記載）で補われている。",
+      "evidence": "implementation-task-list.md で「NFR-EN-12|NFR-EN-07|NFR-LG-05」は0件（再計数）。README 124行（waitress ZPL 2.1、whitenoise MIT）。",
+      "recommended_route": "ARCHITECTURE",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。implementation-task-list.md の NFR-EN-12・NFR-EN-07・NFR-LG-05 の行は0件（再計数）。ADDR-017・README（依存の版固定とライセンス）・requirements.txt のコメントで補われ、静的品質の結合試験も PASS。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "implementation-task-list.md の NFR-EN-12・NFR-EN-07・NFR-LG-05 の行は0件（再計数）。ADDR-017・README（依存の版固定とライセンス）・requirements.txt のコメントで補われ、静的品質の結合試験も PASS。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-IMPL-009",
+      "classification": "REQUIREMENT_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/ui_report_requirements.md",
+      "affected_artifacts": [
+        "docs/requirements/ui_report_requirements.md:809",
+        "docs/requirements/functional_requirements.md:1587",
+        "app/orders/services.py（pay の mock_instruction 既定 approve）"
+      ],
+      "requirement_reference": [
+        "FR-031"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "継続（未解決・非ブロッキング）。要件の文書間の記述の差である。実装は FR-031 と ADDR-008 のとおり、省略時を approve とし、画面の既定も承認としている。",
+      "evidence": "orders/services.py の pay：instruction or MockInstruction.APPROVE。views_orders.py 41行の selected=approve。",
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。SCR-008-IN01（必須・初期値「承認」）と FR-031 入力（任意・省略時は承認、画面既定は承認）の差は現行でも残る。画面は常に選択値を送り、API の省略時は approve で、どちらの読み方でも観測される振る舞いは同じ。LOW 維持（Route は REQUIREMENTS）。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "SCR-008-IN01（必須・初期値「承認」）と FR-031 入力（任意・省略時は承認、画面既定は承認）の差は現行でも残る。画面は常に選択値を送り、API の省略時は approve で、どちらの読み方でも観測される振る舞いは同じ。LOW 維持（Route は REQUIREMENTS）。"
+      }
+    },
+    {
+      "issue_id": "QR-REQ-001",
+      "classification": "MISSING_BEHAVIOR_COVERAGE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/functional_requirements.md",
+      "affected_artifacts": [
+        "functional_requirements.md E-031-07",
+        "external_interface_requirements.md IF-01-EXC-03",
+        "app/payments/gateway.py:159-160"
+      ],
+      "requirement_reference": [
+        "FR-031",
+        "IF-01-EXC-03"
+      ],
+      "related_adr": [
+        "ADDR-004",
+        "ADDR-005"
+      ],
+      "description": "継続（未解決・非ブロッキング）。要件の記載の不足である。接続不可は、ADDR-005 で即時に連携エラーとすることが決まっている。実装の PaymentConnectionError も、即時に連携エラー（error）とする。",
+      "evidence": "gateway.py 159-160行（PaymentConnectionError は即時に連携エラー）。",
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。E-031-07 の発生条件は「10秒以内に受信しない・応答不正」だけで接続不可を列挙しないが、IF-01-EXC-03（外部IF要件）・ADDR-005 が即時の連携エラーと定め、gateway.py の PaymentConnectionError も連携エラー（決済記録＝連携エラー、注文受付のまま）とし、単体（test_gateway.py）・結合（test_order_flow_integration.py）で検証されている。要件間の補完で解釈は一意のため LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "E-031-07 の発生条件は「10秒以内に受信しない・応答不正」だけで接続不可を列挙しないが、IF-01-EXC-03（外部IF要件）・ADDR-005 が即時の連携エラーと定め、gateway.py の PaymentConnectionError も連携エラー（決済記録＝連携エラー、注文受付のまま）とし、単体（test_gateway.py）・結合（test_order_flow_integration.py）で検証されている。要件間の補完で解釈は一意のため LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-REQ-002",
+      "classification": "REQUIREMENT_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/use-case-user-story-index.md",
+      "affected_artifacts": [
+        "use-case-user-story-index.md US-016",
+        "business_requirements.md EFF-06"
+      ],
+      "requirement_reference": [
+        "US-016",
+        "EFF-06"
+      ],
+      "related_adr": [],
+      "description": "継続（未解決・非ブロッキング）。要件の文書間の記述の差である。振る舞い・AC・実装への影響はない。",
+      "evidence": "docs/requirements は前回から変更されていない。",
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。US-016 の効果（1注文あたり8分→1分以下）と EFF-06（出荷・配達完了登録を除く受注事務）の記述差は現行でも残る。業務効果の記述だけで FR-043・FR-044 の振る舞い・AC・試験に影響しないため LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "US-016 の効果（1注文あたり8分→1分以下）と EFF-06（出荷・配達完了登録を除く受注事務）の記述差は現行でも残る。業務効果の記述だけで FR-043・FR-044 の振る舞い・AC・試験に影響しないため LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-UT-001",
+      "classification": "UNIT_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "reports/unit-test/unit-test-plan.json",
+      "affected_artifacts": [
+        "reports/unit-test/unit-test-plan.json（UT-EXC-002 の execution_scope.reason）",
+        "reports/unit-test/unit-test-evidence.json（requirement_coverage の NFR-PF-07 の reason）"
+      ],
+      "requirement_reference": [
+        "NFR-PF-07",
+        "FR-030",
+        "FR-031",
+        "FR-034",
+        "FR-043",
+        "FR-044",
+        "FR-045",
+        "AC-UC-006-019",
+        "AC-UC-007-013",
+        "AC-UC-009-007",
+        "AC-UC-011-020",
+        "AC-UC-012-009",
+        "AC-UC-012-010"
+      ],
+      "related_adr": [
+        "ADDR-003"
+      ],
+      "description": "除外の理由・未実施の理由の記載が実態と合っていない（判定・除外区分そのものは妥当）。UT-EXC-002（NFR-PF-07、LOAD）の reason は『同時更新の整合の機能確認は FR-030 の単体・結合ケースで実施』としている。しかし単体テストには、注文確定・支払・キャンセル・出荷登録の同時実行（ADDR-003 の行ロック。AC-UC-006-019 等）を確認するケースがない。同時実行のケースは、会員登録の後着（UT-ACC-040、Stub で再現）と初期データ一括投入の勧告ロック（UT-CMN-014〜016）だけである。また requirement_coverage の NFR-PF-07 の reason は、全 NFR 共通の定型文（『画面操作・ブラウザ互換・ENV-01 の運用テスト・脆弱性診断等』）で、NFR-PF-07 の FUNCTIONAL 観点（10並列の同時送信の整合）を結合試験へ回す理由になっていない。Unit Skill の Step 6 により、トランザクションをまたぐ同時実行を結合試験で確認すること自体は許容される。このため材料的な欠落とはしない。",
+      "evidence": "unit-test-plan.json で concurr・同時・lock・並行 を含むケースは UT-ACC-013・UT-ACC-040・UT-CMN-013〜016 と除外の UT-EXC-002・003 だけ。app/orders・app/cart の tests/unit には threading を使う同時実行の試験がない（orders/tests/unit/test_services.py の threading は決済のタイムアウト用）。test-execution-scope.json では NFR-PF-07 の categories が ENDURANCE・FUNCTIONAL・LOAD。experiment-execution-scope.md の『負荷試験に含まれる同時更新の整合性は短い機能検証として実施し、性能値の実測とはケースを分ける』。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "handoff_to_integration": "Integration Test では、NFR-PF-07 の FUNCTIONAL 観点（execution_scope.category=FUNCTIONAL）のケースと、ADDR-003 が参照する AC-UC-006-019・AC-UC-007-013・AC-UC-009-007・AC-UC-011-020・AC-UC-012-009・AC-UC-012-010 の同時実行を、短い機能検証として必ず実施対象にすること（実測の LOAD・ENDURANCE とはケースを分ける）。",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。",
+      "resolution": "Unit Test は固定済みの除外区分（execution-scope-lock.json）の reason を変更せず（途中の除外変更の禁止に従う）、unit-test-evidence.json の requirement_coverage の NFR-PF-07 の理由を『単体テストには注文確定・支払・キャンセル・出荷登録の同時実行のケースはない。FUNCTIONAL 観点は結合試験 IT-037（orders/tests/integration/test_concurrency_integration.py）で短い機能検証として実施。負荷・耐久の実測は UT-EXC-002・003（EXCLUDED）』へ正確化し、round3.review_followups に経緯を記録した。IT-037 は integration-test-plan.json に FUNCTIONAL（basis NFR-PF-07）で実在する。計画・項目表の UT-EXC-002 の reason の記載は固定のため残るが、Evidence 側の正しい記載で実態の誤認は解消された"
+    },
+    {
+      "issue_id": "QR-UT-002",
+      "classification": "UNIT_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/accounts/tests/unit/test_services.py",
+      "affected_artifacts": [
+        "app/accounts/tests/unit/test_services.py（test_password_length_boundaries・test_password_requires_letter_and_digit・test_email_format_and_length_boundaries）",
+        "app/orders/tests/unit/test_services.py（test_orders_of_others_are_not_found）",
+        "app/operations/tests/unit/test_services.py（完了・重複の文言）",
+        "app/web/tests/unit/test_admin_screens.py・test_catalog_screens.py（『メールアドレスは254文字以内で指定してください。』『規格を選択してください。』等）",
+        "round 3 GAP_FILL：app/common/tests/unit/test_unusable_characters.py・app/catalog/tests/unit/test_unusable_search_inputs.py・app/cart/tests/unit/test_coupon_code_unusable.py・app/orders/tests/unit/test_order_inputs_and_coupon_detail.py・app/operations/tests/unit/test_definition_file_characters.py・app/web/tests/unit/test_screen_unusable_inputs.py（UNUSABLE_REASON『使用できない文字（NUL 文字または不正な文字コード）が含まれています。』の完全一致）"
+      ],
+      "requirement_reference": [
+        "FR-001",
+        "E-001-01",
+        "FR-033",
+        "FR-034",
+        "FR-060",
+        "NFR-US-04"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "要件が意味（『条件を満たさない全項目の項目名と理由』『〜の旨』）だけを定め、文言を定めていない通知について、実装が選んだ文言を完全一致で期待値にしているテストがある。単体テストのメッセージ文字列72件のうち、要件・ADDR・設計に同じ文言がないものが約40件あり、その一部（例：『パスワードには数字を1文字以上含めてください。』『メールアドレスは254文字以内で入力してください。』『指定した注文が見つかりません。』『初期データ一括投入が完了しました。』『規格を選択してください。』）は、要件にもUI要件にも該当する文言がない。このため、文言の部分は Production Code から取った期待値になっている。判定する理由の種類（文字数・数字なし等）は要件から導かれていて、誤った振る舞いを正しいと判定する害はない。ただし文言だけの変更でも失敗する、実装への依存が大きい期待値である。画面の文言のうち SCR-xxx・UC で定めたもの（『この注文はキャンセルできません（現在の状態：…）。』『返金は当社が5営業日以内に行います。』『全n件（a〜b件目を表示）』等）は要件由来で、問題ない。",
+      "evidence": "functional_requirements.md 240行 E-001-01『条件を満たさない全項目の項目名と理由』。docs/requirements・docs/addr・docs/architecture を検索し、『数字を1文字以上』『254文字以内で』『指定した注文が見つかりません』『初期データ一括投入が完了』『規格を選択してください』は該当なし。ui_report_requirements.md 424行（SCR-003-V02）・953行（SCR-010-V14）・263行（SCR-001-V04）は該当あり。 round 3：docs/requirements・docs/addr・docs/architecture に『使用できない文字』の記載なし（grep 0件）。追加テストは文言の出典を『SR-IMPL-006 の修正仕様（SDLC Orchestrator の指示）』と明記している。unit-test-evidence.json round3.review_followups の QR-UT-002 は JUDGED_NO_CHANGE。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": false,
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。要件が文言を定めない通知を、実装の文言の完全一致で期待値にしている単体テストは残る。判定する理由の種類は要件由来で、誤った振る舞いを正とする害はないが、文言だけの変更で失敗する実装依存の期待値である。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "要件が文言を定めない通知を、実装の文言の完全一致で期待値にしている単体テストは残る。判定する理由の種類は要件由来で、誤った振る舞いを正とする害はないが、文言だけの変更で失敗する実装依存の期待値である。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-UT-003",
+      "classification": "MISSING_BEHAVIOR_COVERAGE",
+      "severity": "LOW",
+      "source_artifact": "app/orders/tests/unit/test_api.py",
+      "affected_artifacts": [
+        "app/orders/api.py:35-38（_coupon_payload）",
+        "app/orders/tests/unit/test_api.py",
+        "reports/unit-test/coverage.json（orders/api.py の行38・分岐 36→38 が未実行）"
+      ],
+      "requirement_reference": [
+        "FR-033",
+        "FR-030",
+        "FR-031",
+        "FR-034",
+        "FR-042"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "クーポンを適用した注文の Web API 応答（注文詳細内容の ⑦クーポン：クーポンコード・割引方式・割引値。FR-030・FR-031・FR-034 の応答も同じ内容）を確認する単体テストがない。サービス層の test_place_order_with_coupon_copies_coupon_terms は注文の DB の値を確認しているが、API の項目名・値の受け渡し（ADDR-008）は、クーポンなしの注文（body['coupon'] is None）でしか確認されていない。カバレッジ上も orders/api.py の行38が未実行である。項目の写し間違い（例：割引方式と割引値の取り違え）を単体テストでは検出できない。結合試験で確認されれば足りる範囲のため、LOW とする。",
+      "evidence": "coverage.json：app/orders/api.py missing_lines [38]、missing_branches [[36, 38]]。orders/tests/unit/test_api.py 52行 `body['coupon'] is None` が唯一の coupon の確認。functional_requirements.md 1794行 注文詳細内容 ⑦。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "handoff_to_integration": "Integration Test でクーポン適用の注文の注文詳細（API・SCR-010・SCR-103）の ⑦クーポン の値を確認すること。",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。",
+      "resolution": "UT-ORD-061（app/orders/tests/unit/test_order_inputs_and_coupon_detail.py::test_order_detail_api_returns_coupon_terms_at_order_time、定額・定率）で、注文確定の応答・GET /api/orders/{id}・GET /api/admin/orders/{id} の coupon（code・discount_type・discount_value）と discount_amount を確認し、注文確定後にクーポンの割引方式・割引値を変えても注文確定時点の値を返すことを確認。coverage.json で app/orders/api.py は未実行行・未実行分岐なし"
+    },
+    {
+      "issue_id": "QR-IMPL-014",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/web/static/web/css/site.css",
+      "affected_artifacts": [
+        "app/web/static/web/css/site.css:3（body）",
+        "全画面のテンプレート（共通の site.css を使用）"
+      ],
+      "requirement_reference": [
+        "NFR-US-02",
+        "UI-03",
+        "NCN-10",
+        "SCN-01"
+      ],
+      "related_adr": [
+        "ADDR-017（web/static の CSS を WhiteNoise で同一プロセスから配信。外部CSSなし）"
+      ],
+      "description": "解決済み（IT-DEF-01）。body に min-width:1280px を置いていたため、表示領域1280×720で縦スクロールバーが表示される画面（14画面中7画面）では内側の表示幅1265pxを文書幅1280pxが超え、横スクロールバーが出ていた（NFR-US-02・UI-03 に不適合）。要件の「画面幅1280px」は表示領域（スクロールバーを含む）であり、文書の最小幅として実装したことが要件の読み替えだった。修正で min-width を削除し、文書幅が表示領域に追従するようになった。1280px未満の表示は要件の対象外で、要件にない振る舞いの追加ではない。",
+      "evidence": "変更前：IT-077 の JUnit（round 1〜3）で7画面とも (path, 1280, 1265)。reports/integration-test/round-1/failure-analysis.json の IT-DEF-01。変更後：site.css に body の min-width なし（3行目 body { font-family: sans-serif; margin: 0; color: #222; }）。CSS・テンプレートの固定幅は .category-list の 240px だけ。1280×720 で14画面とも横スクロール0は Implementation の申告で、結合試験 IT-077 で再確認予定。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（要件・設計は表示領域基準で明確。CSS の実装で縦スクロールバーの幅を考慮しなかった）",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-015",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "HIGH",
+      "source_artifact": "app/requirements.txt",
+      "affected_artifacts": [
+        "app/requirements.txt:3（djangorestframework）",
+        "README.md:11（版表記）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-11",
+        "VUL-09",
+        "NFR-EN-10",
+        "NFR-OM-14"
+      ],
+      "related_adr": [
+        "ADDR-017",
+        "ADDR-008"
+      ],
+      "description": "解決済み（IT-DEF-02）。djangorestframework==3.16.1 に CVSS 7.0以上の既知脆弱性3件（GHSA-33wh-fxxf-88vv 7.5、GHSA-3547-9m27-7rxg 7.5、GHSA-xw6w-gcfp-cf8m 7.4。3.18.2 で修正）があり、NFR-SC-11（CVSS 7.0以上0件）に不適合だった。ADDR-017 4章の規則どおり同じ製品の修正版 3.18.3 へ版固定で更新し、README の版表記も更新した。製品の変更ではないため ADDR へ戻す必要はない。DRF の利用は安定した公開 API に限られ、ADDR-008 の方針（JSON のみ・ブラウザ表示 API なし・共通の例外ハンドラー・OPTIONS も405）を実現する設定は変更されていない。",
+      "evidence": "変更前：reports/integration-test/dependency-audit.json の blocking 3件（3.16.1）。変更後：requirements.txt djangorestframework==3.18.3。イメージ内の版 3.18.3（docker compose run --rm --no-deps app）。manage.py check・check --deploy（本番安全側の値で W021 のみ）・makemigrations --check が exit 0。CVSS 7.0以上0件は Implementation の申告で、結合試験 IT-112 で再確認予定。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（ADDR-017 は照合と修正版への更新を定めており、依存の版の選定時に照合が反映されていなかった）",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-016",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/api.py",
+      "affected_artifacts": [
+        "app/common/api.py:33-41（_REQUEST_LIMIT_FIELDS と注記）",
+        "app/common/api.py:92-94（上限超過の分岐。LOG-02 の前）",
+        "app/requirements.txt（djangorestframework 3.18.3。_parse が request.body を経由）",
+        "JSON 本文を受ける Web API（auth.register・auth.login・cart 3・orders 3）、クエリを受ける Web API（catalog.products・orders.list・admin.skus・admin.orders.list）"
+      ],
+      "requirement_reference": [
+        "ERR-01",
+        "CMN-13",
+        "CMN-14",
+        "CMN-34",
+        "LOG-02",
+        "MON-04",
+        "NFR-SC-10"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010",
+        "ADDR-017"
+      ],
+      "description": "解決済み。SR-IMPL-005 と同じ事象。DRF 3.18.3 で DATA_UPLOAD_MAX_MEMORY_SIZE を超える JSON 本文が RequestDataTooBig となり、利用者起因の要求が 500 INTERNAL_ERROR・LOG-02（system_error）として扱われていた（ERR-01・ADDR-008・LOG-02 の契機と不一致）。前回の IMPLEMENTATION レビュー（QR-IMPL-015）で見逃した。修正で上限超過の3例外は 400 VALIDATION_ERROR（本文は field=body、クエリの項目数は field=query、日本語の reason）となり、LOG-02 は出ない。上限は維持され、①認証→②権限→③入力形式の順序は変わらない。",
+      "evidence": "イメージ内の DRF 3.18.3 Request._parse：JSONParser のとき io.BytesIO(self.body)。Django test client（DB 接続なし）：POST /api/auth/login・/api/auth/register（3MiB）→ 400 VALIDATION_ERROR・field=body・LOG-02 0件・LOG-01 終了 error_code=VALIDATION_ERROR。GET /api/products（1100項目）→ 400・field=query・LOG-02 0件。認証なしの POST /api/cart/items・/api/orders（3MiB）、GET /api/orders・/api/admin/skus・/api/admin/orders（1100項目）→ 401。応答に Traceback・例外の型名・ライブラリ名なし。静的確認：認証を要するビューは require_user の後に json_body・query_params を読む。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（ADDR-008 は全エラーを受領指定の形式へ変換することを定めており、依存の更新時に例外ハンドラーの対象が不足した）",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-ADDR-014",
+      "classification": "ADDR_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/addr/ADDR-008.md",
+      "affected_artifacts": [
+        "app/common/api.py:30（QUERY_FIELD = \"query\"）",
+        "app/common/api.py:40（TooManyFieldsSent → field=query）"
+      ],
+      "requirement_reference": [
+        "ERR-01",
+        "CMN-16"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "ADDR-008 4章は VALIDATION_ERROR の details の field を要求項目名（5章）とし、本文全体の誤りだけ field=body を定めるが、クエリ全体の誤り（クエリの項目数の上限超過）に用いる field 名の定めがない。実装は仮定として field=query を採用した。ERR-01（どの項目のエラーかが分かること）と field=body との対称性から妥当で、5章の項目名と衝突せず、ブロッキングではない。ただし Web API 利用者が依存し得る応答値を ADDR が定めず実装が補った状態のため、ADDR-008 4章の body の規定に並べて、要求読込みの上限超過（本文：body、クエリ：query）を記録することが望ましい。",
+      "evidence": "docs/addr/ADDR-008.md:59（field は body）・:62（field は要求項目名）。docs/addr・docs/architecture・inputs に query という field 名・DATA_UPLOAD・RequestDataTooBig の記載なし（grep 0件）。",
+      "recommended_route": "ADDR",
+      "resolved": false,
+      "root_cause": "ADDR（エラー応答の field 名の規定がクエリ全体の誤りを網羅していない）",
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。ADDR-008 4章に要求読込みの上限超過（クエリ）の field 名の規定がなく、実装（common/api.py の QUERY_FIELD=\"query\"）が補っている状態は不変。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "ADDR-008 4章に要求読込みの上限超過（クエリ）の field 名の規定がなく、実装（common/api.py の QUERY_FIELD=\"query\"）が補っている状態は不変。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-IMPL-017",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "MEDIUM",
+      "source_artifact": "app/accounts/services.py",
+      "affected_artifacts": [
+        "app/accounts/services.py（login：email_unusable・password_unusable の分岐、_TIMING_DUMMY_PASSWORD）",
+        "app/common/values.py（text・raw_text の UNUSABLE。不変）",
+        "app/accounts/api.py:49（POST /api/auth/login。不変）",
+        "app/web/views_account.py:69-77（SCR-004：InvalidCredentials で E-002-02 の文言。不変）"
+      ],
+      "requirement_reference": [
+        "FR-002 6.2.3（パスワード：未入力（0文字）の場合のみ入力エラーとする）",
+        "FR-002 手順2〜6（未入力だけを E-002-01、該当なし・不一致は監査ログにログイン失敗を記録して E-002-02）",
+        "E-002-01・E-002-02",
+        "BR-UC-002-002（ログイン時の入力エラーは未入力に限り、メールアドレスの形式・文字数は検証せず該当する利用者がない場合として扱う）",
+        "BR-UC-002-012（ログイン失敗の監査ログ）",
+        "AC-UC-002-005（形式不正のメールアドレスでも認証失敗と同一の通知。項目ごとの入力不備は通知されない）",
+        "AC-UC-002-007",
+        "NFR-SC-04（攻撃文字列は入力エラーまたは通常の処理、DB の操作のエラー0件）"
+      ],
+      "related_adr": [
+        "ADDR-008（str 項目に JSON 文字列以外は VALIDATION_ERROR。使用できない文字の定めはない）",
+        "ADDR-001",
+        "ADDR-010"
+      ],
+      "description": "解決済み。前回は SR-IMPL-006 の修正の仮定によりログインで使用できない文字（NUL・U+D800〜DFFF）を含むメールアドレス・パスワードが 400 VALIDATION_ERROR（項目別の理由）となり、監査ログにログイン失敗が記録されず、FR-002 6.2.3・BR-UC-002-002・E-002-02・AC-UC-002-005 に反していた。修正後の login は、入力エラーを未入力（メールアドレスは前後空白除去後0文字、パスワードは0文字）と JSON 文字列以外（ADDR-008 の型の規則）に限り、使用できない文字の値は入力エラーにしない。メールアドレスが使用できない文字を含む場合は DB を照合せずに利用者なし（手順4）、パスワードが含む場合は check_password・ハッシュ化に渡さず不一致（手順6、対象の利用者を記録）として、既存の E-002-02 の経路（401 INVALID_CREDENTIALS、画面は『メールアドレスまたはパスワードが正しくありません。』、監査ログに login_failure 1件）に合流する。応答時間は固定のダミー値のハッシュ化でそろえる。NFR-SC-04 の『通常の処理』として DB エラー0件も維持される。",
+      "evidence": "動的確認（一時 DB、Django test client・APIClient）：upstream_gates.independent_checks『動的確認（login、一時 DB）』のとおり。使用できない文字の6通り（email 2・password 2・両方・未登録＋password）すべて 401 INVALID_CREDENTIALS・details なし・login_failure 1件（利用者特定時だけ user_id）・check_password 0回・使用できない文字の値のハッシュ化0回・LOG-02 0件。未入力との組合せは未入力の項目だけの 400、JSON 文字列以外は 400『文字列で指定してください。』、正常・誤パスワード・'not-an-email' は従来どおり。画面 POST /login も E-002-02 の表示と監査ログ1件。静的確認：app/accounts/services.py login（email_unusable・password_unusable の分岐、_TIMING_DUMMY_PASSWORD）。docs/requirements/functional_requirements.md FR-002 6.2.3・6.2.4 手順2〜6・6.2.6・6.2.7。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（要件は FR-002・BR-UC-002-002・AC-UC-002-005 でログインの入力エラーの範囲を明示しており、SR-IMPL-006 の修正で全文字列共通の判定をログインにも適用した際に機能固有の判定規則を考慮しなかった）",
+      "fix_direction": "login では values.text／raw_text の UNUSABLE を入力エラーにせず（未入力・JSON 文字列以外の判定は従来どおり）、メールアドレスが UNUSABLE なら DB を照合せずに利用者なし、パスワードが UNUSABLE なら check_password・set_password を呼ばずに不一致として、既存の E-002-02 の経路（監査ログにログイン失敗1件、INVALID_CREDENTIALS）へ合流させる。期待値は FR-002・AC-UC-002-005・AC-UC-002-007 から導き、単体・結合のケースで 401 INVALID_CREDENTIALS・監査ログ1件・LOG-02 0件・DB エラーなしを確認する",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-018",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/operations/services.py",
+      "affected_artifacts": [
+        "app/common/jsonlog.py（_SURROGATES・_escape_surrogates、JsonLinesFormatter.format）",
+        "app/operations/services.py（_RowReader の未定義の項目名。不変）"
+      ],
+      "requirement_reference": [
+        "FR-060 E-060-04・通知（失敗時）",
+        "LOG-05（ジョブログ）",
+        "NFR-OM-11",
+        "NFR-SC-04"
+      ],
+      "related_adr": [
+        "ADDR-010",
+        "ADDR-011"
+      ],
+      "description": "解決済み。前回は初期データの定義ファイルで未定義の項目名（JSON のキー）に孤立サロゲートを含むと、LOG-05 の出力時に UTF-8 へ変換できず logging の内部エラーとなって LOG-05 の1行が出力されなかった。修正で JsonLinesFormatter が整形後の1行の孤立サロゲートだけを \\uXXXX のエスケープにするため、LOG-05 を含む全ログ種別で1行が出力可能になった（fix_direction の『違反の項目名を出力可能な表現にする』に当たる）。ensure_ascii=False（日本語等は UTF-8 のまま）と許可項目だけの方針（ADDR-010）は維持され、値は出さない。",
+      "evidence": "動的確認（一時コンテナ）：jsonlog.job の violations の field='x\\ud800y\\\\\\udfff' で LOG-05 の1行が UTF-8 で符号化でき、json.loads で元の項目名に復元。'--- Logging error ---' なし。NUL は従来どおり \\u0000。非 ASCII（é・U+1F600・日本語）は変換されない。静的確認：app/common/jsonlog.py _SURROGATES・_escape_surrogates・JsonLinesFormatter.format の戻り値。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "fix_direction": "使用できない文字を含む項目名は値と同様に扱う（例：項目名に使用できない文字がある行を記載形式の誤り E-060-03 とする、または違反の項目名を出力可能な表現にする）。ログの禁止項目（値）を出さない方針は維持する",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-IMPL-019",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/values.py; app/common/parsers.py",
+      "affected_artifacts": [
+        "app/common/values.py:20-26,40-86（_UNUSABLE_CHARACTERS・UNUSABLE・invalid_reason・text・raw_text）",
+        "app/common/parsers.py（JsonBodyParser）",
+        "app/config/settings.py:191（DEFAULT_PARSER_CLASSES）",
+        "app/accounts/services.py・catalog/services.py・orders/services.py・cart/services.py（invalid_reason の利用）",
+        "app/accounts/middleware.py:33-42,79-85（is_session_key_format・process_request）",
+        "app/operations/services.py:136-142,189-191,240-241（RecursionError→E-060-03、使用できない文字→E-060-04）",
+        "app/web/views_catalog.py:66-75、app/web/screen.py:26-28"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-US-03",
+        "ERR-01",
+        "CMN-16",
+        "LOG-02",
+        "MON-04",
+        "MON-06",
+        "NFR-SC-10",
+        "FR-060 E-060-03・E-060-04"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010",
+        "ADDR-002",
+        "ADDR-011"
+      ],
+      "description": "解決済み（ログインの振る舞いは QR-IMPL-017 の解決で要件に適合）。SR-IMPL-006・SR-IMPL-007 と同じ事象。NUL・孤立サロゲートを含む文字列が検証を通過して PostgreSQL・psycopg で DataError・UnicodeEncodeError となり、また深い入れ子の JSON 本文が RecursionError となって、利用者起因の入力が 500 INTERNAL_ERROR＋LOG-02（system_error）になっていた（NFR-SC-04 の DB の操作のエラー0件、ADDR-008 の解析できない本文は VALIDATION_ERROR、LOG-02 の契機と不一致）。前回までの IMPLEMENTATION レビューで見逃した。修正で Web API・画面は 400 VALIDATION_ERROR（該当 field と日本語の理由、画面は入力エラー表示）、深い入れ子は field=body、初期データは E-060-04・E-060-03、形式外のセッション Cookie は DB を照合せず未ログインとなり、LOG-02 は出ない。①認証→②権限→③入力の順序は変わらない。",
+      "evidence": "動的確認（Django test client、DB 接続なし）：register の email・name・password・password_confirmation の使用できない文字 → 400・該当 field・LOG-02 0件。'[' 10万個・'{\"a\":' 5万個 → 400 field=body・LOG-02 0件・内部情報なし。未認証 POST /api/cart/items の深い入れ子 → 401。is_session_key_format・safe_return_path・_RowReader・read_document の確認結果は upstream_gates.independent_checks のとおり。静的確認：values.text・raw_text の全呼出し元で UNUSABLE は ORM の filter・create に渡らない。DB を要する経路（検索・注文確定・画面）は動的未確認で、後工程の試験・Security Review の再判定で確認されること。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（NFR-SC-04・ADDR-008 は全外部入力の検証と全エラーの受領指定の形式への変換を定めており、文字列の値域（DB に格納できない文字）と解析の再帰の上限の扱いが実装で不足した）",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-ADDR-015",
+      "classification": "ADDR_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/addr/ADDR-008.md; docs/addr/ADDR-002.md",
+      "affected_artifacts": [
+        "app/common/values.py:20-26（使用できない文字の範囲と理由の文言）",
+        "app/accounts/services.py（会員登録のパスワード・パスワード（確認）にも適用）",
+        "app/accounts/middleware.py:33-42（セッション Cookie の形式判定）",
+        "app/common/parsers.py（解析の再帰の上限を解析できない本文とする）",
+        "app/accounts/services.py（login：使用できない文字は E-002-02 に合流）",
+        "round 3 の単体テストが未記録の規則（理由の文言・Cookie の形式・上限超過の field=query）を SR-IMPL-005/006 の修正指示や Django の標準仕様から期待値にしている（QR-UT-002・QR-UT-004）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-US-03",
+        "ERR-01",
+        "FR-001 E-001-01",
+        "FR-060 E-060-04"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-002"
+      ],
+      "description": "継続（未解決・非ブロッキング）。ADDR-008 4章は str 項目に JSON 文字列以外が来た場合・解析できない JSON 本文を VALIDATION_ERROR と定めるが、JSON 文字列であっても使用できない文字（NUL・対になっていないサロゲート）を含む値の扱い（共通には入力形式の誤り、ログインは FR-002 に従い E-002-02）、API 利用者が依存し得る理由の文言、入れ子が深すぎる本文を解析できない本文に含めることを定めていない。ADDR-002 もセッション Cookie の形式外の値を照合せず未ログインとする扱いを定めていない。今回の修正で実装はログインを含め要件に適合したが、前回の QR-IMPL-017 のように機能ごとの判定規則との関係が実装者の仮定に委ねられた経緯があるため、ADDR-008 4章の型の規則に並べて『使用できない文字を含む str は VALIDATION_ERROR（ログインは FR-002 に従い E-002-02）』を記録することが望ましい。",
+      "evidence": "docs/addr/ADDR-008.md 4章（int・str の型の規則、解析できない JSON 本文は field=body）に NUL・サロゲート・再帰の定めなし。docs/addr・docs/architecture で 'NUL'・'サロゲート'・'U+0000' の記載なし（前回からの ADDR の SHA-256 は不変）。docs/requirements で NUL・制御文字・サロゲートの記載なし（grep 0件）。",
+      "recommended_route": "ADDR",
+      "resolved": false,
+      "root_cause": "ADDR（文字列の値域の共通規則と機能固有の入力規則の優先関係が ADDR-008 で定められていない）",
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。ADDR-008 4章に使用できない文字（NUL・サロゲート）・入れ子の深い本文の扱い、ADDR-002 にセッション Cookie の形式外の値の扱いの記載がない状態は不変（docs/addr は 13:31〜13:33 から変更なし）。実装・試験は要件と整合。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "ADDR-008 4章に使用できない文字（NUL・サロゲート）・入れ子の深い本文の扱い、ADDR-002 にセッション Cookie の形式外の値の扱いの記載がない状態は不変（docs/addr は 13:31〜13:33 から変更なし）。実装・試験は要件と整合。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-IMPL-020",
+      "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+      "severity": "LOW",
+      "source_artifact": "app/orders/services.py",
+      "affected_artifacts": [
+        "app/orders/services.py（admin_list_orders：date_to < date.max の場合だけ ordered_at__lt＝翌日 00:00:00 +09:00）",
+        "app/orders/api.py（GET /api/admin/orders。不変）",
+        "app/web/views_admin.py（SCR-102。不変）"
+      ],
+      "requirement_reference": [
+        "FR-041（注文日（開始）・（終了）：年月日の形式の実在する日付、終了日の翌日 00:00:00 より前）",
+        "LOG-02",
+        "MON-04",
+        "NFR-SC-04"
+      ],
+      "related_adr": [
+        "ADDR-008",
+        "ADDR-010"
+      ],
+      "description": "解決済み。SR-IMPL-008 と同じ事象。注文日（終了）に実在する日付 9999-12-31（date.max）を指定すると、翌日の計算（date_to + timedelta(days=1)）で OverflowError となり、管理者の正しい入力が 500 INTERNAL_ERROR＋LOG-02（system_error）になっていた（FR-041 の『実在する日付』を受け付ける期待値・LOG-02 の契機と不一致）。前回までの IMPLEMENTATION レビューで見逃した。修正で 9999-12-31 の場合は上限条件を付けず（表現できる注文日時はすべて翌日 00:00:00 より前のため FR-041 と同値）、200 の通常の検索になった。9999-12-30 以前の境界は従来どおりで、入力エラーにする方式（FR-041 に反する）は採っていない。到達には管理者の認証が必要なため LOW。",
+      "evidence": "動的確認（一時 DB）：upstream_gates.independent_checks『動的確認（admin_list_orders、一時 DB）』のとおり。API・画面とも ordered_to=9999-12-31 → 200・全件・LOG-02 0件、ordered_from=ordered_to=9999-12-31 → 0件、ordered_to=2026-12-16 は当日 23:59:59 の注文を含み 2026-12-15 は含まない、ordered_to=10000-01-01 → 400。reports/security-review/security-review-report.json SR-IMPL-008（変更前の 500・LOG-02 OverflowError の再現）。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "root_cause": "IMPLEMENTATION（FR-041 は終了日の範囲を明確に定めており、日付の上限の算術の考慮が実装で不足した）",
+      "cycle_note": "IMPLEMENTATION Scope 再レビュー（IT-DEF-03 修正後）でも解決済みのまま。今回の変更（.env.example・README.md・Git 管理外の .env）による後戻りはない。"
+    },
+    {
+      "issue_id": "QR-UT-004",
+      "classification": "UNIT_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/accounts/tests/unit/test_session_cookie_format.py",
+      "affected_artifacts": [
+        "app/accounts/tests/unit/test_session_cookie_format.py（モジュール docstring・UT-ACC-084〜087 の期待値の根拠の記載）",
+        "reports/unit-test/unit-test-plan.json（UT-ACC-084〜087 の related_adr=ADDR-002）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-SC-19",
+        "FR-002"
+      ],
+      "related_adr": [
+        "ADDR-002"
+      ],
+      "description": "期待値の根拠の記載が正本と合っていない（期待値そのものは妥当）。test_session_cookie_format.py は『ADDR-002（発行するセッションキーの形式（英小文字・数字32文字）でないセッション Cookie は DB を照合せず、Cookie がない場合と同じく未ログインとして扱う）』を期待値の根拠としているが、ADDR-002 にはセッションキーの形式・形式外の値を照合しない扱いの定めがない（QR-ADDR-015 で ADDR 未記録として既に指摘）。実際の根拠は、ADDR-002 が採用した Django 標準のセッション機構の鍵の仕様（英小文字・数字32文字）と SR-IMPL-006 の修正指示であり、他の round 3 のテストのように出典を正確に書くべきである。『形式外の Cookie は未ログイン』という振る舞い自体は NFR-SC-19・FR-002 と矛盾せず、境界（31/32/33文字、英大文字、全角、NUL、サロゲート）とDB照合0回の確認も修正の目的（NFR-SC-04）に沿うため、誤った振る舞いを正しいと判定する害はない",
+      "evidence": "docs/addr/ADDR-002.md を『32』『セッションキー』『形式』『英小文字』で検索：該当は Django 標準の認証・セッション（DB 保存、login() によるキー再生成）の記載だけで、鍵の形式・形式外の扱いの記載なし。test_session_cookie_format.py 3〜5行の docstring。test_request_limits.py・test_unusable_characters.py 等は『SR-IMPL-005/006 の修正仕様（SDLC Orchestrator の指示）による』と出典を明記している。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": false,
+      "root_cause": "UNIT_TEST（期待値の根拠の記載の誤り）。規則の ADDR への未記録自体は QR-ADDR-015（ADDR）",
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。test_session_cookie_format.py の docstring（3〜5行）は ADDR-002 にない規則（セッションキーの形式）を ADDR-002 由来と記載したまま。期待する振る舞い自体は NFR-SC-19・FR-002 と矛盾しない。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "test_session_cookie_format.py の docstring（3〜5行）は ADDR-002 にない規則（セッションキーの形式）を ADDR-002 由来と記載したまま。期待する振る舞い自体は NFR-SC-19・FR-002 と矛盾しない。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-IMPL-021",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/config/settings.py",
+      "affected_artifacts": [
+        "app/config/settings.py（モジュール docstring 5行目）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-07",
+        "非機能要件 8.1 節（秘密情報の定義）",
+        "NFR-OM-17"
+      ],
+      "related_adr": [
+        "ADDR-013"
+      ],
+      "description": "settings.py のモジュール docstring（5行目）は『秘密情報（DJANGO_SECRET_KEY・POSTGRES_PASSWORD）は既定値を持たず』と書き、秘密情報から DB の利用者名（POSTGRES_USER）を外している。要件 8.1 節は秘密情報を『アプリケーションの秘密鍵とデータベースへの接続に用いる利用者名・パスワード』と定めている。振る舞いは要件どおりである（140行 \"USER\": _required(\"POSTGRES_USER\") で既定値なし、未設定は起動時の設定エラー）。ただし、IT-DEF-03 の原因は『DB の利用者名は秘密情報ではない』という読み違い（旧 README の『DB名・ユーザーは記入例』）だった。今回、.env.example と README は直されたが、同じ読み違いの記述が Production Code の docstring に残っている。後続の AI・保守者が再び利用者名を記入例の値として扱うおそれがある。",
+      "evidence": "app/config/settings.py 5行目（docstring）と 138〜141行（NAME/USER/PASSWORD がすべて _required）。docs/requirements/non_functional_requirements.md 218行（秘密情報の定義）・236行（NFR-SC-07）。reports/integration-test/integration-test-report.md 89行（IT-DEF-03：旧 README L65『DB名・ユーザーは記入例』）。README.md 30行・71行（修正後は利用者名を秘密情報として扱う）。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false,
+      "root_cause": "IMPLEMENTATION（docstring の秘密情報の列挙が 8.1 節の定義と合っていない。ADDR-013 は秘密情報を列挙せず要件に委ねており、ADDR に原因はない）",
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。settings.py の docstring（4行目）は秘密情報を「DJANGO_SECRET_KEY・POSTGRES_PASSWORD」とし POSTGRES_USER を列挙しないまま。振る舞い（140行 _required(\"POSTGRES_USER\")）、.env.example、README は非機能要件 8.1 節どおり。LOW 維持。",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "settings.py の docstring（4行目）は秘密情報を「DJANGO_SECRET_KEY・POSTGRES_PASSWORD」とし POSTGRES_USER を列挙しないまま。振る舞い（140行 _required(\"POSTGRES_USER\")）、.env.example、README は非機能要件 8.1 節どおり。LOW 維持。"
+      }
+    },
+    {
+      "issue_id": "QR-IT-001",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "MEDIUM",
+      "source_artifact": "reports/integration-test/integration-test-plan.json",
+      "affected_artifacts": [
+        "reports/integration-test/integration-test-plan.json",
+        "reports/integration-test/round-1/pre-execution/integration-test-plan.json",
+        "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-start.json",
+        "reports/integration-test/runs/RUN-20261216T001912-3ab6e572/integration-test-items-completion-000002.json",
+        "reports/integration-test/execution-scope-lock.json",
+        "reports/integration-test/integration-test-evidence.json",
+        "reports/integration-test/scoped-execution.json",
+        "app/config/tests/integration/test_static_review_integration.py"
+      ],
+      "requirement_reference": [
+        "FR-004",
+        "FR-025",
+        "AC-UC-002-013",
+        "AC-UC-005-018",
+        "AC-UC-005-019"
+      ],
+      "related_adr": [
+        "ADDR-001",
+        "ADDR-008"
+      ],
+      "description": "round 6 時点で GAP_FILL の IT-GF-039・IT-GF-040 の定義（title・steps・expected_result・integration_point・execution_scope.reason）の日本語が「?」に置換されて読めず、開始版の項目表・execution-scope-lock.json・完了版・Evidence に固定されていた。読めない定義では期待値が要件・AC 由来であることを確認できない。",
+      "evidence": "integration-test-plan.json の known_definition_defects（IT-GF-039→IT-GF-050、IT-GF-040→IT-GF-051 の可読代替）。IT-GF-050：FR-004、AC-UC-002-013。IT-GF-051：FR-025・FR-026、AC-UC-005-018・019。round 6〜9 で PASS。開始版の sha256 9d9c6368… は不変。試験コードの U+FFFD は0件（round-9/mojibake-check.json）。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "root_cause": "GAP_FILL のケース定義を生成・書き出すときに、UTF-8 でない経路（コンソールのコードページ等）を通ったため、文字が失われた。また、書き出した後に読めるかどうかを確認していない。",
+      "cycle_note": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）で解消：開始時の項目・ID を削除・上書きせず、読める代替の GAP_FILL を追加した。FULL Scope で known_definition_defects と代替ケースの PASS を再確認。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "original_description": "GAP_FILL の IT-GF-039（FR-004、AC-UC-002-013）と IT-GF-040（FR-025、AC-UC-005-018・019）のケース定義で、日本語の文字が「?」に置き換わっており、元に戻せない。対象は title・steps・expected_result・integration_point の矢印、execution_scope.reason である。この状態は round 1 の前の計画（round-1/pre-execution）にすでにあった。そのまま開始版の項目表、execution-scope-lock.json の reason、完了版の項目表、Evidence の case_observations・case_results、scoped-execution.json に固定されている。このため、2件の期待結果が要件・ADDR から導かれているかを、計画と項目表からは確かめられない。項目表の「テスト項目概要」も読めない。Producer の報告と Validator（validate_integration_test.py は PASS）は、この欠損を検出していない。同じ原因と思われる文字化けが、試験コード test_static_review_integration.py の docstring 2か所（55行・464行）にもある（動作への影響はない）。なお、IT-GF-039 のテストコード（test_account_integration.py の register→me と logout→me）は、購入者・管理者の4項目を完全一致で確認している。このため AC-UC-002-013 の振る舞いは検証されている。IT-GF-040 は QR-IT-002 を参照。",
+      "original_evidence": "IT-GF-039・IT-GF-040 の title 等が「?」の連続（計画・項目表に固定）。",
+      "resolved_in_cycle": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）",
+      "text_reconstructed": true
+    },
+    {
+      "issue_id": "QR-IT-002",
+      "classification": "MISSING_BEHAVIOR_COVERAGE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/cart/tests/integration/test_cart_integration.py",
+      "affected_artifacts": [
+        "app/cart/tests/integration/test_cart_integration.py",
+        "reports/integration-test/integration-test-plan.json（IT-GF-040）",
+        "app/cart/tests/unit/test_services.py",
+        "app/cart/tests/unit/test_api.py"
+      ],
+      "requirement_reference": [
+        "FR-025",
+        "FR-026",
+        "AC-UC-005-018",
+        "AC-UC-005-019"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "IT-GF-051（test_cart_integration.py）の AC-UC-005-018 の期待値が UC-005 9.18 の Then（小計5,550円・割引額0円・割引後小計5,550円・送料0円・消費税額555円・合計6,105円）と一致せず、AC-UC-005-019 の確認も不足していた。",
+      "evidence": "UC-005.md 9.18・9.19 の Then。test_cart_integration.py（IT-GF-051）の期待値を要件の値（6,105円等）へ修正後、round 6〜9 で PASS。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "root_cause": "GAP_FILL で AC を補ったとき、新しい検証を書かず、既存のテスト関数を対応付けただけで、AC の Then 全体と照らし合わせていない。",
+      "cycle_note": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）で解消。FULL Scope で round 9 の Runner の IT-GF-051 PASS を再確認。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "original_description": "AC-UC-005-018（必須）の Then は次のとおり。クーポンを解除すると未適用になる。金額内訳が小計5,550円・割引額0円・割引後小計5,550円・送料0円・消費税額555円・合計6,105円に再計算される。明細と在庫は変わらない。FAIL 条件として「送料500円のまま示される」が明示されている。AC-UC-005-019（必須）の Then は次のとおり。クーポン未適用で解除してもエラーにならない。カートの内容と金額（800／0／800／500／130／1,430円）が変わらない。IT-GF-040 は、この2つの AC を補うための GAP_FILL である。しかし、対応するテスト test_coupon_apply_and_remove_follow_validity_minimum_and_single_coupon_rules（201〜203行）が確認しているのは、解除後の coupon is None、discount_amount == 0、2回目の解除の 200 だけである。送料と合計の再計算、明細・在庫が変わらないこと、未適用で解除したときに内容・金額が変わらないことは確認していない。AC の Given（POT-005-S×3、SPRING10）での解除も行っていない。単体テスト（test_services.py:386、test_api.py:75）も、coupon と割引額しか確認していない。このため、AC-UC-005-018 に明示された FAIL 条件（送料の再計算漏れ）と AC-UC-005-019 の『変化なし』は、どの試験でも検出できない。",
+      "original_evidence": "test_cart_integration.py:201-203：removed = client.delete('/api/cart/coupon')、assert removed.status_code == 200 and removed.json()['coupon'] is None and removed.json()['discount_amount'] == 0、assert client.delete('/api/cart/coupon').status_code == 200。同じファイル:255 の (5550, 0, 5550, 0, 555, 6105) は、有効期限切れで適用できなくなったクーポンの場合である。解除の場合ではない。UC-005.md 9.18・9.19 の Then と Pass/Fail Rule。",
+      "resolved_in_cycle": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）",
+      "text_reconstructed": true
+    },
+    {
+      "issue_id": "QR-IT-003",
+      "classification": "MISSING_BEHAVIOR_COVERAGE",
+      "severity": "MEDIUM",
+      "source_artifact": "app/common/tests/integration/dast_prepare.py",
+      "affected_artifacts": [
+        "app/common/tests/integration/dast_prepare.py",
+        "reports/integration-test/dast/openapi-buyer.json",
+        "reports/integration-test/dast/zap-api-buyer.json",
+        "reports/integration-test/integration-test-plan.json（IT-122・IT-GF-049）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-10",
+        "FR-003",
+        "FR-023"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "IT-122 の Web API の動的診断が ADDR-008 4章の全24操作に到達しておらず、状態を終わらせる操作（DELETE /api/cart/items/{cart_item_id}、POST /api/auth/logout）が未診断だった。",
+      "evidence": "IT-GF-054 を追加し、診断専用のログイン状態で2操作を診断。round-9/dast/dast-supplement-api-summary.json：addr_008_operations 24、全操作 ok、5xx 0、problems []。docs/addr/ADDR-008.md 4章。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "root_cause": "診断の定義を作るとき、ADDR-008 の一覧と照合していない。また、要件の範囲から除いた操作を逸脱として記録する手順がない。",
+      "cycle_note": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）で解消。FULL Scope で round 9 の IT-GF-054 PASS を再確認。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "original_description": "NFR-SC-29（必須）は、診断の対象を「全画面・全API」と定めている。IT-122 の期待結果も「全 Web API を動的診断」とし、dast_prepare.py の説明は「ADDR-008 の全エンドポイント」の定義を書き出すとしている。しかし、ZAP の API 診断に渡した OpenAPI 定義（openapi-buyer.json）には、ADDR-008 4章の DELETE /api/cart/items/{cart_item_id}（FR-023）と POST /api/auth/logout（FR-003）がない。ADDR-008 の24操作のうち、診断したのは22操作である。ログアウトは、診断中にログイン状態を失わないよう除外した（globalexcludeurl）。この理由は試験コードのコメントにしか書かれておらず、計画・Report には要件からの逸脱として記録されていない。別のログイン状態を使って診断するなどの代わりの方法もとっていない。DELETE /api/cart/items/{cart_item_id} を除いた理由は、どこにも記載がない。IT-GF-049（5xx 0件）も同じ診断結果を入力にしているため、この2操作は確認できていない。脆弱性そのものの評価は Security Review Agent の担当である。本指摘は、要件が定める試験の範囲が満たされていないことを扱う。",
+      "original_evidence": "openapi-buyer.json の paths：/api/cart/items/{cart_item_id} は ['patch'] だけで、/api/auth/logout はない。docs/addr/ADDR-008.md:46・48 に POST /api/auth/logout・DELETE /api/cart/items/{cart_item_id} が記載されている。dast_prepare.py:73-76 は logout を除外している（理由は5行目のコメントだけ）。dast_prepare.py:107-108 の buyer の定義には patch しかない。",
+      "resolved_in_cycle": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）",
+      "text_reconstructed": true
+    },
+    {
+      "issue_id": "QR-IT-004",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "reports/integration-test/integration-test-evidence.json",
+      "affected_artifacts": [
+        "reports/integration-test/integration-test-evidence.json（case_observations の IT-122）",
+        "app/common/tests/integration/dast_gate.py",
+        "app/common/tests/integration/dast_triage.json",
+        "reports/integration-test/integration-test-report.md"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-04"
+      ],
+      "related_adr": [],
+      "description": "IT-122 の case_observations の actual_result に、ZAP の High 1件を誤検知（DAST-FP-01）として除外した判断の記録が不足していた（NFR-SC-29 の「重大度 高以上0件」の判定根拠の説明不足）。",
+      "evidence": "integration-test-evidence.json の case_observations（IT-122）、round-9/dast/dast-summary.json の triage_verifications（DAST-FP-01 matched・verified）、high_or_above_unaddressed []。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "root_cause": "Evidence の実際の結果を、ひな形の文で一括して作成した。",
+      "cycle_note": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）で解消。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "original_description": "IT-122（INITIAL、変更不可）の期待結果は「riskcode 3（High）以上の指摘0件」である。これに対し、判定（dast_gate.py）は「未対処の High 以上0件」で、誤検知の記録に一致し、かつ毎回の検証に合格した指摘を対処済みとして扱う。NFR-SC-29 の指標は「未対処の指摘件数」なので、判定は要件に沿っている。要件に対して閾値を緩めてはいない（riskcode の閾値も変わらない）。ただし、INITIAL の期待結果の文言よりは緩い判定になっている。一方、Evidence の case_observations の IT-122 の actual_result は、ひな形の「JUnit：全テスト関数が PASS（期待結果を assert で確認）」のままである。round 5 の実際の結果（High 1件＝DAST-FP-01 を8件の検証要求で確かめて対処済みとした）は書かれていない。また、DAST-FP-02 の検証手順（verify_api_pair）は、記録の残る round では一度も実行されていない。round 5 では指摘が再現しなかった。動作の確認は、round 4 の結果に対する開発時の適用だけである。判定の設計（pluginid・path・param・method の一致、毎回の検証、検証に失敗した指摘・記録のない指摘は未対処、結果が欠けた・接続先が未指定のときは失敗）と、dast_server_error_gate.py の修正（4xx の Client Error を数えず、5xx 0件の閾値と鮮度の確認は維持）は妥当である。誤検知を受け入れるかどうかは、Security Review Agent が判断する。",
+      "original_evidence": "integration-test-plan.json IT-122 expected_result。dast_gate.py の main（int(riskcode) < 3 だけを対象外にする。entry and base で verify）。round-5/dast/dast-summary.json：unaddressed 0、addressed 1（DAST-FP-01、8件とも status 200・ok）。round-4/dast/dast-summary.json：unaddressed に SQL Injection が1件。integration-test-report.md の制約に「DAST-FP-02 の検証手順は round 4 の結果への開発時の適用でだけ動作を確認」とある。",
+      "resolved_in_cycle": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）",
+      "text_reconstructed": true
+    },
+    {
+      "issue_id": "QR-IT-005",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/orders/tests/integration/test_concurrency_integration.py",
+      "affected_artifacts": [
+        "app/orders/tests/integration/test_concurrency_integration.py",
+        "reports/integration-test/integration-test-plan.json（IT-037）",
+        "docs/requirements/non_functional_requirements.md",
+        "docs/requirements/use-cases/UC-006.md"
+      ],
+      "requirement_reference": [
+        "NFR-PF-07",
+        "AC-UC-006-020",
+        "FR-030"
+      ],
+      "related_adr": [
+        "ADDR-003"
+      ],
+      "description": "IT-GF-052（NFR-PF-07、VDC-05：在庫数量5の在庫単位を購入者10人が同時に注文確定）の期待値の記述が、要件の条件（各回 成功5件・在庫不足5件、在庫数量0以上）と完全には対応していなかった。",
+      "evidence": "non_functional_requirements.md の NFR-PF-07・VDC-05。test_concurrency_integration.py（IT-GF-052）、round 6〜9 で PASS。負荷・耐久としての実測は IT-EX 系で EXCLUDED。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "root_cause": "NFR の FUNCTIONAL 観点のケースを AC から作り、NFR の測定条件（VDC-05）と照らし合わせていない。",
+      "cycle_note": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）で解消。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "original_description": "IT-037（NFR-PF-07 の FUNCTIONAL）は、AC-UC-006-020 のデータ（在庫数量3、成功3件・在庫不足7件）で実施した。NFR-PF-07 の測定条件・目標値である VDC-05（在庫数量5、成功5件・在庫不足5件、試行ごとに初期化指定の初期データ一括投入で初期化）では実施していない。non_functional_requirements.md の331行は、実施対象が必要とする VDC-05 のデータを省略しないことを求めている。不変条件（在庫0以上、引当合計≦初期の在庫数量、在庫不足の通知、10並列×10回、送信開始の差10ms以内、在庫不足の購入者のカートが残ること）は検証している。このため、振る舞いの欠落はない。なお、要件の文書間でも、同じ NFR に対して AC-UC-006-020（在庫3）と NFR-PF-07（VDC-05、在庫5）とで条件が異なる。どちらも不変条件は同じで、矛盾はしていない。",
+      "original_evidence": "test_concurrency_integration.py:66-86（_set_stock('TRV-009-NA', 3)、statuses.count(201) == 3 and statuses.count(409) == 7）。non_functional_requirements.md:133（NFR-PF-07 の目標値「成功件数が5件・在庫不足エラーが5件（VDC-05 の条件の場合）」）・:331・:339（VDC-05）。UC-006.md:1399-1426。",
+      "resolved_in_cycle": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）",
+      "text_reconstructed": true
+    },
+    {
+      "issue_id": "QR-IT-006",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "reports/integration-test/round-4/",
+      "affected_artifacts": [
+        "reports/integration-test/round-4/",
+        "reports/integration-test/integration-test-plan.json（post_start_gap_fill.definition_corrections）",
+        "reports/experiments/RUN-20261216T001912-3ab6e572/artifacts/"
+      ],
+      "requirement_reference": [
+        "FR-002",
+        "FR-041"
+      ],
+      "related_adr": [],
+      "description": "round ごとの計画の写し・Runner の実行記録（plan_sha256・execution_round）と Evidence の対応が一部追跡しにくかった。",
+      "evidence": "integration-test-evidence.json の round_artifacts.plan_copies、round-7〜9 の trace-execution.json・scoped-command-spec.json。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "root_cause": "round ごとに保存するもの（計画・trace の記録）が、修正の前に決められた手順になっていない。",
+      "cycle_note": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）で解消。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "original_description": "round 4 では trace の実行記録（trace-execution.json）を作っていない。round 4 の後に試験コード（dast_gate.py 等）を修正したためで、契約の「実行直後・入力変更前の trace_check.py --record-test-run」に従っていない。また、round 4 で実行した計画（plan_sha256 c1e50975…）は、round-4/ にも reports/experiments の artifacts にも残っていない。このため、IT-GF-045・046 の定義の修正（requirement_id から AC ID を notes へ移したこと）を、前後で比べて確かめることができない。間接的な根拠からは、変更は requirement_id の記載だけと判断できる。根拠は次のとおり。(1) 両ケースは round 4 で追加した開始後の GAP_FILL で、開始版の項目には含まれない。(2) 実施区分（execution-scope-additions、20:53）と basis_requirement_id（FR-002・FR-041）は変わっていない。(3) 対応する試験コードの最終更新（20:48・20:50）は round 4 の開始（21:00）より前である。(4) coverage_keys と notes に AC の参照が残っている。したがって、「開始時の項目・期待値の変更」には当たらない。ただし、そのことを示す証跡の保存が足りない。",
+      "original_evidence": "reports/integration-test/round-4/ に trace-execution.json がない（round-1〜3・5 にはある）。round-4/scoped-execution.json の plan_sha256 c1e50975585515ac3a3ca1a4f99443aa9ac09d75a6164009fd37507791f6f52f に対応するファイルがない。plan の post_start_gap_fill.definition_corrections（execution_round 5、IT-GF-045・046）。execution-scope-additions/IT-GF-045.json・IT-GF-046.json の decision は変わっていない。",
+      "resolved_in_cycle": "INTEGRATION_TEST Scope 再レビュー（2026-12-17T01:49）",
+      "text_reconstructed": true
+    },
+    {
+      "issue_id": "QR-IT-007",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/common/tests/integration/dast_supplement_gate.py",
+      "affected_artifacts": [
+        "app/common/tests/integration/dast_gate.py?IT-122?",
+        "app/common/tests/integration/dast_server_error_gate.py?IT-GF-049?",
+        "app/common/tests/integration/dast_supplement_gate.py?judge_api?IT-GF-054?",
+        "reports/integration-test/integration-test-plan.json?IT-122?IT-GF-049?IT-GF-054 ? expected_result?",
+        "reports/integration-test/round-7/"
+      ],
+      "requirement_reference": [
+        "NFR-SC-29",
+        "NFR-SC-10"
+      ],
+      "related_adr": [
+        "ADDR-008"
+      ],
+      "description": "IT-122・IT-GF-049・IT-GF-054 の動的診断の合否判定は、ZAP の要求が実際にアプリへ到達し業務処理まで届いたかを確かめない。IT-GF-054 の judge_api は「ADDR-008 の定義にある・診断期間に要求がある・5xx がない」だけで ok とするため、Host 拒否（400 DisallowedHost）や未認証（401）だけの応答でも PASS になり得る。実際に round 7 では一時スタックの Host 設定により /api/ の要求の大半が 400 となったが3件が PASS と判定され（IT-GF-055 だけが FAIL として検出）、Evidence・Error Report で無効化された（IT-TE-15）。round 8・9 は Host を修正して再実行し、round 9 では全14画面への到達（IT-GF-055）と Web API の 200・201・204 応答を確認済みのため、現時点の判定結果は有効である。判定ロジック自体に到達確認がない点を LOW として残す。",
+      "evidence": "round-7/it-te-15-host-check.json（Host app:8000 → 400）。round-7/dast/dast-supplement-api-summary.json（/api/ の大半が 400、problems []）。round-7/scoped-execution.json（IT-122・IT-GF-049・IT-GF-054 PASS、IT-GF-055 FAIL）。dast_supplement_gate.py judge_api（146〜162行）。Evidence の round7_notes.invalidated_round7_dast_passes。round-9/dast/dast-supplement-screens-summary.json（14画面 ok）。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": false,
+      "root_cause": "INTEGRATION_TEST（GAP_FILL の判定スクリプトに到達・認証の自己確認がない。期待値・閾値は要件・ADDR-008 どおり）",
+      "suggested_resolution": "IT-GF-054 の判定に、各操作で Host 拒否（400 DisallowedHost）・401 以外の業務応答が1件以上あることの確認を加える（IT-122 の INITIAL 定義は変更しない）。",
+      "cycle_note": "FULL Scope 最終品質レビュー（2026-12-17T02:16:30+09:00）で再確認：継続（未解決・非ブロッキング LOW）。dast_supplement_gate.py の judge_api（146〜162行）は「定義にある・要求がある・5xx なし」だけで ok とし、Host 拒否（400）や未認証（401）だけでも PASS になり得る。round 9 は IT-GF-055（全画面の到達確認）とアクセスログ（/api/ の 200・201・204）で実際の到達を確認済みで、閾値の緩和もないため LOW 維持。（前回の Quality Review Report の本文が非 UTF-8 経路での書出しにより「?」へ置換されていたため、FULL Scope で計画・Evidence・残存した英数字の断片から本文を再構成した。ID・分類・Severity・Route・resolved は不変）",
+      "full_reevaluation": {
+        "severity_after": "LOW",
+        "blocking": false,
+        "judgment": "LOW のまま継続（重大度の引上げなし）",
+        "reason": "dast_supplement_gate.py の judge_api（146〜162行）は「定義にある・要求がある・5xx なし」だけで ok とし、Host 拒否（400）や未認証（401）だけでも PASS になり得る。round 9 は IT-GF-055（全画面の到達確認）とアクセスログ（/api/ の 200・201・204）で実際の到達を確認済みで、閾値の緩和もないため LOW 維持。"
+      },
+      "text_reconstructed": true
+    }
+  ],
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 6,
+    "criteria_not_applicable": 0,
+    "criteria_fail": 0,
+    "issues_total": 36,
+    "blocking_issues": 0,
+    "unresolved_low_issues": 14,
+    "resolved_issues": 22,
+    "new_issues_this_cycle": [],
+    "resolved_this_cycle": [],
+    "reconstructed_issue_texts": [
+      "QR-IT-001",
+      "QR-IT-002",
+      "QR-IT-003",
+      "QR-IT-004",
+      "QR-IT-005",
+      "QR-IT-006",
+      "QR-IT-007"
+    ],
+    "blocking_issue_ids": [],
+    "unresolved_low_issue_ids": [
+      "QR-ADDR-012",
+      "QR-ADDR-013",
+      "QR-ARCH-009",
+      "QR-ARCH-010",
+      "QR-ARCH-011",
+      "QR-IMPL-009",
+      "QR-REQ-001",
+      "QR-REQ-002",
+      "QR-UT-002",
+      "QR-ADDR-014",
+      "QR-ADDR-015",
+      "QR-UT-004",
+      "QR-IMPL-021",
+      "QR-IT-007"
+    ],
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md"
+  },
+  "recommended_route": "NONE",
+  "recommended_route_note": "Blocking Issue（CRITICAL・HIGH・MEDIUM）の未解決は0件のため差戻しは不要。未解決 LOW 14件は advisory として各 Issue の recommended_route（REQUIREMENTS 3件、ARCHITECTURE 3件、ADDR 4件、IMPLEMENTATION 1件、UNIT_TEST 2件、INTEGRATION_TEST 1件）に記録する。",
+  "summary_message": "audit_scope=FULL の最終品質レビューは PASS。6 Criteria すべて PASS、未解決の Blocking Issue 0件、未解決 LOW 14件（重大度の引上げなし）。expected-fr 26件はすべて実装され、各 FR に実施対象の単体・結合ケースがあり全件 PASS。単体は計画465件・実施対象456/456 PASS・EXCLUDED 9件（全計画 PASS 率98.06%）、結合は計画242件・実施対象143/143 PASS・EXCLUDED 99件（全計画 PASS 率59.09%、初回の50.22%／89.06%を固定）。OOS の実装なし。差戻し前基線の phase-ARCHITECTURE／ADDR は design-gate／architecture-gate の assurance 欄と下流 phase のソース固定で補完されており妥当。要件の人レビューは未実施（ASM-REQ-001）で、残存リスクとして明示する。完了は EXPERIMENT_EXECUTION_TARGETS 内の完了であり、全 NFR の達成ではない。",
+  "execution_scope_contract": {
+    "contract": "docs/ai-sdlc/experiment-execution-scope.md",
+    "project_policy": "docs/requirements/test-execution-scope-policy.json",
+    "project_file": "docs/requirements/test-execution-scope.json"
+  },
+  "quality_review_validation": {
+    "command": "python .github/skills/quality-review/scripts/validate_quality_review.py",
+    "exit_code": 0,
+    "result": "reports/quality-review/validation-result.json",
+    "status": "PASS"
+  }
+}

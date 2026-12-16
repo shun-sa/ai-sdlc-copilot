@@ -1,0 +1,4394 @@
+{
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "execution_round": 6,
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_results": [
+    {
+      "case_id": "IT-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_register_api_creates_buyer_then_login_and_me_use_normalized_email"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_register_api_reports_all_invalid_fields_and_checks_input_before_duplicate"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_register_screen_redirects_to_login_and_new_buyer_can_log_in_on_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_login_api_issues_24h_tokens_and_records_audit_without_credentials"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_logout_api_invalidates_only_used_token_and_me_requires_login"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_simultaneous_registration_of_same_normalized_email_creates_one_user"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_category_list_is_empty_array_without_data"
+        },
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_category_tree_from_initial_data_is_returned_in_tree_order_with_levels"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_product_search_combines_category_subtree_keyword_sort_and_tax_inclusive_minimum"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_product_search_paging_and_reports_every_invalid_condition"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_product_detail_lists_skus_by_sku_without_supplier_and_hides_unavailable_products"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_visitor_buyer_and_admin_receive_identical_catalog_results"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_admin_sku_list_includes_unpublished_and_applies_all_filters"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.catalog.tests.integration.test_catalog_integration",
+          "name": "test_admin_sku_list_rejects_buyer_and_visitor_on_api_and_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_cart_inquiry_creates_exactly_one_empty_active_cart"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_add_item_merges_quantity_and_enforces_limit_stock_and_visibility_rules"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_change_quantity_recalculates_and_rejects_limit_stock_and_foreign_items"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_delete_items_recalculates_and_keeps_coupon_with_zero_amounts_when_cart_empties"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_coupon_apply_and_remove_follow_validity_minimum_and_single_coupon_rules"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_amount_breakdown_matches_requirement_examples_and_is_fixed_on_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_simultaneous_additions_of_same_sku_never_exceed_ten"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_place_order_allocates_stock_records_order_and_starts_new_cart"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_place_order_validates_all_shipping_fields_before_cart_state"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_place_order_rechecks_availability_coupon_and_stock_and_changes_nothing_on_failure"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_failure_during_order_placement_rolls_back_everything[order_place.after_stock_decrement]"
+        },
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_failure_during_order_placement_rolls_back_everything[order_place.after_order_insert]"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_payment_approve_decline_and_retry_update_order_and_payment_records"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_payment_service_delay_connection_and_invalid_responses_are_integration_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_payment_input_ownership_and_state_errors_follow_requirement_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_order_history_lists_own_orders_newest_first_with_paging"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_buyer_order_detail_shows_coupon_amounts_address_and_dates_without_payment_records"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_buyer_cancel_returns_stock_once_keeps_payment_and_is_reflected_in_admin_sku_list"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_admin_order_search_by_number_status_jst_date_range_and_email"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_admin_detail_ship_and_deliver_record_state_payments_and_tracking_rules"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_admin_cancel_returns_stock_and_buyer_sees_result"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-044",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_end_to_end_purchase_and_fulfilment_flow_over_web_api"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_order_flow_integration",
+          "name": "test_admin_screens_list_detail_ship_deliver_and_cancel_an_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_two_buyers_confirming_last_unit_simultaneously_one_succeeds"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_ten_parallel_order_confirmations_never_allocate_beyond_stock_in_ten_rounds"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_double_submission_of_same_cart_creates_one_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_payments_register_one_approval"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_payment_and_cancel_match_a_sequential_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_buyer_cancellations_return_stock_once"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_shipments_by_two_admins_register_one"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_admin_and_buyer_cancellations_return_stock_once"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_admin_cancel_and_shipment_only_one_succeeds"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_simultaneous_admin_cancel_and_buyer_payment_match_a_sequential_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.operations.tests.integration.test_initial_data_integration",
+          "name": "test_initial_load_reports_counts_registers_master_data_and_loaded_accounts_can_log_in"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.operations.tests.integration.test_initial_data_integration",
+          "name": "test_initial_load_with_any_violation_loads_nothing_and_lists_every_violation_without_values"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.operations.tests.integration.test_initial_data_integration",
+          "name": "test_manage_py_command_line_exit_codes_and_operator_output"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-01",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_same_password_is_stored_as_distinct_salted_hashes_for_registration_and_initial_load"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-08",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_api_token_expires_exactly_24h_after_login_and_after_logout"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-09",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_screen_session_continues_after_29_minutes_and_redirects_to_login_after_31_minutes"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-12",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_wrong_password_and_unknown_email_get_identical_failure_on_api_and_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-15",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_registration_cannot_create_admin_or_change_role_via_api_or_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-16",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_accepts_8_and_64_character_boundaries"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_rejects_weak_passwords_on_registration[abc1234]"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_rejects_weak_passwords_on_registration[a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1b]"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_rejects_weak_passwords_on_registration[abcdefgh]"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_rejects_weak_passwords_on_registration[12345678]"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_rejects_weak_passwords_on_registration[user1@example.com]"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_password_policy_rejects_weak_passwords_on_registration[USER1@EXAMPLE.COM]"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-18",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_multiple_logins_are_independent_for_api_and_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-056",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_login_rotates_session_key_and_rejects_fixed_or_cross_channel_credentials"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-057",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_every_api_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data"
+        },
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_every_screen_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-058",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_injection_strings_in_every_input_are_rejected_or_treated_as_text"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-059",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_screen_updates_without_token_or_from_another_origin_are_rejected_and_change_nothing"
+        },
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_script_values_in_names_products_and_addresses_are_escaped_on_every_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-060",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_error_responses_for_unknown_paths_bad_requests_and_system_errors_hide_internals"
+        },
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_database_outage_returns_system_error_without_internal_information"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-061",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-21",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_owasp_measures_for_safe_methods_server_side_rules_ssrf_and_debug_information"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-062",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-24",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_personal_information_is_not_returned_to_visitors_or_other_buyers_or_sent_to_payment"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-063",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-01",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_personal_information_access_is_limited_to_owner_and_admin_and_never_logged"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-064",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_logging_integration",
+          "name": "test_no_log_or_operator_output_contains_passwords_tokens_or_personal_data"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-065",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_logging_integration",
+          "name": "test_every_log_line_is_json_and_every_access_log_has_required_fields"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-066",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-11",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_logging_integration",
+          "name": "test_all_log_types_log01_to_log07_are_produced_with_defined_contents"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-067",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_logging_integration",
+          "name": "test_payment_request_logs_are_traceable_by_request_identifier"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-068",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-22",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_logging_integration",
+          "name": "test_audit_log_and_status_history_record_each_operation_once_with_defined_fields"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-069",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_logging_integration",
+          "name": "test_audit_logs_and_status_history_are_append_only_through_all_operations"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-070",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.operations.tests.integration.test_initial_data_integration",
+          "name": "test_reset_load_after_orders_deletes_business_data_keeps_audit_and_invalidates_logins"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-071",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-13",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.operations.tests.integration.test_initial_data_integration",
+          "name": "test_failed_load_inserts_zero_rows_and_rerun_with_fixed_file_matches_definition"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-072",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.operations.tests.integration.test_initial_data_integration",
+          "name": "test_utf8_definition_keeps_japanese_characters_and_api_screens_use_jst"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-073",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-05",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_one_start_operation_brings_up_all_env01_components_and_the_product_list"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-074",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_test_support_reproduces_clock_payment_faults_and_order_failure_states"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-075",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_environment_specific_settings_change_without_program_changes"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-076",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-01",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_all_screen_operations_work_in_chrome_and_edge[chrome]"
+        },
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_all_screen_operations_work_in_chrome_and_edge[msedge]"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-077",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-02",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[chrome]"
+        },
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[msedge]"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-078",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-06",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_screens_render_without_script_errors_on_a_windows_11_pc_in_both_browsers"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-079",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-07",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_keyboard_only_from_registration_to_payment_and_admin_login_to_shipment"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-080",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-09",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_five_irreversible_operations_ask_for_confirmation_and_change_nothing_when_declined"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-081",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_concurrent_resubmission_of_screen_forms_updates_only_once"
+        },
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_repeated_clicks_while_processing_create_one_order_and_one_payment_in_browser"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-082",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-03",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_jis_level3_and_level4_kanji_are_stored_and_displayed_identically"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-083",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_multiple_input_errors_are_shown_next_to_each_field_and_inputs_are_kept"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-084",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-05",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_every_screen_meets_machine_checkable_jis_x_8341_level_a_criteria"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-085",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-08",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_logged_in_buyer_reaches_payment_completion_within_seven_screens"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-086",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-02",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_prices_show_tax_inclusive_first_with_tax_exclusive_and_breakdown_shows_tax_and_total"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-087",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-09",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_prefecture_uses_the_47_jis_x_0401_codes_on_api_and_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-088",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-06",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_business_rules_give_the_same_decision_on_screen_and_api"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-089",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-AV-01",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_no_scheduled_job_requires_stopping_the_service"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-090",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-01",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_python_version_is_3_12_in_image_tooling_and_runtime"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-091",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-02",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_database_product_is_postgresql_16_in_compose_and_connected_server"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-092",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-03",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_runs_on_container_runtime_without_platform_or_os_specific_dependencies"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-093",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_timezone_and_character_encoding_settings_are_jst_and_utf8"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-094",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-05",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_screens_do_not_reference_external_urls_or_cdns"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-095",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-08",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_production_web_ap_server_is_waitress_and_django_dev_server_is_not_used"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-096",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-09",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_framework_versions_are_pinned_and_no_spa_framework_or_frontend_build_exists"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-097",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-11",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-097"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/ruff.exe",
+            "check",
+            "."
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-097-1.txt",
+          "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-098",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-12",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_every_dependency_has_a_known_license_that_is_not_agpl"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-099",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-LG-01",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_personal_data_has_no_log_export_or_external_transmission_path"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-100",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-LG-04",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_specified_commercial_transactions_notice_is_out_of_scope_by_document_and_routes"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-101",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-LG-05",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_no_credit_card_input_storage_or_transmission_field_exists"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-102",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-MG-01",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_initial_data_contains_no_orders_carts_payments_histories_or_audit_logs"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-103",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_production_settings_cannot_enable_test_states_and_default_to_secure_values"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-104",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_environment_setting_list_and_example_file_cover_all_variables_without_secret_values"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-105",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-OM-19",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_env01_build_and_start_procedure_is_documented_consistently_with_compose"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-106",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-PF-16",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_capacity_can_be_increased_without_program_changes_or_losing_user_state"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-107",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-PF-17",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_payment_integration_can_be_replaced_without_changing_order_stock_pricing_or_state_logic"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-108",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-01",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_passwords_are_only_stored_through_one_way_salted_hashing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-109",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_application_code_logs_only_through_the_allow_listed_json_logger"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-110",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-07",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_repository_and_history_contain_no_secret_values"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-111",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-08",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_api_login_state_values_are_generated_from_a_csprng_with_at_least_128_bits"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-112",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-11",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-112"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "config/tests/integration/dependency_audit.py"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-112-1.txt",
+          "sha256": "d8731f65f3b67fb9880d808ab95e51e9000edc4860bd8ff85b098453d07eb136"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-113",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-15",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_initial_data_load_cannot_be_started_from_screens_or_web_api"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-114",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_no_code_updates_or_deletes_audit_logs_or_status_history_except_reset_deletion"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-115",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-25",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_verification_data_is_fictional_and_no_production_data_restore_is_provided"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-116",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-26",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_published_ports_are_bound_to_loopback_and_database_is_reached_internally"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-117",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_http_probes_against_waitress_never_disclose_internal_information"
+        },
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_stopping_the_env01_database_returns_system_errors_without_internal_information"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-118",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_injection_payloads_sent_over_http_cause_no_database_error_or_header_injection"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-119",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_stored_scripts_do_not_run_in_a_real_browser_and_cross_site_posts_are_rejected"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-120",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_session_cookie_is_http_only_rotated_at_login_and_unreadable_from_scripts"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-121",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-21",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_dynamic_probe_for_vul_01_to_vul_13_over_http"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-122",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-29",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-122"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_prepare.py"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-1.txt",
+          "sha256": "134935130143c9b88ddf8a0e2a24ac48a95f1a9a2e97efc694b277d71b900be6"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-full-scan.py",
+            "-t",
+            "http://app:8000/",
+            "-m",
+            "2",
+            "-J",
+            "zap-full-buyer.json",
+            "-I",
+            "-T",
+            "8",
+            "-z",
+            "-configfile /zap/wrk/zap-buyer.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-2.txt",
+          "sha256": "7b1de5c55a53111330a1109c0edfb6164bbb21739b087fc884e508fd6cdbdf08"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-full-scan.py",
+            "-t",
+            "http://app:8000/admin/orders",
+            "-m",
+            "1",
+            "-J",
+            "zap-full-admin.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-admin.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-3.txt",
+          "sha256": "2f0ad68a3acd19b2a34abde72ba83abe7bfe5e013c11414f52c0f19588b50ddd"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-api-scan.py",
+            "-t",
+            "/zap/wrk/openapi-buyer.json",
+            "-f",
+            "openapi",
+            "-J",
+            "zap-api-buyer.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-buyer.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-4.txt",
+          "sha256": "9eabe0f4e43675c86710d69b8827c168cf0843dd5e41d5d6233c19904a75b6a9"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-api-scan.py",
+            "-t",
+            "/zap/wrk/openapi-admin.json",
+            "-f",
+            "openapi",
+            "-J",
+            "zap-api-admin.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-admin.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-5.txt",
+          "sha256": "e08a5601acbaedcbea454a7e6376f18af7743e7341c36de59da06d3d9d497842"
+        },
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_gate.py"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-6.txt",
+          "sha256": "6e1ab0f06fe960f66c8897df351bc00b2b17c7c833c7babf0cae76adb0255dc1"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-EX-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-01",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-02",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-03",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-04",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-05",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-07",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-08",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-11",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-12",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-03",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-05",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-06",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-LG-06",
+        "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-LG-06",
+        "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-02",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-03",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-04",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-07",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-08",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-02",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-03",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-04",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-05",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-08",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-09",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-10",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-11",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-13",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-14",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-15",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-16",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-01",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-01",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-02",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-02",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-03",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-03",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-04",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-04",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-05",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-05",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-06",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-06",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-08",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-09",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-09",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-10",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-11",
+        "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-056",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-11",
+        "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-057",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-13",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-058",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-14",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-059",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-14",
+        "reason": "性能値の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-060",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-15",
+        "reason": "耐久テスト（長時間稼働）の実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-061",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-15",
+        "reason": "負荷テストの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-062",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-02",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-063",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-064",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-20",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-065",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-26",
+        "reason": "運用時・移行リハーサルの実測。今回の比較実験ではケース設計・トレースまで（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-02",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-03",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-04",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-05",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-07",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-08",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-AV-09",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-AV-10",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-11",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-12",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-EN-06",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-EN-10",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-EN-13",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-LG-03",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-LG-10",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-MG-05",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-MG-06",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-02",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-03",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-08",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-09",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-10",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-14",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-16",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-19",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-PF-12",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-PF-13",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-SC-02",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-13",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-14",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-17",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-SC-20",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。将来の本番受入で確認する（実施対象外）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-27",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-28",
+        "reason": "要件の検証方法が「該当なし」。根拠を残して実施対象外とする"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-GF-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-07",
+        "reason": "構成・設定レビュー／静的解析（静的品質）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_runs_on_container_runtime_without_platform_or_os_specific_dependencies"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-07",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_error_responses_for_unknown_paths_bad_requests_and_system_errors_hide_internals"
+        },
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_every_api_rejects_anonymous_wrong_role_and_other_buyers_without_changing_data"
+        },
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_injection_strings_in_every_input_are_rejected_or_treated_as_text"
+        },
+        {
+          "classname": "app.common.tests.integration.test_security_integration",
+          "name": "test_owasp_measures_for_safe_methods_server_side_rules_ssrf_and_debug_information"
+        },
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_screen_updates_without_token_or_from_another_origin_are_rejected_and_change_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-LG-07",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_dynamic_integration",
+          "name": "test_dynamic_probe_for_vul_01_to_vul_13_over_http"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-08",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.web.tests.integration.test_screen_integration",
+          "name": "test_every_screen_meets_machine_checkable_jis_x_8341_level_a_criteria"
+        },
+        {
+          "classname": "app.web.tests.integration.test_browser_integration",
+          "name": "test_keyboard_only_from_registration_to_payment_and_admin_login_to_shipment"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "?????????????????????INITIAL ?? FR-001 ?????????????????????????????????"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_logout_api_invalidates_only_used_token_and_me_requires_login"
+        },
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_register_api_creates_buyer_then_login_and_me_use_normalized_email"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-025",
+        "reason": "?????????????????????INITIAL ?? FR-024 ?????????????????????????????????"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_coupon_apply_and_remove_follow_validity_minimum_and_single_coupon_rules"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_input_robustness_integration",
+          "name": "test_oversized_body_and_query_are_input_errors_after_authentication_and_permission"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_input_robustness_integration",
+          "name": "test_deeply_nested_json_body_is_input_error_after_authentication_and_permission"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_input_robustness_integration",
+          "name": "test_unusable_characters_in_every_api_input_are_input_errors_without_database_error"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_input_robustness_integration",
+          "name": "test_unusable_characters_in_screen_forms_and_malformed_session_cookies_change_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_input_robustness_integration",
+          "name": "test_login_with_unusable_characters_is_authentication_failure_with_one_audit_record"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_admin_order_date_boundary_integration",
+          "name": "test_order_date_to_9999_12_31_is_an_ordinary_search_on_api_and_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-11",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_input_robustness_integration",
+          "name": "test_job_log_with_lone_surrogate_item_name_is_one_utf8_json_line_and_nothing_is_loaded"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.common.tests.integration.test_http_robustness_integration",
+          "name": "test_oversized_nested_and_unusable_inputs_over_http_are_rejected_without_system_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-GF-049"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_server_error_gate.py"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-049-1.txt",
+          "sha256": "0d392f7d8dc4ed7a6ad3e6e8c0f7e1388e4ac9818eddff17a672880291782495"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.accounts.tests.integration.test_account_integration",
+          "name": "test_me_api_returns_only_own_four_items_for_buyer_and_admin_without_password"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-025",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.cart.tests.integration.test_cart_integration",
+          "name": "test_coupon_removal_recalculates_all_amounts_and_removal_without_coupon_changes_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "機能検証（結合試験）。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.orders.tests.integration.test_concurrency_integration",
+          "name": "test_vdc05_ten_parallel_order_confirmations_with_stock_five_reset_each_trial"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-07",
+        "reason": "静的解析・コードレビュー（静的セキュリティ）。比較実験の実施対象"
+      },
+      "result": "FAIL",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.config.tests.integration.test_static_review_integration",
+          "name": "test_example_file_and_repository_contain_no_secret_values_including_database_user_name"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-29",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-GF-054"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_supplement_prepare.py",
+            "api"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-054-1.txt",
+          "sha256": "48fb2b5c0b54fad1b0e84e17b4d7dba7673533e666b5445f74a33447d88e58cd"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-api-scan.py",
+            "-t",
+            "/zap/wrk/openapi-supp-cart-delete.json",
+            "-f",
+            "openapi",
+            "-J",
+            "zap-supp-cart-delete.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-supp-cart-delete.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-054-2.txt",
+          "sha256": "885aa2d89867b1cd3566ab6517b3dae58e2393bc17f442185cb4b8d4a558c3ea"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-api-scan.py",
+            "-t",
+            "/zap/wrk/openapi-supp-logout.json",
+            "-f",
+            "openapi",
+            "-J",
+            "zap-supp-logout.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-supp-logout.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-054-3.txt",
+          "sha256": "0f6721022cbe7c2adef19509c0cfd7fdfacf8389cd77d2bf39346167ebb56aa4"
+        },
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_supplement_gate.py",
+            "api"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-054-4.txt",
+          "sha256": "30af51a76f7ef63069cc01776407577ec8c259ed297bd6e6f9a7997b733deed1"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-GF-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-29",
+        "reason": "脆弱性診断（動的診断）としてのセキュリティ検証。比較実験の実施対象"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-GF-055"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_supplement_prepare.py",
+            "screens"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-055-1.txt",
+          "sha256": "8a3b8f16084ba2bfca2271b8cf55929b42e1f3bd8e313c12dd8a3b7687b1a26e"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-api-scan.py",
+            "-t",
+            "/zap/wrk/openapi-supp-screens-buyer.json",
+            "-f",
+            "openapi",
+            "-J",
+            "zap-supp-screens-buyer.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-supp-screens-buyer.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-055-2.txt",
+          "sha256": "8b7579e89383539b4dfcb2dffdc1c95272947116743736645588a1fb6f251c62"
+        },
+        {
+          "argv": [
+            "docker",
+            "run",
+            "--rm",
+            "--network",
+            "mc-it-3ab6e572_default",
+            "-v",
+            "C:/Users/shuns/Desktop/project/ai-sdlc-copilot/reports/integration-test/dast:/zap/wrk:rw",
+            "zaproxy/zap-stable",
+            "zap-api-scan.py",
+            "-t",
+            "/zap/wrk/openapi-supp-screens-admin.json",
+            "-f",
+            "openapi",
+            "-J",
+            "zap-supp-screens-admin.json",
+            "-I",
+            "-T",
+            "5",
+            "-z",
+            "-configfile /zap/wrk/zap-supp-screens-admin.prop"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-055-3.txt",
+          "sha256": "1b66150f092d3d55cad684810f33c8c1ffa559611f91aa929022a8bcbec6828c"
+        },
+        {
+          "argv": [
+            "C:/Users/shuns/AppData/Local/Temp/mc-it-venv/Scripts/python.exe",
+            "common/tests/integration/dast_supplement_gate.py",
+            "screens"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-GF-055-4.txt",
+          "sha256": "a44cbee0577bdf3985bd1b3df06bd6e0561fee6bf9791f3313d96d3ce413d3dd"
+        }
+      ]
+    }
+  ],
+  "execution_summary": {
+    "planned_total": 242,
+    "execution_target_total": 143,
+    "excluded_total": 99,
+    "excluded_case_ids": [
+      "IT-EX-001",
+      "IT-EX-002",
+      "IT-EX-003",
+      "IT-EX-004",
+      "IT-EX-005",
+      "IT-EX-006",
+      "IT-EX-007",
+      "IT-EX-008",
+      "IT-EX-009",
+      "IT-EX-010",
+      "IT-EX-011",
+      "IT-EX-012",
+      "IT-EX-013",
+      "IT-EX-014",
+      "IT-EX-015",
+      "IT-EX-016",
+      "IT-EX-017",
+      "IT-EX-018",
+      "IT-EX-019",
+      "IT-EX-020",
+      "IT-EX-021",
+      "IT-EX-022",
+      "IT-EX-023",
+      "IT-EX-024",
+      "IT-EX-025",
+      "IT-EX-026",
+      "IT-EX-027",
+      "IT-EX-028",
+      "IT-EX-029",
+      "IT-EX-030",
+      "IT-EX-031",
+      "IT-EX-032",
+      "IT-EX-033",
+      "IT-EX-034",
+      "IT-EX-035",
+      "IT-EX-036",
+      "IT-EX-037",
+      "IT-EX-038",
+      "IT-EX-039",
+      "IT-EX-040",
+      "IT-EX-041",
+      "IT-EX-042",
+      "IT-EX-043",
+      "IT-EX-044",
+      "IT-EX-045",
+      "IT-EX-046",
+      "IT-EX-047",
+      "IT-EX-048",
+      "IT-EX-049",
+      "IT-EX-050",
+      "IT-EX-051",
+      "IT-EX-052",
+      "IT-EX-053",
+      "IT-EX-054",
+      "IT-EX-055",
+      "IT-EX-056",
+      "IT-EX-057",
+      "IT-EX-058",
+      "IT-EX-059",
+      "IT-EX-060",
+      "IT-EX-061",
+      "IT-EX-062",
+      "IT-EX-063",
+      "IT-EX-064",
+      "IT-EX-065",
+      "IT-GF-001",
+      "IT-GF-002",
+      "IT-GF-003",
+      "IT-GF-004",
+      "IT-GF-005",
+      "IT-GF-006",
+      "IT-GF-007",
+      "IT-GF-008",
+      "IT-GF-009",
+      "IT-GF-010",
+      "IT-GF-011",
+      "IT-GF-012",
+      "IT-GF-013",
+      "IT-GF-014",
+      "IT-GF-015",
+      "IT-GF-016",
+      "IT-GF-017",
+      "IT-GF-018",
+      "IT-GF-019",
+      "IT-GF-020",
+      "IT-GF-021",
+      "IT-GF-022",
+      "IT-GF-023",
+      "IT-GF-024",
+      "IT-GF-025",
+      "IT-GF-026",
+      "IT-GF-027",
+      "IT-GF-028",
+      "IT-GF-029",
+      "IT-GF-030",
+      "IT-GF-031",
+      "IT-GF-032",
+      "IT-GF-033",
+      "IT-GF-034"
+    ],
+    "passed": 142,
+    "all_planned_pass_rate": 58.68,
+    "execution_pass_rate": 99.3,
+    "by_result": {
+      "PASS": 142,
+      "FAIL": 1,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 99
+    },
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "plan_sha256": "bf857fd5f78992065986b608a7bfa2a70f51dda365a943b6275fd0be23342bc2",
+  "junit_sha256": "f2db07b7a30d7122704d6defa282ef0f9c19bcd0fcc70124f0f0cae02981569e",
+  "started_at": "2026-12-16T13:37:09.331248+00:00",
+  "completed_at": "2026-12-16T14:12:28.860936+00:00"
+}

@@ -1,0 +1,35 @@
+{
+  "source_baseline_sha256": "0459305e33038adb4ae9c720508f577fa2dbcca09cb1037acd84d02d3523bede",
+  "status": "FAIL",
+  "audit_scope": "ADDR",
+  "criteria": {
+    "discovered": [
+      "architecture-quality",
+      "cross-phase-consistency",
+      "implementation-quality",
+      "integration-test-quality",
+      "requirements-quality",
+      "unit-test-quality"
+    ],
+    "total": 6,
+    "pass": 1,
+    "not_applicable": 3,
+    "fail": 2
+  },
+  "issues": {
+    "total": 12,
+    "unresolved": 12,
+    "blocking": 3
+  },
+  "errors": [
+    "Applicable criterion is not PASS: architecture-quality",
+    "Applicable criterion is not PASS: cross-phase-consistency",
+    "Unresolved blocking Quality Review Issue(s): 3"
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

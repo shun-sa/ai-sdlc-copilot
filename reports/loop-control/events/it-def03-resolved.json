@@ -1,0 +1,2 @@
+﻿{"action":"RESOLVED","run_id":"RUN-20261216T001912-3ab6e572/it-validator-round9-def03","validation_result":"reports/loop-control/checks/INTEGRATION_TEST-validator-round9.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"IMPLEMENTATION_ERROR","artifact":".env.example; README.md","requirement_reference":"NFR-SC-07","test_case":"IT-GF-053","stable_error_type":"db_user_secret_in_env_example"}}

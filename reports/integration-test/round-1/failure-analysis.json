@@ -1,0 +1,51 @@
+{
+  "environment": {
+    "production_environment_used": false,
+    "type": "ENV-01 相当の使い捨て試験環境（Git 管理外の一時 compose プロジェクト）",
+    "test_runner_host": "Windows 11 Pro（ホスト）上の Python 3.12.9 仮想環境（%TEMP%/mc-it-venv）。app/requirements.txt・app/requirements-dev.txt の固定版＋Playwright 1.66.0（実ブラウザ操作の試験ツール）",
+    "browsers": "Google Chrome 159.0.8154.58、Microsoft Edge 159.0.4402.55（ホストにインストール済み、ヘッドレス、--hide-scrollbars を外して実ブラウザと同じスクロールバー）",
+    "web_ap_server_in_tests": "waitress 3.0.2（config.serve.server_options と同じ引数、試験プロセス内で起動）",
+    "env01_stack": "リポジトリの compose.yaml を docker compose -f compose.yaml -f %TEMP%/mc-it-3ab6e572/stack-override.yaml --env-file %TEMP%/mc-it-3ab6e572/.env -p mc-it-3ab6e572 で起動（ポート 127.0.0.1:18080・15433 と .env だけを上書き。ホストの 5432/8000 を使う別実験のコンテナは停止していない）。イメージは app/Dockerfile から INSTALL_DEV=true でビルド、db は postgres:16、初期データは seed/initial_data.json --reset",
+    "dast_tool": "OWASP ZAP（zaproxy/zap-stable、docker、一時スタックのネットワーク mc-it-3ab6e572_default）",
+    "vulnerability_database": "OSV（https://osv.dev）。NFR-SC-11 の照合時だけ外部接続",
+    "external_services": "決済サービスは本システム内の模擬機能（ADDR-005）。障害状態は試験支援（ADDR-006）で与える",
+    "secrets": "試験用の DB 資格情報・秘密鍵は Git 管理外の一時 .env の架空値。scoped-command-spec.json には含めず Runner の起動時の環境変数で与えた"
+  },
+  "database": {
+    "used": true,
+    "type": "PostgreSQL 16（postgres:16 イメージ）",
+    "strategy": "CONTAINER",
+    "instance": "compose プロジェクト mc-it-3ab6e572-testdb の testdb（tmpfs、127.0.0.1:15432、架空の資格情報）。pytest-django が test_minicommerce を作成・破棄",
+    "schema_reproducible": true,
+    "schema": "Production の migration を pytest-django が試験DBに適用",
+    "isolation": "既定は試験ごとのトランザクション取消し、同時実行・HTTP・ブラウザの試験は transaction=True（終了時に flush）。試験データは試験ごとに初期データ一括投入で作成",
+    "production_database_used": false,
+    "shared_database_used": false,
+    "production_credentials_used": false,
+    "production_data_used": false
+  },
+  "failures": {
+    "IT-019": {"classification": "TEST_ERROR", "defect_id": "IT-TE-01", "error_location": "app/cart/tests/integration/test_cart_integration.py:250-254", "cause": "試験の手順の誤り：現在日時を2027-05-01へ進めた後も2027-04-10に発行した Web API のログイン状態（有効期間24時間）を使ったため401となった（NFR-SC-08 どおりの応答）。日時を進めた後にログインし直す必要がある", "resolved": false},
+    "IT-032": {"classification": "TEST_ERROR", "defect_id": "IT-TE-01", "error_location": "app/orders/tests/integration/test_order_flow_integration.py:419-422", "cause": "試験の手順の誤り：現在日時を24時間進めた後も期限切れの管理者のログイン状態を使ったため出荷登録が401となった", "resolved": false},
+    "IT-034": {"classification": "TEST_ERROR", "defect_id": "IT-TE-01", "error_location": "app/orders/tests/integration/test_order_flow_integration.py:494-501", "cause": "試験の手順の誤り：現在日時を1日・2日進めた後も期限切れのログイン状態を使ったため401となった", "resolved": false},
+    "IT-065": {"classification": "TEST_ERROR", "defect_id": "IT-TE-02", "error_location": "app/common/tests/integration/test_logging_integration.py:129", "cause": "試験の期待値の誤り：アクセスログの件数に要件にない固定の閾値（50件超）を置いた。要求ごとに1件である（47件）ことは要件どおり", "resolved": false},
+    "IT-064": {"classification": "TEST_ERROR", "defect_id": "IT-TE-03", "error_location": "app/common/tests/integration/test_logging_integration.py:105-110", "cause": "試験の検索語の誤り：都道府県コード「27」を部分文字列で全ログから検索したため、日時・所要時間の数字に一致した。都道府県は項目名・完全一致の値で検査する必要がある", "resolved": false},
+    "IT-060": {"classification": "TEST_ERROR", "defect_id": "IT-TE-04", "error_location": "app/common/tests/integration/test_security_integration.py:231, 244-254", "cause": "試験クライアントの設定の誤り：Django テストクライアントの既定（raise_request_exception=True）により、handler500 が返す応答の代わりに例外が試験へ再送出された。実際の応答（500・SCR-901）を検査するには再送出を無効にする必要がある", "resolved": false},
+    "IT-058": {"classification": "TEST_ERROR", "defect_id": "IT-TE-05", "error_location": "app/common/tests/integration/test_security_integration.py:176-179", "cause": "試験の判定の誤り：画面が入力値を URL エンコードしてページ移動のリンクへ保持した値（例 1%27+UNION+SELECT+password+FROM...）を内部情報（SQL 文）と誤検出した。利用者の入力の再表示（全形式）は内部情報から除いて判定する必要がある", "resolved": false},
+    "IT-GF-036": {"classification": "TEST_ERROR", "defect_id": "IT-TE-04", "error_location": "app/common/tests/integration/test_security_integration.py:176-179, 231", "cause": "共有するテスト関数の IT-TE-04（試験クライアントの例外の再送出）と IT-TE-05（入力の再表示の誤検出）による失敗", "resolved": false},
+    "IT-120": {"classification": "TEST_ERROR", "defect_id": "IT-TE-06", "error_location": "reports/integration-test/scoped-command-spec.json（environment）", "cause": "試験環境の設定の誤り：ENV-01 の設定値（.env.example：SECURE_COOKIES=false 等）を Runner の環境に与えなかったため本番安全側の既定（Secure Cookie）となり、HTTP の試験クライアントがセッション Cookie を送らなかった", "resolved": false},
+    "IT-077": {"classification": "IMPLEMENTATION_ERROR", "defect_id": "IT-DEF-01", "error_location": "app/web/static/web/css/site.css:2（body { min-width: 1280px; }）", "cause": "NFR-US-02 不適合：表示領域 1280×720（Chrome 159・Edge 159、表示倍率100%）で縦スクロールバーが表示される画面（14画面中7画面、先頭 SCR-001 '/'）は表示幅が1265px となり、body の min-width 1280px により文書幅1280px＞表示幅1265px の横スクロールバーが出る。期待値：全画面で scrollWidth ≦ clientWidth（NFR-US-02 目標値・検証方法）", "resolved": false},
+    "IT-089": {"classification": "TEST_ERROR", "defect_id": "IT-TE-07", "error_location": "app/config/tests/integration/test_static_review_integration.py:94-95", "cause": "試験の解析の誤り：compose.yaml を最初の「volumes:」（db サービス内）で区切ったため app サービスを抽出できなかった", "resolved": false},
+    "IT-110": {"classification": "TEST_ERROR", "defect_id": "IT-TE-08", "error_location": "app/config/tests/integration/test_static_review_integration.py:480", "cause": "試験の前提の誤り：作業ツリーは未コミット（app/・compose.yaml・.env.example が未追跡）であり、.env.example が Git の追跡対象であることを前提にした。要件は .env をリポジトリに含めず .env.example を置くこと（無視対象でないこと）", "resolved": false},
+    "IT-112": {"classification": "TEST_ERROR", "defect_id": "IT-TE-09", "error_location": "reports/integration-test/scoped-command-spec.json（case_checks の python）", "cause": "試験環境の設定の誤り：Windows の venv は基底の python.exe で実行されるため、Runner の子プロセスの python が venv でない Python に解決され、依存ライブラリのメタデータが見つからなかった（照合自体を実行できていない）", "resolved": false},
+    "IT-122": {"classification": "TEST_ERROR", "defect_id": "IT-TE-10", "error_location": "app/common/tests/integration/dast_prepare.py:153", "cause": "試験の準備手順の誤り：診断用の注文の在庫単位を商品一覧の先頭商品から選んだが、初期データの先頭商品（ST-0401）は全規格が在庫切れで準備が失敗し、ZAP の4診断が設定ファイルなしで終了した（診断自体を実行できていない）", "resolved": false}
+  },
+  "defects": [
+    {"defect_id": "IT-DEF-01", "classification": "IMPLEMENTATION_ERROR", "detected_by_cases": ["IT-077"], "detection_source": "AI_ONLY_DEFECT", "detected_by_stage": "INITIAL", "requirement_id": "NFR-US-02", "root_cause": "body の min-width: 1280px は縦スクロールバー分（15px）を考慮しておらず、表示領域1280pxで縦スクロールバーがある画面の文書幅が表示幅を超える", "error_location": "app/web/static/web/css/site.css:2", "error_location_identifiable": true, "expected": "表示領域 1280×720 の全画面で横スクロールバーが出ない（scrollWidth ≦ clientWidth）", "actual": "Chrome・Edge とも14画面中7画面で scrollWidth 1280 ＞ clientWidth 1265（先頭 SCR-001）", "route": "IMPLEMENTATION_FIX_REQUIRED（Production Code は結合試験工程で修正しない）", "resolved": false, "rerun": {"target_cases": "NOT_RUN", "related_cases": "NOT_RUN", "full_suite": "NOT_RUN"}}
+  ],
+  "flaky_tests": [],
+  "rounds": [
+    {"execution_round": 1, "runner_exit_code": 1, "elapsed_seconds": 1178, "note": "初回実施（修正前）。実施対象128件中114件 PASS、14件 FAIL（TEST_ERROR 13件・IMPLEMENTATION_ERROR 1件）"}
+  ],
+  "repairs": []
+}

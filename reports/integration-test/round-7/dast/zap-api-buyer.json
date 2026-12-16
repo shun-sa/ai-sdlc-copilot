@@ -1,0 +1,915 @@
+{
+	"@programName": "ZAP",
+	"@version": "2.17.1",
+	"@generated": "Wed, 16 Dec 2026 15:03:28",
+	"created": "2026-12-16T15:03:28.241139685Z",
+	"insights":[
+		{
+			"level": "Medium",
+			"reason": "Exceeded High",
+			"site": "http://app:8000",
+			"key": "insight.code.4xx",
+			"description": "Percentage of responses with status code 4xx",
+			"statistic": "100"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.ctype.application/json",
+			"description": "Percentage of endpoints with content type application/json",
+			"statistic": "82"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.ctype.text/html",
+			"description": "Percentage of endpoints with content type text/html",
+			"statistic": "17"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.DELETE",
+			"description": "Percentage of endpoints with method DELETE",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.GET",
+			"description": "Percentage of endpoints with method GET",
+			"statistic": "56"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.PATCH",
+			"description": "Percentage of endpoints with method PATCH",
+			"statistic": "3"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.method.POST",
+			"description": "Percentage of endpoints with method POST",
+			"statistic": "36"
+		},
+		{
+			"level": "Info",
+			"reason": "Informational",
+			"site": "http://app:8000",
+			"key": "insight.endpoint.total",
+			"description": "Count of total endpoints",
+			"statistic": "57"
+		}
+	],
+	"site":[ 
+		{
+			"@name": "http://app:8000",
+			"@host": "app",
+			"@port": "8000",
+			"@ssl": "false",
+			"alerts": [ 
+				{
+					"pluginid": "100001",
+					"alertRef": "100001",
+					"alert": "Unexpected Content-Type was returned",
+					"name": "Unexpected Content-Type was returned",
+					"riskcode": "1",
+					"confidence": "3",
+					"riskdesc": "Low (High)",
+					"desc": "<p>A Content-Type of text/html was returned by the server.</p><p>This is not one of the types expected to be returned by an API.</p><p>Raised by the 'Alert on Unexpected Content Types' script</p>",
+					"instances":[ 
+						{
+							"id": "26",
+							"uri": "http://app:8000",
+							"nodeName": "http:\/\/app:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2416",
+							"uri": "http://app:8000/",
+							"nodeName": "http:\/\/app:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "17",
+							"uri": "http://app:8000/2268217050482010827",
+							"nodeName": "http:\/\/app:8000\/2268217050482010827",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "36",
+							"uri": "http://app:8000/api",
+							"nodeName": "http:\/\/app:8000\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1835",
+							"uri": "http://app:8000/computeMetadata/v1/",
+							"nodeName": "http:\/\/app:8000\/computeMetadata\/v1\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1793",
+							"uri": "http://app:8000/latest/meta-data/",
+							"nodeName": "http:\/\/app:8000\/latest\/meta-data\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1982",
+							"uri": "http://app:8000/metadata/instance",
+							"nodeName": "http:\/\/app:8000\/metadata\/instance ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1998",
+							"uri": "http://app:8000/metadata/v1",
+							"nodeName": "http:\/\/app:8000\/metadata\/v1 ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1870",
+							"uri": "http://app:8000/opc/v1/instance/",
+							"nodeName": "http:\/\/app:8000\/opc\/v1\/instance\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "1913",
+							"uri": "http://app:8000/opc/v2/instance/",
+							"nodeName": "http:\/\/app:8000\/opc\/v2\/instance\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						},
+						{
+							"id": "2012",
+							"uri": "http://app:8000/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/app:8000\/openstack\/latest\/meta_data.json ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "text/html",
+							"otherinfo": ""
+						}
+					],
+					"count": "11",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "41"
+				},
+				{
+					"pluginid": "100000",
+					"alertRef": "100000-1",
+					"alert": "A Client Error response code was returned by the server",
+					"name": "A Client Error response code was returned by the server",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>A response code of 400 was returned by the server.</p><p>This may indicate that the application is failing to handle unexpected input correctly.</p><p>Raised by the 'Alert on HTTP Response Code Error' script</p>",
+					"instances":[ 
+						{
+							"id": "10",
+							"uri": "http://app:8000/api/cart/coupon",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/coupon",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2402",
+							"uri": "http://app:8000/api/cart/coupon/",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/coupon\/",
+							"method": "DELETE",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "25",
+							"uri": "http://app:8000",
+							"nodeName": "http:\/\/app:8000",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2414",
+							"uri": "http://app:8000/",
+							"nodeName": "http:\/\/app:8000\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "16",
+							"uri": "http://app:8000/2268217050482010827",
+							"nodeName": "http:\/\/app:8000\/2268217050482010827",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "35",
+							"uri": "http://app:8000/api",
+							"nodeName": "http:\/\/app:8000\/api",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2418",
+							"uri": "http://app:8000/api/",
+							"nodeName": "http:\/\/app:8000\/api\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "18",
+							"uri": "http://app:8000/api/8702960216101656177",
+							"nodeName": "http:\/\/app:8000\/api\/8702960216101656177",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "50",
+							"uri": "http://app:8000/api/auth",
+							"nodeName": "http:\/\/app:8000\/api\/auth",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2419",
+							"uri": "http://app:8000/api/auth/",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "19",
+							"uri": "http://app:8000/api/auth/2315690574061396916",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/2315690574061396916",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2729",
+							"uri": "http://app:8000/api/auth/actuator/health",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/actuator\/health",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2",
+							"uri": "http://app:8000/api/auth/me",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2421",
+							"uri": "http://app:8000/api/auth/me/",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/me\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "6",
+							"uri": "http://app:8000/api/cart",
+							"nodeName": "http:\/\/app:8000\/api\/cart",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2420",
+							"uri": "http://app:8000/api/cart/",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "20",
+							"uri": "http://app:8000/api/cart/5212763910854263067",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/5212763910854263067",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "61",
+							"uri": "http://app:8000/api/cart/items",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2423",
+							"uri": "http://app:8000/api/cart/items/",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "21",
+							"uri": "http://app:8000/api/cart/items/1586789751890489392",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items\/1586789751890489392",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "3",
+							"uri": "http://app:8000/api/categories",
+							"nodeName": "http:\/\/app:8000\/api\/categories",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2424",
+							"uri": "http://app:8000/api/categories/",
+							"nodeName": "http:\/\/app:8000\/api\/categories\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "69",
+							"uri": "http://app:8000/api/orders",
+							"nodeName": "http:\/\/app:8000\/api\/orders",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "11",
+							"uri": "http://app:8000/api/orders?page=1",
+							"nodeName": "http:\/\/app:8000\/api\/orders (page)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2426",
+							"uri": "http://app:8000/api/orders/",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "13",
+							"uri": "http://app:8000/api/orders/1",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2429",
+							"uri": "http://app:8000/api/orders/1/",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "23",
+							"uri": "http://app:8000/api/orders/1/5247741583312218465",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1\/5247741583312218465",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "22",
+							"uri": "http://app:8000/api/orders/5570865135347713343",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/5570865135347713343",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "80",
+							"uri": "http://app:8000/api/products",
+							"nodeName": "http:\/\/app:8000\/api\/products",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "4",
+							"uri": "http://app:8000/api/products?keyword=%E3%83%9E%E3%82%B0&sort=newest&page=1&category_id=1",
+							"nodeName": "http:\/\/app:8000\/api\/products (category_id,keyword,page,sort)",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2431",
+							"uri": "http://app:8000/api/products/",
+							"nodeName": "http:\/\/app:8000\/api\/products\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "24",
+							"uri": "http://app:8000/api/products/1097154980998267109",
+							"nodeName": "http:\/\/app:8000\/api\/products\/1097154980998267109",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "5",
+							"uri": "http://app:8000/api/products/4",
+							"nodeName": "http:\/\/app:8000\/api\/products\/4",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2430",
+							"uri": "http://app:8000/api/products/4/",
+							"nodeName": "http:\/\/app:8000\/api\/products\/4\/",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "8",
+							"uri": "http://app:8000/api/cart/items/2",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items\/2 ()({quantity})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2406",
+							"uri": "http://app:8000/api/cart/items/2/",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items\/2\/ ()({quantity})",
+							"method": "PATCH",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2403",
+							"uri": "http://app:8000/api/auth/login/",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "0",
+							"uri": "http://app:8000/api/auth/register",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/register ()({email,password,password_confirmation,name})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2404",
+							"uri": "http://app:8000/api/auth/register/",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/register\/ ()({email,password,password_confirmation,name})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "9",
+							"uri": "http://app:8000/api/cart/coupon",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/coupon ()({coupon_code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2405",
+							"uri": "http://app:8000/api/cart/coupon/",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/coupon\/ ()({coupon_code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "7",
+							"uri": "http://app:8000/api/cart/items",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items ()({sku_id,quantity})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2408",
+							"uri": "http://app:8000/api/cart/items/",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/items\/ ()({sku_id,quantity})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "12",
+							"uri": "http://app:8000/api/orders",
+							"nodeName": "http:\/\/app:8000\/api\/orders ()({recipient_name,postal_code,prefecture,address1,address2,phone_number})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2410",
+							"uri": "http://app:8000/api/orders/",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/ ()({recipient_name,postal_code,prefecture,address1,address2,phone_number})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "15",
+							"uri": "http://app:8000/api/orders/1/cancel",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1\/cancel",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2407",
+							"uri": "http://app:8000/api/orders/1/cancel/",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1\/cancel\/",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "14",
+							"uri": "http://app:8000/api/orders/1/payment",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1\/payment ()({mock_instruction})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2409",
+							"uri": "http://app:8000/api/orders/1/payment/",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1\/payment\/ ()({mock_instruction})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1833",
+							"uri": "http://app:8000/computeMetadata/v1/",
+							"nodeName": "http:\/\/app:8000\/computeMetadata\/v1\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1792",
+							"uri": "http://app:8000/latest/meta-data/",
+							"nodeName": "http:\/\/app:8000\/latest\/meta-data\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1981",
+							"uri": "http://app:8000/metadata/instance",
+							"nodeName": "http:\/\/app:8000\/metadata\/instance ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1997",
+							"uri": "http://app:8000/metadata/v1",
+							"nodeName": "http:\/\/app:8000\/metadata\/v1 ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1869",
+							"uri": "http://app:8000/opc/v1/instance/",
+							"nodeName": "http:\/\/app:8000\/opc\/v1\/instance\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "1911",
+							"uri": "http://app:8000/opc/v2/instance/",
+							"nodeName": "http:\/\/app:8000\/opc\/v2\/instance\/ ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						},
+						{
+							"id": "2010",
+							"uri": "http://app:8000/openstack/latest/meta_data.json",
+							"nodeName": "http:\/\/app:8000\/openstack\/latest\/meta_data.json ()({email,password})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "400",
+							"otherinfo": ""
+						}
+					],
+					"count": "58",
+					"systemic": false,
+					"solution": "",
+					"otherinfo": "",
+					"reference": "",
+					"cweid": "388",
+					"wascid": "20",
+					"sourceid": "17"
+				},
+				{
+					"pluginid": "10111",
+					"alertRef": "10111",
+					"alert": "Authentication Request Identified",
+					"name": "Authentication Request Identified",
+					"riskcode": "0",
+					"confidence": "3",
+					"riskdesc": "Informational (High)",
+					"desc": "<p>The given request has been identified as an authentication request. The 'Other Info' field contains a set of key=value lines which identify any relevant fields. If the request is in a context which has an Authentication Method set to \"Auto-Detect\" then this rule will change the authentication to match the request identified.</p>",
+					"instances":[ 
+						{
+							"id": "178",
+							"uri": "http://app:8000/api/auth/login",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/login ()({email,password})",
+							"method": "POST",
+							"param": "email",
+							"attack": "",
+							"evidence": "password",
+							"otherinfo": "userParam=email\nuserValue=dast@example.com\npasswordParam=password"
+						}
+					],
+					"count": "1",
+					"systemic": false,
+					"solution": "<p>This is an informational alert rather than a vulnerability and so there is nothing to fix.</p>",
+					"otherinfo": "<p>userParam=email</p><p>userValue=dast@example.com</p><p>passwordParam=password</p>",
+					"reference": "<p>https://www.zaproxy.org/docs/desktop/addons/authentication-helper/auth-req-id/</p>",
+					"cweid": "-1",
+					"wascid": "-1",
+					"sourceid": "5"
+				},
+				{
+					"pluginid": "10049",
+					"alertRef": "10049-1",
+					"alert": "Non-Storable Content",
+					"name": "Non-Storable Content",
+					"riskcode": "0",
+					"confidence": "2",
+					"riskdesc": "Informational (Medium)",
+					"desc": "<p>The response contents are not storable by caching components such as proxy servers. If the response does not contain sensitive, personal or user-specific information, it may benefit from being stored and cached, to improve performance.</p>",
+					"instances":[ 
+						{
+							"id": "245",
+							"uri": "http://app:8000/api/auth/me",
+							"nodeName": "http:\/\/app:8000\/api\/auth\/me",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "184",
+							"uri": "http://app:8000/api/categories",
+							"nodeName": "http:\/\/app:8000\/api\/categories",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "415",
+							"uri": "http://app:8000/api/orders/1",
+							"nodeName": "http:\/\/app:8000\/api\/orders\/1",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "183",
+							"uri": "http://app:8000/api/products/4",
+							"nodeName": "http:\/\/app:8000\/api\/products\/4",
+							"method": "GET",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						},
+						{
+							"id": "411",
+							"uri": "http://app:8000/api/cart/coupon",
+							"nodeName": "http:\/\/app:8000\/api\/cart\/coupon ()({coupon_code})",
+							"method": "POST",
+							"param": "",
+							"attack": "",
+							"evidence": "authorization:",
+							"otherinfo": ""
+						}
+					],
+					"count": "5",
+					"systemic": true,
+					"solution": "<p>The content may be marked as storable by ensuring that the following conditions are satisfied:</p><p>The request method must be understood by the cache and defined as being cacheable (\"GET\", \"HEAD\", and \"POST\" are currently defined as cacheable)</p><p>The response status code must be understood by the cache (one of the 1XX, 2XX, 3XX, 4XX, or 5XX response classes are generally understood)</p><p>The \"no-store\" cache directive must not appear in the request or response header fields</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"private\" response directive must not appear in the response</p><p>For caching by \"shared\" caches such as \"proxy\" caches, the \"Authorization\" header field must not appear in the request, unless the response explicitly allows it (using one of the \"must-revalidate\", \"public\", or \"s-maxage\" Cache-Control response directives)</p><p>In addition to the conditions above, at least one of the following conditions must also be satisfied by the response:</p><p>It must contain an \"Expires\" header field</p><p>It must contain a \"max-age\" response directive</p><p>For \"shared\" caches such as \"proxy\" caches, it must contain a \"s-maxage\" response directive</p><p>It must contain a \"Cache Control Extension\" that allows it to be cached</p><p>It must have a status code that is defined as cacheable by default (200, 203, 204, 206, 300, 301, 404, 405, 410, 414, 501).</p>",
+					"otherinfo": "",
+					"reference": "<p>https://datatracker.ietf.org/doc/html/rfc7234</p><p>https://datatracker.ietf.org/doc/html/rfc7231</p><p>https://www.w3.org/Protocols/rfc2616/rfc2616-sec13.html</p>",
+					"cweid": "524",
+					"wascid": "13",
+					"sourceid": "6"
+				}
+			]
+		}
+	],
+	"sequences":[
+	]
+
+}

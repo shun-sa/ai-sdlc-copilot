@@ -1,0 +1,355 @@
+{
+  "status": "PASS",
+  "quality_pass": true,
+  "phase": "ADDR",
+  "checks": {
+    "producer": {
+      "source": "reports/loop-control/checks/ADDR-producer.json",
+      "path": "reports/loop-control/evidence/3d75cd1aaf4a483abbbd37b8783c0f5fe6d51d2f75224fdeb144f7c8d9b8d7f6.json",
+      "sha256": "3d75cd1aaf4a483abbbd37b8783c0f5fe6d51d2f75224fdeb144f7c8d9b8d7f6"
+    },
+    "addr_validation": {
+      "source": "reports/loop-control/checks/ADDR-addr_validation.json",
+      "path": "reports/loop-control/evidence/87f6f189bdfd394adbdaebd3ada7f1f842d95f442a449bd980987bc2153d6595.json",
+      "sha256": "87f6f189bdfd394adbdaebd3ada7f1f842d95f442a449bd980987bc2153d6595"
+    },
+    "handoff": {
+      "source": "reports/loop-control/checks/ADDR-handoff.json",
+      "path": "reports/loop-control/evidence/88ed96c8034281ab64e1c8bb9e39e54515c1acd08d4f0e77382be4477747a218.json",
+      "sha256": "88ed96c8034281ab64e1c8bb9e39e54515c1acd08d4f0e77382be4477747a218"
+    },
+    "quality": {
+      "source": "reports/quality-review/validation-result.json",
+      "path": "reports/loop-control/evidence/daf8a9d8a9bea330252c6597dc6daa3b879886fecb07e2b9cbb22c02834b261b.json",
+      "sha256": "daf8a9d8a9bea330252c6597dc6daa3b879886fecb07e2b9cbb22c02834b261b"
+    },
+    "security": {
+      "source": "reports/security-review/validation-result.json",
+      "path": "reports/loop-control/evidence/ab607c180d1c5a4f09ceea646aa8ee820a03cbeb652f102bf172d67287c864c5.json",
+      "sha256": "ab607c180d1c5a4f09ceea646aa8ee820a03cbeb652f102bf172d67287c864c5"
+    },
+    "traceability": {
+      "source": "reports/traceability/validation-result.json",
+      "path": "reports/loop-control/evidence/6d44a19b26e6d55999dac896a2c0bf3cc54fb9f36fa00b5fddd9785e853a2ecb.json",
+      "sha256": "6d44a19b26e6d55999dac896a2c0bf3cc54fb9f36fa00b5fddd9785e853a2ecb"
+    },
+    "addr_gate": {
+      "source": "reports/loop-control/checks/ADDR-addr_gate.json",
+      "path": "reports/loop-control/evidence/1107d516593024142c04f127833e5dd74a4c4b357d57d5dac798f8f5345ec080.json",
+      "sha256": "1107d516593024142c04f127833e5dd74a4c4b357d57d5dac798f8f5345ec080"
+    }
+  },
+  "unresolved_ids": [],
+  "sources": [
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "ba652169edb92378aec2099fbeb405981e46c96a2ce59abaa0281699244a7a7f"
+    },
+    {
+      "path": ".github/project-context/templates/project-ai-steering.md",
+      "sha256": "1fc7b957118f05eb748f9e295d74c7437a62e81bae2ee43bdfa5ab095c8d2a7d"
+    },
+    {
+      "path": ".github/skills/addr/templates/addr-legacy.md",
+      "sha256": "75530622fd2c6b15981f71ac9366f2871939419edd3639626b371415b9d13115"
+    },
+    {
+      "path": ".github/skills/addr/templates/addr.md",
+      "sha256": "aa4f13afb9e79502aa3645fa004cf9454ac38d732c25aa898cdd9039ae0e786c"
+    },
+    {
+      "path": ".github/skills/architecture/templates/cross-artifact-consistency-analysis.template.md",
+      "sha256": "47316f3fa9356925043ccdfcb7422eb039e3336fffbae9c6890a32e058470d4d"
+    },
+    {
+      "path": ".github/skills/architecture/templates/file-definition.template.md",
+      "sha256": "2318171b8506d906644da2487e889a17c065fb0abd371d700f437a8b8b4332ce"
+    },
+    {
+      "path": ".github/skills/architecture/templates/implementation-task-list.template.md",
+      "sha256": "e3dc75b8627b67024d7e2f1d63162bbaf930b07eab5a3933ae27e957760b44c4"
+    },
+    {
+      "path": ".github/skills/architecture/templates/logical-database-design.template.md",
+      "sha256": "a3daff336857db24f9d3e86098849e6f59cfccf6ba8bb31f7e7fab5c6271eb70"
+    },
+    {
+      "path": ".github/skills/failure-triage/policy/loop-policy.json",
+      "sha256": "8fc9ce7b9d695b25aea4dc0a8035f0de996e37ec190d8b031ef8c5a944d7194d"
+    },
+    {
+      "path": ".github/skills/requirements/templates/business_requirements.md",
+      "sha256": "b608a590c048ae49e83c02cba10bfd49e6767343ddbf70da8732da29a2e5a556"
+    },
+    {
+      "path": ".github/skills/requirements/templates/data_requirements.md",
+      "sha256": "94bd242ff3446f19d83e170a02aee275e4397ecf7900468012ef2c57a0d5678c"
+    },
+    {
+      "path": ".github/skills/requirements/templates/external_interface_requirements.md",
+      "sha256": "5fd5e1a48383ffbd78d42cd2dbbc67cca914d97a244b998d1047dd68fb32e4cc"
+    },
+    {
+      "path": ".github/skills/requirements/templates/functional_requirements.md",
+      "sha256": "0c1308e840b3c230de777c2cedff61e7033d5253cffa96a10e78845e5f21cb95"
+    },
+    {
+      "path": ".github/skills/requirements/templates/glossary.md",
+      "sha256": "1a0ee6d23c64aa26c39d28ae620f73530dd3bb5391a930570d79e4a1bd0beb49"
+    },
+    {
+      "path": ".github/skills/requirements/templates/non_functional_requirements.md",
+      "sha256": "46ccb663381bdf0eac64d542921357b69fb9d6243a1d02292ca9bdfa4ff6a476"
+    },
+    {
+      "path": ".github/skills/requirements/templates/requirements_quality_checklist.md",
+      "sha256": "d8481871fa3006c5f9f843a9fc95840a996cfaf9bc0274c7d11b2e9ef5e2a851"
+    },
+    {
+      "path": ".github/skills/requirements/templates/test-execution-scope-policy.json",
+      "sha256": "a35f90dbe7d3c70f801e63683529c6efaddfef45b2bf2d753ebee010b9e2127c"
+    },
+    {
+      "path": ".github/skills/requirements/templates/ui_report_requirements.md",
+      "sha256": "9a29c0fd0ac17e54a0e8e5c0114f77b39157a40789c9ee08666b02f23f34f680"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_detail.md",
+      "sha256": "5a28937c48b2b69bf8cf118216d92db811040b867bb3b86c21e1affae49c10a4"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_user_story_list.md",
+      "sha256": "fe4f7c5f732483049dd8e37aa1ee36d7a43f3420a218e51306894e6e38eeaf0b"
+    },
+    {
+      "path": "docs/addr/ADDR-001.md",
+      "sha256": "ce697dda3fd294728690eaefba73c6abe79391a0ee302d8e5890bbe615dda6c9"
+    },
+    {
+      "path": "docs/addr/ADDR-002.md",
+      "sha256": "d0768bbfc34a49f1cb912c90a06096c7c2420a99e2f9a64d3221c2a03dfe0c17"
+    },
+    {
+      "path": "docs/addr/ADDR-003.md",
+      "sha256": "906fcf2fdc4f9a4a553f670ce5ef3814958fadb66847a815e1d9445c1deb346c"
+    },
+    {
+      "path": "docs/addr/ADDR-004.md",
+      "sha256": "d252a05d579af978aff48ec2ea3f74fa6fcb3825198b1eecd5dee8a7d265b288"
+    },
+    {
+      "path": "docs/addr/ADDR-005.md",
+      "sha256": "0e09bfb54852b6c253d58e5060cadda952262d244a2c6817451680ae0db8a20f"
+    },
+    {
+      "path": "docs/addr/ADDR-006.md",
+      "sha256": "b9107993aeec92936ceb07e49b754bd6d946de2c3c7c21b2be2335a336fb117a"
+    },
+    {
+      "path": "docs/addr/ADDR-007.md",
+      "sha256": "5752750ac2001192a7ff86c881bf5af2030aaf2e946e700a6e8e4b02c3f975c2"
+    },
+    {
+      "path": "docs/addr/ADDR-008.md",
+      "sha256": "e302522fadabc492bb7fd85fe910747480b4e4cc79bcd399166f85839201e366"
+    },
+    {
+      "path": "docs/addr/ADDR-009.md",
+      "sha256": "752dabd1956741ee9f19179d33e0fd97f498c2170530a872cf25408bc5c3c70c"
+    },
+    {
+      "path": "docs/addr/ADDR-010.md",
+      "sha256": "a0f7de2fcd7d154a89466c9bad135fdf0e38e5679eb49bdba323a514a24a1fb9"
+    },
+    {
+      "path": "docs/addr/ADDR-011.md",
+      "sha256": "b74bc21c89eb529fda9418375346e9eb816d2a66c6e909ffca1474835cbb0942"
+    },
+    {
+      "path": "docs/addr/ADDR-012.md",
+      "sha256": "c4465cb552aa7d3d1d5754889fb3a3b78745750fafe94e6c2f82628f1dc38364"
+    },
+    {
+      "path": "docs/addr/ADDR-013.md",
+      "sha256": "eb6b06c671c3d100a7d24fa5f832a11975942853afcf272e5ce38647337c320a"
+    },
+    {
+      "path": "docs/addr/ADDR-014.md",
+      "sha256": "f671f9c5682ca38f1538aed1b4af7c924e4f70abe09cb76d89ccf21babda61c6"
+    },
+    {
+      "path": "docs/addr/ADDR-015.md",
+      "sha256": "c4e619856db219f0f900bf4dc873ed4ac05273ba07eb96fbfbe37ee7d2025462"
+    },
+    {
+      "path": "docs/ai-sdlc/experiment-execution-scope.md",
+      "sha256": "c2033c4a720f243901c8bf518ac3009508836764c19eee54a5d5671b49c9bf7a"
+    },
+    {
+      "path": "docs/ai-sdlc/independent-architecture-addr.md",
+      "sha256": "1e777209b42963cb99ef3d4f3db4b4f1519e3925ec80c140ac4c6ccb657d4e9d"
+    },
+    {
+      "path": "docs/architecture/db-logical-design.md",
+      "sha256": "7e264fccd4305317ff93a8b6a137102803a6d65b4357a1b8e9d4d99e5bc7cf16"
+    },
+    {
+      "path": "docs/architecture/files/FILE-001.md",
+      "sha256": "2ca867cc995c5509de6c0ba2c1447ce7d27fac298e3245f211bad8a1d71cd2d2"
+    },
+    {
+      "path": "docs/architecture/implementation-task-list.md",
+      "sha256": "e53ec6a1d845fce614d5eaaaaf95911535ab1ab36025d1702f33598c2069a78b"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "9feafa172c2259eb45ed2a68148e43a0d6146d48da2cf0f3e41860200dbd8dba"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "5254cc0cb57bc9c7201c9da34ba84719acc2656e192fb3252c2060869e2637f0"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "dd638590b1a546d67d66586b2412ffaaadde5f5fc184f0df0e6332fd404eb254"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "ba2a98d68bfa1387c8c659f32ac314f532bf3e8416705daf7a180431ece39bec"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "ce42f4c5bab604a29bcdefdcb7e7dab168d1d219cabca56fd0a9846b8d2a0494"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "00ee9d50545bf3c35abb03d4657bb9a16dc4d14189c21acd3ad8c058d15322a6"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope-policy.json",
+      "sha256": "330f7cb6e863d89dc2266611d18e3597a342cb023f5205c9a3ebb8c7cec67c68"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "879166788e70e1c8894d7da4bb0dcbbb80037723f575920a48a46f151d112a60"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "46e89d5c6d1301c96ceb07dce4b3e28a42dc8c7653861ed4d3fa93387557dc96"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+    },
+    {
+      "path": "inputs/minicommerce/provided-project-constraints.md",
+      "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8"
+    },
+    {
+      "path": "reports/addr/implementation-handoff.json",
+      "sha256": "56e2400f6af4775a62cca09952ddbf97a5b24cff0d80ebaee16232483fd86ce9"
+    },
+    {
+      "path": "reports/architecture/addr-request.json",
+      "sha256": "3817717d1b5badf32518aab3a9ecd325354ffb087d53d774f64adb94431cb4a6"
+    },
+    {
+      "path": "reports/architecture/addr-result.json",
+      "sha256": "01c6dc5ba83a499690f50000131beb38e6cd890e9b6ac941383e324ba4c5bf76"
+    },
+    {
+      "path": "reports/architecture/architecture-gate.json",
+      "sha256": "13762f55eed61cb7e084590b10365778f181537315f3c4d89ac7efbe10518f58"
+    },
+    {
+      "path": "reports/architecture/cross-artifact-consistency.md",
+      "sha256": "b071e2c65b794e9f14095677a17cc8b621d7865ae0a9472ba3c45443638751e9"
+    },
+    {
+      "path": "reports/architecture/design-gate.json",
+      "sha256": "d1228ecb88e114e268967cdc085eb738ae450fee46bb14553300c1ef8eb1a655"
+    },
+    {
+      "path": "reports/architecture/design-input.json",
+      "sha256": null
+    },
+    {
+      "path": "reports/architecture/design-manifest.json",
+      "sha256": "79a63e53e5664761850c7c2da65f544f3485d3dc9ca8f0d6be4daa99d22abdcd"
+    },
+    {
+      "path": "reports/requirements/input-mapping.md",
+      "sha256": "29c0325f7de2ef697a25b769f9f9fddcf94624e78ad5ac5b8baafb1c32d02bb2"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

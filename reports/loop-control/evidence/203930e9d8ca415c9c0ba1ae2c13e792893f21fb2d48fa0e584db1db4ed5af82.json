@@ -1,0 +1,15 @@
+﻿{
+    "commands":  [
+                     "docker compose build (exit 0)",
+                     "ruff check . (exit 0)",
+                     "manage.py check (exit 0)",
+                     "makemigrations --check --dry-run (exit 0)",
+                     "docker compose config --quiet (exit 0)"
+                 ],
+    "status":  "PASS",
+    "check_id":  "build",
+    "errors":  [
+
+               ],
+    "audit_scope":  "IMPLEMENTATION"
+}

@@ -1,0 +1,2 @@
+﻿{"action":"RESOLVED","run_id":"RUN-20261216T001912-3ab6e572/arch-quality-2","validation_result":"reports/quality-review/validation-result.json",
+"signature":{"origin_phase":"ARCHITECTURE","classification":"ARCHITECTURE_QUALITY_ISSUE","artifact":"reports/architecture/design-manifest.json; docs/architecture/implementation-task-list.md","requirement_reference":"NFR-OM-11, NFR-OM-01, NFR-OM-18","test_case":"","stable_error_type":"QUALITY_REVIEW_ARCHITECTURE_BLOCKING(QR-ARCH-001,002,003)"}}

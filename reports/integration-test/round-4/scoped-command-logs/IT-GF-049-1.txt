@@ -1,0 +1,895 @@
+{
+ "threshold": "システムエラーの応答（5xx）0件",
+ "server_errors": [
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "DELETE",
+   "uri": "http://app:8000/api/cart/coupon/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/3692272063739246393",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/2121691959355808176",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/4059282777720007480",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/actuator/health",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/me/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/cart/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/cart/860027278306216024",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/cart/items",
+   "param": "",
+   "evidence": "405"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/cart/items/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/cart/items/5044037619835349553",
+   "param": "",
+   "evidence": "405"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/categories/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/orders?page=http%3A%2F%2Fwww.google.com%2F",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/orders/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/orders/1/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/orders/1/2734448365188823320",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/orders/7772214291004281933",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products?keyword=%E3%83%9E%E3%82%B0&sort=http%3A%2F%2Fwww.google.com%2F&page=1&category_id=1",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products/4/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products/724683431941560572",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "PATCH",
+   "uri": "http://app:8000/api/cart/items/2",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "PATCH",
+   "uri": "http://app:8000/api/cart/items/2",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "PATCH",
+   "uri": "http://app:8000/api/cart/items/2/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/login",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/login",
+   "param": "",
+   "evidence": "401"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/login/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/register",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/register",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/register/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/cart/coupon",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/cart/coupon",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/cart/coupon/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/cart/items",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/cart/items/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders/1/cancel",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders/1/cancel/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders/1/payment",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders/1/payment",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/orders/1/payment/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/computeMetadata/v1/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/latest/meta-data/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/metadata/instance",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/metadata/v1",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/opc/v1/instance/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/opc/v2/instance/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-buyer.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/openstack/latest/meta_data.json",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/1974644295166266735",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/5211250658347820174",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/7445365995049140006",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/orders?order_number=http%3A%2F%2Fwww.google.com%2F&status=created&ordered_from=2026-01-01&ordered_to=2030-12-31&email=buyer&page=1",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/orders/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/orders/1/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/orders/1/6453233692149057084",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/orders/1/actuator/health",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/orders/8919408078077156882",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/skus?sku=http%3A%2F%2Fwww.google.com%2Fsearch%3Fq%3DZAP&product_name=%E3%83%9E%E3%82%B0&supplier_code=SUP-001&low_stock_only=false&page=1",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/admin/skus/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/274342921980239934",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/auth/me/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/categories/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products?keyword=%E3%83%9E%E3%82%B0&sort=http%3A%2F%2Fwww.google.com%2F&page=1&category_id=1",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products/4/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "GET",
+   "uri": "http://app:8000/api/products/8687669121784000953",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/cancel",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/cancel/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/deliver",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/deliver/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/ship",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/ship",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/admin/orders/1/ship/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/login",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/login",
+   "param": "",
+   "evidence": "401"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/login/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/register",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/register",
+   "param": "",
+   "evidence": "409"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/api/auth/register/",
+   "param": "",
+   "evidence": "404"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/computeMetadata/v1/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/latest/meta-data/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/metadata/instance",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/metadata/v1",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/opc/v1/instance/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/opc/v2/instance/",
+   "param": "",
+   "evidence": "400"
+  },
+  {
+   "report": "zap-api-admin.json",
+   "alert": "A Client Error response code was returned by the server",
+   "pluginid": "100000",
+   "method": "POST",
+   "uri": "http://app:8000/openstack/latest/meta_data.json",
+   "param": "",
+   "evidence": "400"
+  }
+ ],
+ "problems": [],
+ "reports_sha256": {
+  "zap-full-buyer.json": "55b9fc4ebfab90e9153d7e77931468bc20539f23c6f81656234344f8186171e9",
+  "zap-full-admin.json": "98a455d20f1b33dbd24d5b2092346b5237ed5af04bde4dc9e5c4b81071d1cd50",
+  "zap-api-buyer.json": "eb65588a5b30c49c4921744d684f8fc49ce1d057287f26889b72ef46407f565d",
+  "zap-api-admin.json": "0a26d7a4261c5313d102188d3ca191b979c8903e96bce6557d4a9491c18d5444"
+ }
+}
+システムエラーの応答：98件、結果の問題：0件

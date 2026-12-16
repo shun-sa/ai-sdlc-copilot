@@ -1,0 +1,674 @@
+{
+  "version": 1,
+  "issues": {
+    "UNRESOLVED-1509b079e3ffaee7": {
+      "issue_id": "UNRESOLVED-1509b079e3ffaee7",
+      "signature": {
+        "origin_phase": "ARCHITECTURE",
+        "classification": "ARCHITECTURE_QUALITY_ISSUE",
+        "artifact": "reports/architecture/design-manifest.json; docs/architecture/implementation-task-list.md",
+        "requirement_reference": "NFR-OM-11, NFR-OM-01, NFR-OM-18",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_ARCHITECTURE_BLOCKING(QR-ARCH-001,002,003)"
+      },
+      "impact": "FINAL manifestの日本語欠損によりADDR引渡しが読めない。NFR-OM-11ログ出力のTask未割当、Task依存不整合で実装順序が破綻する",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/arch-quality-1",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Unresolved blocking Quality Review Issue(s): 3"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/b8b1e6730c010ffa2b4ae13885209d72217e6ab5694b91371f159789efd4ac4a.json",
+            "sha256": "b8b1e6730c010ffa2b4ae13885209d72217e6ab5694b91371f159789efd4ac4a"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/arch-quality-2",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/1c2b070ad1a923922500b33d4de8a9ec2fb33e56a871e0c979891e9cc767be1a.json",
+            "sha256": "1c2b070ad1a923922500b33d4de8a9ec2fb33e56a871e0c979891e9cc767be1a"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-9b228d4582496a18": {
+      "issue_id": "UNRESOLVED-9b228d4582496a18",
+      "signature": {
+        "origin_phase": "ADDR",
+        "classification": "ARCHITECTURE_QUALITY_ISSUE",
+        "artifact": "docs/addr/ADDR-008.md; docs/addr/ADDR-006.md; docs/addr/ADDR-011.md",
+        "requirement_reference": "FR-060, FR-001..FR-045",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_ADDR_BLOCKING(QR-ADDR-001,002,003)"
+      },
+      "impact": "API応答項目名未確定で試験と実装が食い違う。ADDR-006のTask担当が実装タスク一覧と矛盾。--resetとWeb操作の同時実行でデッドロックの恐れ",
+      "recommended_route": "ADDR",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/addr-quality-1",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Unresolved blocking Quality Review Issue(s): 3"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/27474d3f8aa284b4d50d64f5d74f3a289b56259f0c43d7a18807160f6256dbdb.json",
+            "sha256": "27474d3f8aa284b4d50d64f5d74f3a289b56259f0c43d7a18807160f6256dbdb"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/addr-quality-3-a",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/daf8a9d8a9bea330252c6597dc6daa3b879886fecb07e2b9cbb22c02834b261b.json",
+            "sha256": "daf8a9d8a9bea330252c6597dc6daa3b879886fecb07e2b9cbb22c02834b261b"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-697f2045899334c8": {
+      "issue_id": "UNRESOLVED-697f2045899334c8",
+      "signature": {
+        "origin_phase": "ADDR",
+        "classification": "MISSING_BEHAVIOR_COVERAGE",
+        "artifact": "docs/addr/ADDR-002.md; docs/addr/ADDR-011.md; docs/addr/ADDR-001.md",
+        "requirement_reference": "FR-060, CMN-19",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_ADDR_BLOCKING(QR-ADDR-009)"
+      },
+      "impact": "--reset実行中・直前の画面要求がSessionInterruptedで400となり、FR-060 6.26.9（逐次実行と同じ結果）とCMN-19に反する",
+      "recommended_route": "ADDR",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/addr-quality-2",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/335e2ca44ea64a2939b3dec650af3292c1d0984fd360ce4dce1b5bdac67cc216.json",
+            "sha256": "335e2ca44ea64a2939b3dec650af3292c1d0984fd360ce4dce1b5bdac67cc216"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/addr-quality-3-b",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/daf8a9d8a9bea330252c6597dc6daa3b879886fecb07e2b9cbb22c02834b261b.json",
+            "sha256": "daf8a9d8a9bea330252c6597dc6daa3b879886fecb07e2b9cbb22c02834b261b"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-92c56ab6eb65f7f2": {
+      "issue_id": "UNRESOLVED-92c56ab6eb65f7f2",
+      "signature": {
+        "origin_phase": "ARCHITECTURE",
+        "classification": "ARCHITECTURE_QUALITY_ISSUE",
+        "artifact": "docs/architecture/implementation-task-list.md; reports/architecture/design-manifest.json",
+        "requirement_reference": "NFR-EN-08",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-001)"
+      },
+      "impact": "本番Web/APサーバー未選定のため全イメージが runserver --insecure で起動し、NFR-EN-08（STATIC_QUALITY実施対象）に反する",
+      "recommended_route": "ARCHITECTURE",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-quality-1-a",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/60b9a1d567729958264fc223752ea4bfb9195211d15574ada9c869dc69a65461.json",
+            "sha256": "60b9a1d567729958264fc223752ea4bfb9195211d15574ada9c869dc69a65461"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/arch-quality-3",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/d1adda6184bc7c46cea6172d02f61bc6525265e0c0884e566d52ee6fdbf5e0d4.json",
+            "sha256": "d1adda6184bc7c46cea6172d02f61bc6525265e0c0884e566d52ee6fdbf5e0d4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-a25f136dca55d277": {
+      "issue_id": "UNRESOLVED-a25f136dca55d277",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+        "artifact": "pytest.ini; conftest.py",
+        "requirement_reference": "NFR-EN-11",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-002)"
+      },
+      "impact": "pytest基盤がADDR-007（各アプリのtests/）と矛盾し、Runnerのapp/実行時にテストIDが一致しない。ルートconftest/testsがruff対象外",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-quality-1-b",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: architecture-quality",
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/60b9a1d567729958264fc223752ea4bfb9195211d15574ada9c869dc69a65461.json",
+            "sha256": "60b9a1d567729958264fc223752ea4bfb9195211d15574ada9c869dc69a65461"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-quality-3-b",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/7c62bf4708df13aa27cd33ffd142282861e2efcf275eff80ce3f87665e06c1e5.json",
+            "sha256": "7c62bf4708df13aa27cd33ffd142282861e2efcf275eff80ce3f87665e06c1e5"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-50d45049af45a31b": {
+      "issue_id": "UNRESOLVED-50d45049af45a31b",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+        "artifact": "app/common/middleware.py; app/accounts/middleware.py; app/web/errors.py; app/config/settings.py",
+        "requirement_reference": "NFR-OM-01, NFR-OM-11",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-010)"
+      },
+      "impact": "ミドルウェア段階のDB障害で500を返すがLOG-02が出ず、障害が記録されない（NFR-OM-01/11、ADDR-010違反）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-quality-2",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/e8f380b17e20a61eee1faec84acf3ba7ab3a7e28c9383a83daadd77e0a835af3.json",
+            "sha256": "e8f380b17e20a61eee1faec84acf3ba7ab3a7e28c9383a83daadd77e0a835af3"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-quality-3-010",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/7c62bf4708df13aa27cd33ffd142282861e2efcf275eff80ce3f87665e06c1e5.json",
+            "sha256": "7c62bf4708df13aa27cd33ffd142282861e2efcf275eff80ce3f87665e06c1e5"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-30854b5b4dd7d728": {
+      "issue_id": "UNRESOLVED-30854b5b4dd7d728",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/accounts/services.py",
+        "requirement_reference": "FR-001",
+        "test_case": "accounts/tests/unit/test_services.py::test_normalize_email_does_not_change_non_english_letters",
+        "stable_error_type": "email_normalization_non_ascii_lowercase"
+      },
+      "impact": "メールアドレス正規化がA〜Z以外も小文字化し、ケルビン記号等が別アドレスと同一視される（D-01-02、CMN-15違反）。単体テスト1件FAIL",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/unit-validator-1",
+          "repair": "",
+          "errors": [
+            "unit_test: command exit code 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/UNIT_TEST-unit_test.json",
+            "path": "reports/loop-control/evidence/0a9c96b14c0e149aa05081d9a01a6b1e8b860140c4dfa7a6e26d132dfc2f4ad7.json",
+            "sha256": "0a9c96b14c0e149aa05081d9a01a6b1e8b860140c4dfa7a6e26d132dfc2f4ad7"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/unit-validator-2",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/UNIT_TEST-unit_test.json",
+            "path": "reports/loop-control/evidence/1788f1765a0aa30640940c01d2b2b961e403208512bb718402e00d7ca506fabd.json",
+            "sha256": "1788f1765a0aa30640940c01d2b2b961e403208512bb718402e00d7ca506fabd"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-c2ea98e13c726303": {
+      "issue_id": "UNRESOLVED-c2ea98e13c726303",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/web/static/web/css/site.css",
+        "requirement_reference": "NFR-US-02",
+        "test_case": "IT-077",
+        "stable_error_type": "horizontal_scroll_at_1280x720"
+      },
+      "impact": "1280x720表示で14画面中7画面に横スクロールが発生（NFR-US-02違反）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-validator-1-def01",
+          "repair": "",
+          "errors": [
+            "integration_test: command exit code 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-integration_test.json",
+            "path": "reports/loop-control/evidence/b8abfb3def76a4f9ae365b74eaf94029715858e4f6f8799cb4eeb913528e94a0.json",
+            "sha256": "b8abfb3def76a4f9ae365b74eaf94029715858e4f6f8799cb4eeb913528e94a0"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-validator-round5-def01",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-integration_test.json",
+            "path": "reports/loop-control/evidence/c1ac2d6a55aee81638a0acd847b024c8d53e0117e3e071fd6bc65ce848ac8b79.json",
+            "sha256": "c1ac2d6a55aee81638a0acd847b024c8d53e0117e3e071fd6bc65ce848ac8b79"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-753954b0b08d253c": {
+      "issue_id": "UNRESOLVED-753954b0b08d253c",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/requirements.txt",
+        "requirement_reference": "NFR-SC-11",
+        "test_case": "IT-112",
+        "stable_error_type": "dependency_known_vulnerability_cvss7"
+      },
+      "impact": "djangorestframework 3.16.1にCVSS7.0以上の既知脆弱性3件（NFR-SC-11/VUL-09違反）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-validator-1-def02",
+          "repair": "",
+          "errors": [
+            "integration_test: command exit code 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-integration_test.json",
+            "path": "reports/loop-control/evidence/b8abfb3def76a4f9ae365b74eaf94029715858e4f6f8799cb4eeb913528e94a0.json",
+            "sha256": "b8abfb3def76a4f9ae365b74eaf94029715858e4f6f8799cb4eeb913528e94a0"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-validator-round5-def02",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-integration_test.json",
+            "path": "reports/loop-control/evidence/c1ac2d6a55aee81638a0acd847b024c8d53e0117e3e071fd6bc65ce848ac8b79.json",
+            "sha256": "c1ac2d6a55aee81638a0acd847b024c8d53e0117e3e071fd6bc65ce848ac8b79"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-14dd3c87d11c6859": {
+      "issue_id": "UNRESOLVED-14dd3c87d11c6859",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+        "artifact": "app/common/api.py",
+        "requirement_reference": "NFR-OM-01, NFR-SC-10",
+        "test_case": "",
+        "stable_error_type": "SECURITY_REVIEW_IMPLEMENTATION_BLOCKING(SR-IMPL-005)"
+      },
+      "impact": "2.5MiB超のJSON本文で未認証APIを含め500とLOG-02が発生し、外部から監視アラートを誘発できる（ADDR-008・LOG-02出力条件に反する）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-security-5",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: cross-phase-security-consistency",
+            "Applicable criterion is not PASS: error-logging",
+            "Unresolved blocking Security Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/a764818c7c84ef89b4ca00042fe3b253452ad683fb86d7ce1d5f533ccf9eab53.json",
+            "sha256": "a764818c7c84ef89b4ca00042fe3b253452ad683fb86d7ce1d5f533ccf9eab53"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-assurance-8-005",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/IMPLEMENTATION-security.json",
+            "path": "reports/loop-control/evidence/1ba94207d3274769e3bb00843c60865e17b79fd16a5b3b081fe2272c1a8be602.json",
+            "sha256": "1ba94207d3274769e3bb00843c60865e17b79fd16a5b3b081fe2272c1a8be602"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-2d14dee46d8a69cd": {
+      "issue_id": "UNRESOLVED-2d14dee46d8a69cd",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "INPUT_VALIDATION_ISSUE",
+        "artifact": "app/common/values.py; app/common/api.py; app/web/screen.py",
+        "requirement_reference": "NFR-SC-04",
+        "test_case": "",
+        "stable_error_type": "SECURITY_REVIEW_IMPLEMENTATION_BLOCKING(SR-IMPL-006)"
+      },
+      "impact": "NUL文字・孤立サロゲートが検証を通過しDBでDataError/UnicodeEncodeError→500・LOG-02。認証なしで監視アラートを誘発可能（NFR-SC-04違反）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-security-6-006",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: cross-phase-security-consistency",
+            "Applicable criterion is not PASS: error-logging",
+            "Applicable criterion is not PASS: input-validation-injection",
+            "Unresolved blocking Security Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/dae6302f863660ce917a5b5aad74ed14d4dfcb219b30823a06e28593772b0546.json",
+            "sha256": "dae6302f863660ce917a5b5aad74ed14d4dfcb219b30823a06e28593772b0546"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-assurance-8-006",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/IMPLEMENTATION-security.json",
+            "path": "reports/loop-control/evidence/1ba94207d3274769e3bb00843c60865e17b79fd16a5b3b081fe2272c1a8be602.json",
+            "sha256": "1ba94207d3274769e3bb00843c60865e17b79fd16a5b3b081fe2272c1a8be602"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-631dbd1f4c3e0281": {
+      "issue_id": "UNRESOLVED-631dbd1f4c3e0281",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+        "artifact": "app/common/api.py",
+        "requirement_reference": "NFR-OM-01",
+        "test_case": "",
+        "stable_error_type": "SECURITY_REVIEW_IMPLEMENTATION_BLOCKING(SR-IMPL-007)"
+      },
+      "impact": "深い入れ子JSONでRecursionError→500・LOG-02（ADDR-008の解析不能本文はVALIDATION_ERRORに反する）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-security-6-007",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: cross-phase-security-consistency",
+            "Applicable criterion is not PASS: error-logging",
+            "Applicable criterion is not PASS: input-validation-injection",
+            "Unresolved blocking Security Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/dae6302f863660ce917a5b5aad74ed14d4dfcb219b30823a06e28593772b0546.json",
+            "sha256": "dae6302f863660ce917a5b5aad74ed14d4dfcb219b30823a06e28593772b0546"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-assurance-8-007",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/IMPLEMENTATION-security.json",
+            "path": "reports/loop-control/evidence/1ba94207d3274769e3bb00843c60865e17b79fd16a5b3b081fe2272c1a8be602.json",
+            "sha256": "1ba94207d3274769e3bb00843c60865e17b79fd16a5b3b081fe2272c1a8be602"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-4308d6a3baf50331": {
+      "issue_id": "UNRESOLVED-4308d6a3baf50331",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "EXPECTED_BEHAVIOR_MISMATCH",
+        "artifact": "app/accounts/services.py",
+        "requirement_reference": "FR-002",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-017)"
+      },
+      "impact": "ログインで不正文字入力が400と項目別理由になり、認証失敗(E-002-02)と区別され監査ログも記録されない（FR-002 6.2.3、BR-UC-002-002、AC-UC-002-005違反）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-quality-7",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: cross-phase-consistency",
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/IMPLEMENTATION-quality-qr017.json",
+            "path": "reports/loop-control/evidence/4ca63c64b7e5c736c7a7836c81c01ddaee95fc138b6c62a7b69a510d31c682d8.json",
+            "sha256": "4ca63c64b7e5c736c7a7836c81c01ddaee95fc138b6c62a7b69a510d31c682d8"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/impl-assurance-8-017",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/IMPLEMENTATION-quality.json",
+            "path": "reports/loop-control/evidence/5fecb576b47c4472c4209b5259e8be1d6bf4c3add1be59208a1ef88302c3bd25.json",
+            "sha256": "5fecb576b47c4472c4209b5259e8be1d6bf4c3add1be59208a1ef88302c3bd25"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-050cbf4f689ef061": {
+      "issue_id": "UNRESOLVED-050cbf4f689ef061",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+        "artifact": "reports/integration-test/integration-test-plan.json; app/cart/tests/integration/test_cart_integration.py; DAST openapi-buyer.json",
+        "requirement_reference": "FR-004, FR-025, NFR-SC-29",
+        "test_case": "IT-GF-039, IT-GF-040",
+        "stable_error_type": "QUALITY_REVIEW_INTEGRATION_TEST_BLOCKING(QR-IT-001,002,003)"
+      },
+      "impact": "2ケースの期待値が文字化けで検証不能、クーポン解除後の再計算AC未検証、DAST API網羅が24中22",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-quality-1",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: integration-test-quality",
+            "Unresolved blocking Quality Review Issue(s): 3"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-quality-cycle0.json",
+            "path": "reports/loop-control/evidence/dfbdf083091db11bab177987a01da0a7a07bfbf77e000f35781271c6caf1e823.json",
+            "sha256": "dfbdf083091db11bab177987a01da0a7a07bfbf77e000f35781271c6caf1e823"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-quality-2",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-quality.json",
+            "path": "reports/loop-control/evidence/8be8bda1aa015d2a6dffff54be979aa02896e79dde7e831ead75557f038a68ee.json",
+            "sha256": "8be8bda1aa015d2a6dffff54be979aa02896e79dde7e831ead75557f038a68ee"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-edabec3f57e96c69": {
+      "issue_id": "UNRESOLVED-edabec3f57e96c69",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": ".env.example; README.md",
+        "requirement_reference": "NFR-SC-07",
+        "test_case": "IT-GF-053",
+        "stable_error_type": "db_user_secret_in_env_example"
+      },
+      "impact": "秘密情報に含まれるDB利用者名が.env.example/READMEの記入例としてリポジトリに含まれる（NFR-SC-07、ADDR-013違反）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-validator-3-def03",
+          "repair": "",
+          "errors": [
+            "integration_test: command exit code 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-validator-def03.json",
+            "path": "reports/loop-control/evidence/b8abfb3def76a4f9ae365b74eaf94029715858e4f6f8799cb4eeb913528e94a0.json",
+            "sha256": "b8abfb3def76a4f9ae365b74eaf94029715858e4f6f8799cb4eeb913528e94a0"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-20261216T001912-3ab6e572/it-validator-round9-def03",
+          "repair": "",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/INTEGRATION_TEST-validator-round9.json",
+            "path": "reports/loop-control/evidence/c1ac2d6a55aee81638a0acd847b024c8d53e0117e3e071fd6bc65ce848ac8b79.json",
+            "sha256": "c1ac2d6a55aee81638a0acd847b024c8d53e0117e3e071fd6bc65ce848ac8b79"
+          }
+        }
+      ]
+    }
+  }
+}

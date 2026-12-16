@@ -1,0 +1,61 @@
+{# trace: ADDR-008, ADDR-014, ADDR-009 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}注文詳細（管理）{% endblock %}
+{% block content %}
+<h1>注文詳細（管理）</h1>
+<h2>購入者</h2>
+<dl class="detail">
+  <dt>利用者ID</dt><dd>{{ bundle.order.user.pk }}</dd>
+  <dt>氏名</dt><dd>{{ bundle.order.user.name }}</dd>
+  <dt>メールアドレス</dt><dd>{{ bundle.order.user.email }}</dd>
+</dl>
+{% include "web/_order_body.html" with show_actor_id=True %}
+<h2>決済記録</h2>
+{% if bundle.payments %}
+<table class="list">
+  <thead><tr><th>処理日時</th><th>決済結果</th><th>金額</th><th>取引参照番号</th></tr></thead>
+  <tbody>
+  {% for record in bundle.payments %}
+    <tr><td>{{ record.processed_at|datetime_jp }}</td><td>{{ record.result|payment_label }}</td><td>{{ record.amount|yen }}</td><td>{{ record.transaction_reference|dash }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>決済記録はありません。</p>
+{% endif %}
+{% if bundle.order.status == "paid" %}
+  <p class="notice">支払済の注文です。キャンセルした場合、返金は本システム外で5営業日以内に行ってください。</p>
+{% endif %}
+{% if bundle.can_ship %}
+<form method="post" action="{% url 'web:admin-order-ship' bundle.order.pk %}" data-once
+      data-confirm="注文 {{ bundle.order.order_number }} を出荷済にします。よろしいですか？">
+  {% csrf_token %}
+  <input type="hidden" name="return_to" value="{% url 'web:admin-order-detail' bundle.order.pk %}">
+  <input type="hidden" name="back" value="{{ back }}">
+  <label for="tracking_number">配送伝票番号（任意）</label>
+  <input type="text" id="tracking_number" name="tracking_number" value="{{ tracking_input }}">
+  {% if tracking_error %}<span class="field-error">{{ tracking_error }}</span>{% endif %}
+  <button type="submit">出荷登録</button>
+</form>
+{% endif %}
+{% if bundle.can_deliver %}
+<form method="post" action="{% url 'web:admin-order-deliver' bundle.order.pk %}" data-once
+      data-confirm="注文 {{ bundle.order.order_number }} を配達完了にします。よろしいですか？">
+  {% csrf_token %}
+  <input type="hidden" name="return_to" value="{% url 'web:admin-order-detail' bundle.order.pk %}">
+  <input type="hidden" name="back" value="{{ back }}">
+  <button type="submit">配達完了登録</button>
+</form>
+{% endif %}
+{% if bundle.can_cancel %}
+<form method="post" action="{% url 'web:admin-order-cancel' bundle.order.pk %}" data-once
+      data-confirm="注文 {{ bundle.order.order_number }} をキャンセルし、在庫を戻します。よろしいですか？{% if bundle.order.status == 'paid' %}{{ refund_note }}{% endif %}">
+  {% csrf_token %}
+  <input type="hidden" name="return_to" value="{% url 'web:admin-order-detail' bundle.order.pk %}">
+  <input type="hidden" name="back" value="{{ back }}">
+  <button type="submit">キャンセル</button>
+</form>
+{% endif %}
+<p><a href="{{ back_url }}">注文一覧へ戻る</a></p>
+{% endblock %}

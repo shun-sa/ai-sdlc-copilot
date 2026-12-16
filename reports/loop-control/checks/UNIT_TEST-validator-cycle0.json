@@ -1,0 +1,71 @@
+{
+  "status": "FAIL",
+  "test_summary": {
+    "total": 705,
+    "passed": 703,
+    "failed": 2,
+    "errors": 0,
+    "skipped": 0,
+    "skipped_tests": []
+  },
+  "coverage": {
+    "statements": 99.36,
+    "branches": 98.39,
+    "functions": 98.81,
+    "lines": 99.36
+  },
+  "criteria": [
+    "boundary-value",
+    "database",
+    "exception",
+    "invalid-input",
+    "normal-case",
+    "security"
+  ],
+  "errors": [
+    "Test pass rate is 99.72%, required >= 100.00%.",
+    "Failed tests: 2, allowed: 0.",
+    "Criterion failed: database",
+    "Criterion failed: invalid-input",
+    "UT-DEF-001: defect is unresolved.",
+    "UT-DEF-001: Regression rerun 'target_test' is not PASS.",
+    "UT-DEF-001: Regression rerun 'related_tests' is not PASS.",
+    "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+    "UT-ACC-043: execution-target result must PASS, including NOT_RUN/BLOCKED/SKIPPED"
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "execution_summary": {
+    "planned_total": 406,
+    "execution_target_total": 397,
+    "excluded_total": 9,
+    "excluded_case_ids": [
+      "UT-EXC-001",
+      "UT-EXC-002",
+      "UT-EXC-003",
+      "UT-EXC-004",
+      "UT-EXC-005",
+      "UT-EXC-006",
+      "UT-EXC-007",
+      "UT-EXC-008",
+      "UT-EXC-009"
+    ],
+    "passed": 396,
+    "all_planned_pass_rate": 97.54,
+    "execution_pass_rate": 99.75,
+    "by_result": {
+      "PASS": 396,
+      "FAIL": 1,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 9
+    },
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

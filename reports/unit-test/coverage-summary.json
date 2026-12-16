@@ -1,0 +1,29 @@
+{
+  "total": {
+    "statements": {
+      "covered": 3618,
+      "total": 3640,
+      "pct": 99.4
+    },
+    "branches": {
+      "covered": 877,
+      "total": 890,
+      "pct": 98.54
+    },
+    "functions": {
+      "covered": 339,
+      "total": 343,
+      "pct": 98.83
+    },
+    "lines": {
+      "covered": 3618,
+      "total": 3640,
+      "pct": 99.4
+    }
+  },
+  "tool": "coverage.py 7.10.7（branch=True）",
+  "source": "reports/unit-test/coverage.json",
+  "source_sha256": "8b79ede10073bee5513bd6751e668b3e6e9e062084f71778a4ab49a3cf8ca077",
+  "source_timestamp": "2026-12-17T01:34:50.001312",
+  "measured_files": 83
+}

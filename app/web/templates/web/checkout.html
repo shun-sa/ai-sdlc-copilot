@@ -1,0 +1,71 @@
+{# trace: ADDR-008, ADDR-014 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}注文手続き{% endblock %}
+{% block content %}
+<h1>注文手続き（配送先入力・確認）</h1>
+<h2>注文内容</h2>
+<table class="list">
+  <thead><tr><th>商品名</th><th>規格名</th><th>SKU</th><th>単価</th><th>数量</th><th>明細金額</th></tr></thead>
+  <tbody>
+  {% for line in cart.items %}
+    <tr><td>{{ line.product_name }}</td><td>{{ line.spec_name }}</td><td>{{ line.sku }}</td><td>{{ line.unit_price|price_pair }}</td><td>{{ line.quantity }}</td><td>{{ line.line_amount|yen }}（税抜）</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p>合計点数：{{ cart.total_quantity }}点</p>
+<h2>クーポン</h2>
+{% if cart.coupon %}
+  <p>{{ cart.coupon.code }} {{ cart.coupon.name }} {{ cart.coupon|discount_text }}（{% if cart.coupon.applicable %}適用中{% else %}適用条件を満たしていません{% endif %}）</p>
+  {% if not cart.coupon.applicable %}
+    <p class="warning">適用中のクーポンは適用条件を満たしていません（{{ cart.coupon.inapplicable_reason|inapplicable_label }}）。カートでクーポンを解除するか、条件を満たしてから注文してください。</p>
+  {% endif %}
+{% else %}
+  <p>クーポンなし</p>
+{% endif %}
+<h2>金額</h2>
+{% include "web/_breakdown.html" with amounts=cart.breakdown %}
+<p class="hint">注文を確定すると在庫を確保します。金額は注文確定時点の価格で確定します。</p>
+
+<h2>配送先</h2>
+<form method="post" action="{% url 'web:checkout' %}" data-once novalidate
+      data-confirm="合計（税込）{{ confirm_total }}円で注文を確定します。よろしいですか？">
+  {% csrf_token %}
+  <input type="hidden" name="return_to" value="{% url 'web:checkout' %}">
+  <p>
+    <label for="recipient_name">受取人氏名<span class="required">（必須）</span></label>
+    <input type="text" id="recipient_name" name="recipient_name" value="{{ form.recipient_name }}">
+    {% for reason in field_errors|field_errors:"recipient_name" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="postal_code">郵便番号<span class="required">（必須）</span></label>
+    <input type="text" id="postal_code" name="postal_code" value="{{ form.postal_code }}" placeholder="123-4567">
+    {% for reason in field_errors|field_errors:"postal_code" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="prefecture">都道府県<span class="required">（必須）</span></label>
+    <select id="prefecture" name="prefecture">
+      <option value="">選択してください</option>
+      {% for code, name in prefectures %}<option value="{{ code }}"{% if form.prefecture == code %} selected{% endif %}>{{ name }}</option>{% endfor %}
+    </select>
+    {% for reason in field_errors|field_errors:"prefecture" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="address1">住所1（市区町村・番地）<span class="required">（必須）</span></label>
+    <input type="text" id="address1" name="address1" value="{{ form.address1 }}" size="50">
+    {% for reason in field_errors|field_errors:"address1" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="address2">住所2（建物名・部屋番号）</label>
+    <input type="text" id="address2" name="address2" value="{{ form.address2 }}" size="50">
+    {% for reason in field_errors|field_errors:"address2" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="phone_number">電話番号<span class="required">（必須）</span></label>
+    <input type="text" id="phone_number" name="phone_number" value="{{ form.phone_number }}" placeholder="03-1234-5678">
+    {% for reason in field_errors|field_errors:"phone_number" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <button type="submit">注文を確定する</button>
+</form>
+<p><a href="{% url 'web:cart' %}">カートに戻る</a></p>
+{% endblock %}

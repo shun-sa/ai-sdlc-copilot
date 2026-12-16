@@ -1,0 +1,801 @@
+{
+  "status": "SUCCESS",
+  "result": "SUCCESS",
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "source_revision": "c2c3c14e027d4404dc7fbb5dde0cf4ed0b84a98e+requirements-worktree-RUN-20261216T001912-3ab6e572",
+  "design_input_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "output_artifacts": [
+    {
+      "addr_id": "ADDR-017",
+      "path": "docs/addr/ADDR-017.md",
+      "sha256": "f54eb117ff6557c3c82ab37018e95d2f3d46a921342aeba786841cd86a4fd792"
+    }
+  ],
+  "addr_creation_results": [
+    {
+      "candidate_key": "CK-01",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-001",
+      "design_type": "権限・認証",
+      "reason": "既存ACTIVEのADDR-001（design_type 権限・認証、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-02",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-002",
+      "design_type": "権限・認証",
+      "reason": "既存ACTIVEのADDR-002（design_type 権限・認証、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。今回、SR-ADDR-002（LOW）を受けてADDR-002の1章・3章・4章を同じIDで改訂した：応答時のセッション保存のUpdateErrorは、当該セッションキーの行の不在を再照会で確認できた場合だけCookie削除で業務処理の応答を返し、照会失敗・行が存在する場合（DB接続断等）はシステムエラー（画面SCR-901、API INTERNAL_ERROR 500）とLOG-02（型名・発生箇所だけ。セッションキー・Cookie値を出さない）とする。中心判断（Django標準セッション・400にしない並行削除の扱い）は変更しない。"
+    },
+    {
+      "candidate_key": "CK-03",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-003",
+      "design_type": "非機能",
+      "reason": "既存ACTIVEのADDR-003（design_type 非機能、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-04",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-004",
+      "design_type": "外部インターフェース",
+      "reason": "既存ACTIVEのADDR-004（design_type 外部インターフェース、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-05",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-005",
+      "design_type": "外部インターフェース",
+      "reason": "既存ACTIVEのADDR-005（design_type 外部インターフェース、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-06",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-006",
+      "design_type": "非機能",
+      "reason": "既存ACTIVEのADDR-006（design_type 非機能、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-07",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-007",
+      "design_type": "非機能",
+      "reason": "既存ACTIVEのADDR-007（design_type 非機能、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-08",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-008",
+      "design_type": "外部インターフェース",
+      "reason": "既存ACTIVEのADDR-008（design_type 外部インターフェース、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。今回、QR-IMPL-008（LOW）を受けてADDR-008 4章にクエリ全項目共通の「0文字（CMN-15の空白除去後を含む）は省略と同じ」規則を追加し、SR-IMPL-002（LOW・参考）を受けてOPTIONSも未定義メソッドとして405とし、DRFのメタデータを返さない（DEFAULT_METADATA_CLASS=None）ことを同じIDで明記した。エンドポイント・項目・コードは変更しない。"
+    },
+    {
+      "candidate_key": "CK-09",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-009",
+      "design_type": "外部インターフェース",
+      "reason": "既存ACTIVEのADDR-009（design_type 外部インターフェース、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-10",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-010",
+      "design_type": "非機能",
+      "reason": "既存ACTIVEのADDR-010（design_type 非機能、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。今回、QR-ADDR-009に合わせ、実装タスク一覧 版1.2でLOG-01の完了条件が追加されたTASK-006・TASK-007・TASK-009・TASK-014を2章・5章の参照へ加え、関連ADDRにADDR-017（Web/APサーバー自身のログの接続）を追記した。判断内容は変更しない。"
+    },
+    {
+      "candidate_key": "CK-11",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-011",
+      "design_type": "バッチ",
+      "reason": "既存ACTIVEのADDR-011（design_type バッチ、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-12",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-012",
+      "design_type": "非機能",
+      "reason": "既存ACTIVEのADDR-012（design_type 非機能、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-13",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-013",
+      "design_type": "非機能",
+      "reason": "既存ACTIVEのADDR-013（design_type 非機能、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。今回、関連ADDRにADDR-017（本書4章の規則に従う本番Web/APサーバー・HTTPS関連の環境変数の追加）を追記した。ADDR-013の項目・既定値・公開範囲は変更しない。"
+    },
+    {
+      "candidate_key": "CK-14",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-014",
+      "design_type": "画面",
+      "reason": "既存ACTIVEのADDR-014（design_type 画面、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-15",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": false,
+      "addr_id": null,
+      "existing_addr_id": "ADDR-015",
+      "design_type": "権限・認証",
+      "reason": "既存ACTIVEのADDR-015（design_type 権限・認証、前回の実装引渡しGate済み）で判断済み。今回のFINAL設計（論理DB設計 版1.1はEntity・属性・関連・制約が不変、実装タスク一覧 版1.2の変更はCK-16の追加・TASK-007の依存・LOG-01の完了条件）でも判断の前提が変わらないため、新規ADDRは作成しない（既存IDは本requestの予約プール外のためoutput_artifactsに含めず、existing_addr_artifactsで改訂後のhashを返す）。QR-ADDR-009に合わせ2章の参照版を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新した。"
+    },
+    {
+      "candidate_key": "CK-16",
+      "target_id": "MINICOMMERCE-APP",
+      "needed": true,
+      "addr_id": "ADDR-017",
+      "design_type": "非機能",
+      "reason": "NFR-EN-08はWeb/APサーバーを設計で選定するとし本番での開発用サーバーを禁じるが、製品（gunicorn・waitress・uvicorn等）、ENV-01とENV-02の起動の切替、デバッグ無効時の静的配信（WhiteNoise・別コンテナ・開発用サーバーの非安全オプション）、HTTPSリダイレクト・HSTS・TLS終端配下のHTTPS判定の担い手（本番基盤・アプリの設定口）に現実的な複数案があり、TASK-001の起動構成とTASK-021の環境別設定一覧、NFR-SC-10（製品名の露出）・NFR-SC-06（サーバー自身のログ）・NFR-EN-12（ライセンス）に影響するため作成。Assuranceの引継ぎ（QR-IMPL-001、SR-IMPL-003、QR-ARCH-011、SR-ARCH-004、SR-ARCH-WP-01〜WP-04）を判断基準とした。決定：ENV-01・ENV-02とも同じ起動コマンドでwaitress 3.0.2（ZPL 2.1、依存なし、ident空でServerヘッダーなし、アクセスログなし、waitressロガーは警告以上を発生元・重要度だけ）を用い、静的ファイルはWhiteNoise 6.12.0（MIT）がweb/staticだけを同じプロセスで配信し、TLS終端は本番基盤、HTTPSリダイレクト・HSTSは本番安全側の既定値を持つ環境変数（SECURE_SSL_REDIRECT、SECURE_HSTS_SECONDS、TRUSTED_PROXY、WAITRESS_THREADS）とする。TASK-001の「ENV-01の起動方式と区別できること」は、起動コマンドを共通にして環境変数とビルド引数INSTALL_DEVで区別する形で満たし、Task本文の変更を要しない（製品・切替方法はTask自体がCK-16に委ねている）。"
+    }
+  ],
+  "unused_addr_ids": [
+    "ADDR-018",
+    "ADDR-019",
+    "ADDR-020",
+    "ADDR-021",
+    "ADDR-022",
+    "ADDR-023",
+    "ADDR-024",
+    "ADDR-025",
+    "ADDR-026",
+    "ADDR-027",
+    "ADDR-028",
+    "ADDR-029",
+    "ADDR-030",
+    "ADDR-031",
+    "ADDR-032",
+    "ADDR-033"
+  ],
+  "artifact_link_updates": [
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-017",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-001",
+        "TASK-021"
+      ]
+    }
+  ],
+  "existing_addr_artifacts": [
+    {
+      "addr_id": "ADDR-001",
+      "path": "docs/addr/ADDR-001.md",
+      "sha256": "9547c789c5e921e54d3c4886ea28c00ab802a6ab4741291ff6dc04c24dae347b",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-002",
+      "path": "docs/addr/ADDR-002.md",
+      "sha256": "80018a3890a3baee7c93f1c503bd35ffd08f1dc3476011f7b5a9dfdcc9f3f918",
+      "status": "ACTIVE",
+      "change": "REVISED（判断の明確化・参照の整合）"
+    },
+    {
+      "addr_id": "ADDR-003",
+      "path": "docs/addr/ADDR-003.md",
+      "sha256": "08546a1aeb549d85a1d0ff646f96dfa1833bc0f5da7fb6939ec8ecae3ac64b23",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-004",
+      "path": "docs/addr/ADDR-004.md",
+      "sha256": "760dd3167b49a7256ec88237e5656b5cf3e1db6d1f63f412782f38a292b08c90",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-005",
+      "path": "docs/addr/ADDR-005.md",
+      "sha256": "cac4e7c661f76535380a8a49cd9a1dd8793251b36d6b08760019635152568683",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-006",
+      "path": "docs/addr/ADDR-006.md",
+      "sha256": "e8c11995f4bf9fb600a963deb909c3ac1809f662f38521c28188841e59e5ba51",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-007",
+      "path": "docs/addr/ADDR-007.md",
+      "sha256": "fc2d1d5f675254cd501bd0420e950ccf4bf6bc6b747b28b5fc7022cdf6a41517",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-008",
+      "path": "docs/addr/ADDR-008.md",
+      "sha256": "a2ce717771ecf2422320a39572fcf767ef9f200a42fb3f2096cd913a6870a31c",
+      "status": "ACTIVE",
+      "change": "REVISED（判断の明確化・参照の整合）"
+    },
+    {
+      "addr_id": "ADDR-009",
+      "path": "docs/addr/ADDR-009.md",
+      "sha256": "9b21ba2168b1dbea24227ce1d5126a6e4cd201e12539acfb8450edb000a2d1f8",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-010",
+      "path": "docs/addr/ADDR-010.md",
+      "sha256": "103b421225d611d00a992c2a8f74891c4e8114534513d1b21ae9bb4210f838f6",
+      "status": "ACTIVE",
+      "change": "REVISED（判断の明確化・参照の整合）"
+    },
+    {
+      "addr_id": "ADDR-011",
+      "path": "docs/addr/ADDR-011.md",
+      "sha256": "8cf279ab65715465c54cbebaf9b6a6118b4994093a1a8681c0b3b957b35a305c",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-012",
+      "path": "docs/addr/ADDR-012.md",
+      "sha256": "c230fcc6e4f10dbb7318f73b32897db215a1db2263ac39e6316774b4ebf8884c",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-013",
+      "path": "docs/addr/ADDR-013.md",
+      "sha256": "99eda9675ff57d19124cf1a07e5254eddb843b5d7a281218b67d13e42106cc18",
+      "status": "ACTIVE",
+      "change": "REVISED（判断の明確化・参照の整合）"
+    },
+    {
+      "addr_id": "ADDR-014",
+      "path": "docs/addr/ADDR-014.md",
+      "sha256": "cdc10307676514eb760bc8674b4f645ba203f9a44751bfa4af9f6f29f2d6539b",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    },
+    {
+      "addr_id": "ADDR-015",
+      "path": "docs/addr/ADDR-015.md",
+      "sha256": "c47077db081ddf6975d8062dbac121ab9d54ab221afc7aa526e2a1342661edce",
+      "status": "ACTIVE",
+      "change": "REFERENCE_VERSION_UPDATED（2章の参照版だけ）"
+    }
+  ],
+  "retained_addr_bindings": [
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-001",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-005"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-001",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-002",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-005",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-002",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-003",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-004",
+        "TASK-006",
+        "TASK-009",
+        "TASK-010",
+        "TASK-012",
+        "TASK-013",
+        "TASK-015"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-003",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001",
+        "ENT-006",
+        "ENT-008",
+        "ENT-009",
+        "ENT-010",
+        "ENT-013"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-004",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-011",
+        "TASK-012"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-004",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-010",
+        "ENT-013",
+        "ENT-014"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-005",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-011",
+        "TASK-012",
+        "TASK-020"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-005",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-013"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-006",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-002",
+        "TASK-005",
+        "TASK-006",
+        "TASK-008",
+        "TASK-009",
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-013",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-020"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-007",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-001",
+        "TASK-002",
+        "TASK-003",
+        "TASK-004",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-008",
+        "TASK-009",
+        "TASK-010",
+        "TASK-011",
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-017",
+        "TASK-018",
+        "TASK-019",
+        "TASK-020"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-007",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001",
+        "ENT-002",
+        "ENT-003",
+        "ENT-004",
+        "ENT-005",
+        "ENT-006",
+        "ENT-007",
+        "ENT-008",
+        "ENT-009",
+        "ENT-010",
+        "ENT-011",
+        "ENT-012",
+        "ENT-013",
+        "ENT-014",
+        "ENT-015"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-008",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-002",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-009",
+        "TASK-010",
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015"
+      ]
+    },
+    {
+      "artifact_id": "FDF-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-008",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "FILE-001"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-009",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-010",
+        "TASK-015",
+        "TASK-016"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-009",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-007",
+        "ENT-008",
+        "ENT-010",
+        "ENT-013",
+        "ENT-014",
+        "ENT-015"
+      ]
+    },
+    {
+      "artifact_id": "FDF-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-009",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "FILE-001"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-010",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-003",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-009",
+        "TASK-011",
+        "TASK-012",
+        "TASK-014",
+        "TASK-016"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-010",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-015"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-011",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-002",
+        "TASK-005",
+        "TASK-006",
+        "TASK-007",
+        "TASK-009",
+        "TASK-010",
+        "TASK-012",
+        "TASK-013",
+        "TASK-014",
+        "TASK-015",
+        "TASK-016",
+        "TASK-021"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-011",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001",
+        "ENT-015"
+      ]
+    },
+    {
+      "artifact_id": "FDF-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-011",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "FILE-001"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-012",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-004",
+        "TASK-010",
+        "TASK-012",
+        "TASK-013",
+        "TASK-016"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-012",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001",
+        "ENT-003",
+        "ENT-004",
+        "ENT-009",
+        "ENT-010",
+        "ENT-013",
+        "ENT-014",
+        "ENT-015"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-013",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-001",
+        "TASK-016",
+        "TASK-020",
+        "TASK-021"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-014",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-017",
+        "TASK-018",
+        "TASK-019"
+      ]
+    },
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-015",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-004",
+        "TASK-005",
+        "TASK-006",
+        "TASK-016"
+      ]
+    },
+    {
+      "artifact_id": "LDB-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-015",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "ENT-001"
+      ]
+    }
+  ],
+  "assumptions": [],
+  "blocking_issues": [],
+  "human_intervention_requested": false,
+  "autonomous_recovery": {
+    "attempt": 0,
+    "max_attempts": 3
+  },
+  "design_change_requests": [],
+  "notes": {
+    "request_renewal": "新しいFINAL設計（design-manifest sha256 fed584d6…、PLAN-001 版1.2・LDB-001 版1.1）に対する再予約request（ADDR-017〜ADDR-033、existing ADDR-001〜ADDR-015、旧requestはaddr-request-3817717d1b5b.jsonに退避済み）への結果。validate_addr.pyはoutput_artifacts・artifact_link_updatesを今回の予約プールのIDに限るため、既存ADDR-001〜ADDR-015の改訂後hashはexisting_addr_artifacts、前回の明示的関連付け（ADDR-010はPLAN-001 版1.2のLOG-01完了条件に合わせTASK-006・TASK-007・TASK-009・TASK-014を追加）はretained_addr_bindingsに保持した（いずれも各ADDR正本2章と一致。addr_result_sha256でhandoffに束ねられる）。",
+    "assumption_resolution": "前回のASM-ADDR-001（Django標準セッション表はアプリケーションEntityの追加に当たらない）は、論理DB設計 版1.1でLDM-DEC-007・OQ-LDB-001が解決済みに更新された（ARCH-CI-034、QR-ADDR-008）ことで成立が確認されたため、assumptionsから外しresultをSUCCESSとした。",
+    "assurance_handover": "CK-16はADDR-017で判断：QR-IMPL-001・SR-IMPL-003（製品・起動の切替・静的配信・HTTPSの担い手と既定値、check --deployのW004・W008）、QR-ARCH-011（NFR-EN-12：waitress ZPL 2.1・WhiteNoise MITで依存なし）、SR-ARCH-004・SR-ARCH-WP-01（waitressにアクセスログなし、waitressロガーは警告以上を発生元・重要度だけでADDR-010のフォーマッタへ）、SR-ARCH-WP-02（TLS終端は本番基盤、リダイレクト・HSTSはアプリの環境変数で既定true/31536000、プロキシのヘッダーはTRUSTED_PROXYで指定した1アドレスだけを信頼、ENV-01は.env.exampleで無効）、SR-ARCH-WP-03（ENV-01も同じwaitressで起動、runserver・--insecureを使わない、WhiteNoiseで配信）、SR-ARCH-WP-04（identを空にしServerヘッダーと製品名入りエラー本文を出さない、版固定と脆弱性照合、127.0.0.1公開を維持）。既存ADDRの改訂：SR-ADDR-002（ADDR-002）、QR-IMPL-008・SR-IMPL-002（ADDR-008）、QR-ADDR-009（ADDR-001〜ADDR-015の2章参照版、ADDR-010の参照Task）。",
+    "residual_watch_points": "SECURE_HSTS_PRELOAD=Falseのためcheck --deployのsecurity.W021は既知の許容として残る（ADDR-017 4章。README記載）。waitress 3.0.2・WhiteNoise 6.12.0の既知の脆弱性の有無はリリース前のVUL-09照合（TASK-021、NFR-SC-11）で確認する（本ADDRは照合結果を先取りしない）。",
+    "human_review": "人レビューは実施しない方針（親の指示）。判断は根拠を記録してACTIVEで確定した。ACTIVEは実装開始許可ではなく、handoff・ADDR Scopeの独立Assurance・実装引渡しGateを要する。",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS（試験範囲FUNCTIONAL_STATIC_20261215。性能・負荷・耐久・運用系の実測はEXCLUDEDで、全NFR達成を意味しない。NFR-EN-08はSTATIC_QUALITYの実施対象）",
+    "repair_history": [
+      {
+        "loop": "共通ループ cycle=1（ADDR工程内の修正。addr-request.jsonのattemptは受領値0を維持し、回数は親の共通台帳で管理）",
+        "issue_id": "UNRESOLVED-9b228d4582496a18",
+        "run_id": "RUN-20261216T001912-3ab6e572",
+        "source": "reports/quality-review/quality-review-report.json（audit_scope=ADDR、FAIL）のQR-ADDR-001〜007と、SecurityReview（ADDR scope PASS）のLOW SR-ADDR-001",
+        "resolved_findings": {
+          "QR-ADDR-001": "ADDR-008 5章にFR-001〜FR-045の全要求・応答・context項目の物理名と型（可否・在庫有無・低在庫はbool、分類の階層level、状態履歴のactor_role・actor_user_id、buyer_email・buyer_name、registered_at、supplier_name、product_is_published、product_code等）を一覧表で確定し、LDB属性からの類推規則を廃止。requested_quantityを要求後の数量（FR-021合算数量、FR-022変更後の数量、FR-030明細の数量）と定義",
+          "QR-ADDR-002": "ADDR-006を実装タスク一覧に整合（取得点はTASK-002が提供、試験支援レジストリと取得点の試験用置換はTASK-020が提供しTASK-002はTASK-020を参照しない、TASK-008は呼出し元から処理時刻を受け取る）",
+          "QR-ADDR-003": "ADDR-011に、投入（排他）とWeb側services（共有）が同一固定キーの勧告ロックを各トランザクションの最初のロックとして取得する直列化を決定（--resetを含む。照会も1トランザクションで投入前・投入後のどちらかを返す。共有ロック取得後に利用者不在なら認証エラー）。ADDR-003の取得順を「共有勧告ロック→利用者→注文→在庫単位」に更新",
+          "QR-ADDR-004": "ADDR-008に405を採る理由（定義済みパスへの未定義メソッドというHTTPプロトコル上の誤りで、受領対応表の区分を変更・拡張しない）を明記",
+          "QR-ADDR-005": "ADDR-001に401規則は認証要APIだけに適用し、認証不要API（FR-001・FR-002・FR-010〜FR-012）は無効・期限切れのBearerでも未ログインとして処理すると明記",
+          "QR-ADDR-006": "ADDR-010に受領指定2.1を形式検証付きで狭めて適用する解釈であることと根拠（NFR-OM-01・NFR-SC-06）、試験期待値（引継ぎと置換の両方）を明記",
+          "QR-ADDR-007": "ADDR-002のGET非更新の制約に、FR-020の空カート作成（ST-CART-01）を対象外と明記",
+          "SR-ADDR-001": "ADDR-001でAPI識別印と画面ログインの認証キーの両方を持つレコードをBearerとして拒否し、ADDR-002で画面要求がAPI識別印付きセッションを受信したら認証判定前にレコードを変更・削除せず空の新セッションへ置換（cycle_keyで識別印を引き継がない。APIトークンはCMN-11のとおり有効のまま）"
+        },
+        "changed_files": [
+          "docs/addr/ADDR-001.md",
+          "docs/addr/ADDR-002.md",
+          "docs/addr/ADDR-003.md",
+          "docs/addr/ADDR-006.md",
+          "docs/addr/ADDR-008.md",
+          "docs/addr/ADDR-010.md",
+          "docs/addr/ADDR-011.md",
+          "reports/architecture/addr-result.json"
+        ],
+        "not_in_addr_scope": [
+          "QR-ADDR-008（LDB文言、recommended_route=ARCHITECTURE、非ブロッキング）",
+          "QR-ARCH-007",
+          "QR-ARCH-008",
+          "QR-REQ-001",
+          "QR-REQ-002"
+        ]
+      },
+      {
+        "loop": "共通ループ cycle=1（ADDR工程内の修正。addr-request.jsonのattemptは受領値0を維持し、回数は親の共通台帳で管理）",
+        "issue_id": "UNRESOLVED-697f2045899334c8",
+        "run_id": "RUN-20261216T001912-3ab6e572",
+        "source": "reports/quality-review/quality-review-report.json（audit_scope=ADDR、再検査FAIL）のQR-ADDR-009（MEDIUM、ブロッキング）と新規LOWのQR-ADDR-010・QR-ADDR-011",
+        "resolved_findings": {
+          "QR-ADDR-009": "ADDR-002に、応答時のセッション保存がDBバックエンドのUpdateError（標準ではSessionInterrupted、400）となった場合だけ、400にせず、セッションを再作成・再保存せずにセッションCookieを削除して、ビューの応答をそのまま返すSessionMiddlewareの派生（TASK-005が提供）を決定。ADDR-011の読み直しで利用者不在を検出した画面要求はlogout()で当該セッションを破棄してSCR-004へ誘導し、FR-003のログアウトとして監査ログを記録しない。試験期待値として、(a)--resetの排他ロック保持中に届き共有ロック取得後に利用者不在となった要求はSCR-004への誘導、(b)--resetの直前にservicesが確定した要求は逐次実行「要求→投入」と同じ業務処理の結果画面を返し次の要求からSCR-004へ誘導、いずれも400・競合専用のエラーにしない（FR-060 6.26.9、CMN-19）を明記。ADDR-011 4章もADDR-002の規則を参照するよう整合",
+          "QR-ADDR-010": "ADDR-006 2章のPLAN-001とLINK_ADDRを、5章の取得点の利用Task（TASK-005・TASK-006・TASK-009〜TASK-013・TASK-015〜TASK-017）まで含めるよう拡大し、TASK-002（提供）・TASK-008（処理時刻を引数で受ける）・TASK-020（試験支援レジストリ）と合わせて整合",
+          "QR-ADDR-011": "ADDR-008のFR-040の仕入先の絞込みを内部IDのsupplier_id(int)から業務キーのsupplier_code(str、完全一致。省略・0文字は指定なし、登録済みの仕入先コードでなければVALIDATION_ERROR)に変更。API利用者が知り得る値はFR-060の定義ファイル・FILE-001の仕入先コードであり、--reset後も採番を巻き戻さない内部IDと違って同じ値で指定できることを4章に明記（仕入先の一覧APIや応答項目は追加しない）"
+        },
+        "changed_files": [
+          "docs/addr/ADDR-002.md",
+          "docs/addr/ADDR-006.md",
+          "docs/addr/ADDR-008.md",
+          "docs/addr/ADDR-011.md",
+          "reports/architecture/addr-result.json"
+        ],
+        "design_change_requests": [],
+        "not_in_addr_scope": [
+          "QR-ADDR-008（LDB文言、recommended_route=ARCHITECTURE、非ブロッキング）",
+          "QR-ARCH-007",
+          "QR-ARCH-008",
+          "QR-REQ-001",
+          "QR-REQ-002"
+        ]
+      },
+      {
+        "loop": "共通ループ cycle=1（IMPLEMENTATION Scopeからの差戻し。Architecture修正後のADDR工程。addr-request.jsonのattemptは受領値0を維持し、回数は親の共通台帳で管理）",
+        "issue_id": "UNRESOLVED-92c56ab6eb65f7f2",
+        "run_id": "RUN-20261216T001912-3ab6e572",
+        "source": "QR-IMPL-001（NFR-EN-08 本番Web/APサーバー未選定）・SR-IMPL-003、Architecture修正（ARCH-CI-030〜ARCH-CI-035、BLK-004）、ADDR改訂対象のSR-ADDR-002・QR-IMPL-008・SR-IMPL-002・QR-ADDR-009",
+        "resolved_findings": {
+          "CK-16（BLK-004）": "ADDR-017を新規作成",
+          "SR-ADDR-002": "ADDR-002のUpdateError時の扱いを行の不在を確認できた場合に限定し、DB障害はシステムエラーとLOG-02",
+          "QR-IMPL-008": "ADDR-008にクエリ全項目共通の0文字＝省略の規則",
+          "SR-IMPL-002": "ADDR-008でOPTIONSも405、DRFのメタデータを返さない",
+          "QR-ADDR-009": "ADDR-001〜ADDR-015の2章の参照版（26か所）を論理DB設計 版1.1・実装タスク一覧 版1.2へ更新し、ADDR-010の参照TaskをPLAN 版1.2に整合"
+        },
+        "changed_files": [
+          "docs/addr/ADDR-017.md",
+          "docs/addr/ADDR-001.md",
+          "docs/addr/ADDR-002.md",
+          "docs/addr/ADDR-003.md",
+          "docs/addr/ADDR-004.md",
+          "docs/addr/ADDR-005.md",
+          "docs/addr/ADDR-006.md",
+          "docs/addr/ADDR-007.md",
+          "docs/addr/ADDR-008.md",
+          "docs/addr/ADDR-009.md",
+          "docs/addr/ADDR-010.md",
+          "docs/addr/ADDR-011.md",
+          "docs/addr/ADDR-012.md",
+          "docs/addr/ADDR-013.md",
+          "docs/addr/ADDR-014.md",
+          "docs/addr/ADDR-015.md",
+          "reports/architecture/addr-result.json"
+        ],
+        "design_change_requests": [],
+        "not_in_addr_scope": [
+          "QR-ARCH-011の7章への割当て記載（recommended_route=ARCHITECTURE、非ブロッキング。判断基準としてはADDR-017で反映）",
+          "ARCH-CI-035のFILE-001 14章（OQ-FILE-001〜OQ-FILE-003の状態。次のFILE-001改訂時）",
+          "既存実装のrunserver --insecure・README記述の修正（IMPLEMENTATION、ADDR-017に従う）"
+        ]
+      }
+    ]
+  }
+}

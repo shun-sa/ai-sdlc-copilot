@@ -1,0 +1,10 @@
+{# trace: ADDR-007 #}
+{% load mc_format %}
+<table class="breakdown">
+  <tr><th>小計（税抜）</th><td>{{ amounts.subtotal|yen }}</td></tr>
+  <tr><th>割引額</th><td>{{ amounts.discount_amount|yen }}</td></tr>
+  <tr><th>割引後小計</th><td>{{ amounts.discounted_subtotal|yen }}</td></tr>
+  <tr><th>送料</th><td>{{ amounts.shipping_fee|yen }}</td></tr>
+  <tr><th>消費税額</th><td>{{ amounts.tax_amount|yen }}</td></tr>
+  <tr class="total"><th>合計（税込）</th><td>{{ amounts.total_amount|yen }}</td></tr>
+</table>

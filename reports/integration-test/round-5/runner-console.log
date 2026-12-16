@@ -1,0 +1,9 @@
+﻿........................................................................ [ 50%]
+......................................................................   [100%]
+============================== warnings summary ===============================
+config/tests/integration/test_static_review_integration.py::test_verification_data_is_fictional_and_no_production_data_restore_is_provided
+  C:\Users\shuns\Desktop\project\ai-sdlc-copilot\app:0: PytestWarning: Error when trying to teardown test databases: OperationalError('database "test_minicommerce" is being accessed by other users\nDETAIL:  There is 1 other session using the database.')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\shuns\Desktop\project\ai-sdlc-copilot\reports\integration-test\junit.xml -
+142 passed, 1 warning in 426.54s (0:07:06)

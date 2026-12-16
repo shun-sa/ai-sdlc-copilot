@@ -1,0 +1,59 @@
+{# trace: ADDR-002, ADDR-014, ADDR-007 #}
+{% load static %}<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %}｜MiniCommerce</title>
+<link rel="stylesheet" href="{% static 'web/css/site.css' %}">
+<script src="{% static 'web/js/forms.js' %}" defer></script>
+</head>
+<body>
+<header class="site-header">
+  {% if header_is_admin %}
+  <nav class="global-nav" aria-label="管理者メニュー">
+    <a class="brand" href="{% url 'web:admin-order-list' %}">MiniCommerce</a>
+    <a href="{% url 'web:admin-sku-list' %}">在庫単位一覧</a>
+    <a href="{% url 'web:admin-order-list' %}">注文一覧</a>
+    <form method="post" action="{% url 'web:logout' %}" class="inline-form" data-once>
+      {% csrf_token %}<input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+      <button type="submit">ログアウト</button>
+    </form>
+  </nav>
+  {% else %}
+  <nav class="global-nav" aria-label="メニュー">
+    <a class="brand" href="{% url 'web:product-list' %}">MiniCommerce</a>
+    <form method="get" action="{% url 'web:product-list' %}" class="inline-form search-form" role="search">
+      <label for="header-keyword">キーワード</label>
+      <input type="text" id="header-keyword" name="keyword" value="{{ query.keyword|default:'' }}">
+      {% if search_context %}
+        {% if search_context.category_id %}<input type="hidden" name="category_id" value="{{ search_context.category_id }}">{% endif %}
+        <input type="hidden" name="sort" value="{{ search_context.sort }}">
+      {% endif %}
+      <button type="submit">検索</button>
+    </form>
+    <a href="{% url 'web:cart' %}">カート{% if header_cart_quantity is not None %}（{{ header_cart_quantity }}点）{% endif %}</a>
+    <a href="{% url 'web:order-list' %}">注文履歴</a>
+    {% if header_user %}
+      <span class="user-name">{{ header_user.name }}さん</span>
+      <form method="post" action="{% url 'web:logout' %}" class="inline-form" data-once>
+        {% csrf_token %}<input type="hidden" name="return_to" value="{{ request.get_full_path }}">
+        <button type="submit">ログアウト</button>
+      </form>
+    {% else %}
+      <a href="{% url 'web:login' %}">ログイン</a>
+    {% endif %}
+  </nav>
+  {% endif %}
+  <p class="verification-banner" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</p>
+</header>
+<main>
+  {% if messages %}
+  <div class="messages" role="status">
+    {% for message in messages %}<p class="message message-{{ message.tags }}">{{ message }}</p>{% endfor %}
+  </div>
+  {% endif %}
+  {% if error_message %}<div class="messages" role="alert"><p class="message message-error">{{ error_message }}</p></div>{% endif %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

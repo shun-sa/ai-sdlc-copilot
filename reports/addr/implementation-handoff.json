@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "design_manifest_sha256": "fed584d640eea6a09c045bebb23d0a637ef38855f06d6ee70894b4817f4a7db6",
+  "design_gate_sha256": "62e9ea78abe891f754a21b7222e545c929df2518a931b526b37a839182d60ad2",
+  "addr_result_sha256": "ab0582966b109d92faed85e8baed3736189d3983732e7136eecfb6e441c22d3b",
+  "source_revision": "c2c3c14e027d4404dc7fbb5dde0cf4ed0b84a98e+requirements-worktree-RUN-20261216T001912-3ab6e572",
+  "artifact_links": [
+    {
+      "artifact_id": "PLAN-001",
+      "target_id": "MINICOMMERCE-APP",
+      "related_addr_id": "ADDR-017",
+      "requested_action": "LINK_ADDR",
+      "element_ids": [
+        "TASK-001",
+        "TASK-021"
+      ]
+    }
+  ],
+  "addr_artifacts": [
+    {
+      "addr_id": "ADDR-017",
+      "path": "docs/addr/ADDR-017.md",
+      "sha256": "f54eb117ff6557c3c82ab37018e95d2f3d46a921342aeba786841cd86a4fd792"
+    }
+  ]
+}

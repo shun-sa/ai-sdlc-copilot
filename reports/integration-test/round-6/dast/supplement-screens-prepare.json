@@ -1,0 +1,40 @@
+{
+ "definitions": [
+  "openapi-supp-screens-buyer.json",
+  "openapi-supp-screens-admin.json"
+ ],
+ "screens": {
+  "buyer": {
+   "SCR-001": "/",
+   "SCR-002": "/products/{product_id}",
+   "SCR-003": "/register",
+   "SCR-004": "/login",
+   "SCR-005": "/cart",
+   "SCR-006": "/checkout",
+   "SCR-007": "/orders/{order_id}/complete",
+   "SCR-008": "/orders/{order_id}/payment",
+   "SCR-009": "/orders",
+   "SCR-010": "/orders/{order_id}",
+   "SCR-901（対象なし）": "/products/{missing_product_id}",
+   "SCR-901（権限なし）": "/admin/orders"
+  },
+  "admin": {
+   "SCR-101": "/admin/skus",
+   "SCR-102": "/admin/orders",
+   "SCR-103": "/admin/orders/{order_id}",
+   "SCR-001": "/",
+   "SCR-002": "/products/{product_id}",
+   "SCR-003": "/register",
+   "SCR-004": "/login",
+   "SCR-901（対象なし）": "/admin/orders/{missing_order_id}",
+   "SCR-901（権限なし）": "/cart"
+  }
+ },
+ "ids": {
+  "product_id": 10,
+  "order_id": 15,
+  "missing_product_id": 999999999,
+  "missing_order_id": 999999999
+ },
+ "sessions": "購入者・管理者の画面のログイン状態（値は記録しない）"
+}

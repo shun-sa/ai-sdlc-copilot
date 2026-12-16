@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/addr-quality-2","validation_result":"reports/quality-review/validation-result.json",
+"signature":{"origin_phase":"ADDR","classification":"MISSING_BEHAVIOR_COVERAGE","artifact":"docs/addr/ADDR-002.md; docs/addr/ADDR-011.md; docs/addr/ADDR-001.md","requirement_reference":"FR-060, CMN-19","test_case":"","stable_error_type":"QUALITY_REVIEW_ADDR_BLOCKING(QR-ADDR-009)"},
+"impact":"--reset実行中・直前の画面要求がSessionInterruptedで400となり、FR-060 6.26.9（逐次実行と同じ結果）とCMN-19に反する","recommended_route":"ADDR"}

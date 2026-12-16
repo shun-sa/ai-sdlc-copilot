@@ -1,0 +1,17 @@
+# round 7 以降の一時スタック（project mc-it-3ab6e572-r7、新規ボリューム）。ポートだけを 127.0.0.1 の別ポートへ上書きする。
+# 秘密情報は --env-file と compose.yaml の env_file（リポジトリ直下の .env、Git 管理外）から与える（値はここに書かない）。
+# 既定ネットワーク名は計画の実検査コマンド（ZAP の --network）と同じ名前に固定する。
+# IT-TE-15（round 8 の前）：ZAP は一時ネットワーク内の名前 app:8000 で要求するため、試験用に許可ホストへ app を加える
+# （ENV-01 の .env の DJANGO_ALLOWED_HOSTS は変更しない。compose の environment は env_file より優先される）。
+services:
+  db:
+    ports: !override
+      - "127.0.0.1:15433:5432"
+  app:
+    environment:
+      DJANGO_ALLOWED_HOSTS: "localhost,127.0.0.1,app"
+    ports: !override
+      - "127.0.0.1:18080:8000"
+networks:
+  default:
+    name: mc-it-3ab6e572_default

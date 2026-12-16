@@ -1,0 +1,2042 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-20261216T001912-3ab6e572",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "cases": {
+    "UT-ACC-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-063": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-064": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-065": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-066": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-067": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-068": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-069": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ACC-070": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-AUD-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-AUD-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-AUD-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-AUD-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-AUD-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-22",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-AUD-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-025",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CRT-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CAT-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-11",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-11",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CMN-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-CFG-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-OPS-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-ORD-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PAY-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-PRC-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-063": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-064": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-065": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-066": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-067": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-068": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-069": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-070": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-071": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-072": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-WEB-073": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能検証（単体テスト）。比較実験の実施対象"
+    },
+    "UT-EXC-001": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-01",
+      "reason": "応答時間の性能実測。今回の比較実験ではケース設計まで（実施対象外）"
+    },
+    "UT-EXC-002": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "負荷テストとしての実測。今回の比較実験ではケース設計まで（同時更新の整合の機能確認は FR-030 の単体・結合ケースで実施）"
+    },
+    "UT-EXC-003": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "耐久テストの実測。今回の比較実験ではケース設計まで（実施対象外）"
+    },
+    "UT-EXC-004": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-08",
+      "reason": "大規模データを用いる性能テスト。今回の比較実験ではケース設計まで（ページ件数の機能確認は FR-011・FR-040 の単体ケースで実施）"
+    },
+    "UT-EXC-005": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-11",
+      "reason": "負荷テストの実測。今回の比較実験ではケース設計まで（実施対象外）"
+    },
+    "UT-EXC-006": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-15",
+      "reason": "長時間の耐久テスト。今回の比較実験ではケース設計まで（実施対象外）"
+    },
+    "UT-EXC-007": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-13",
+      "reason": "ENV-01 での運用テストの実測。今回の比較実験ではケース設計まで（全件取消し・再実行で重複しないことの機能確認は FR-060 の単体ケースで実施）"
+    },
+    "UT-EXC-008": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-OM-04",
+      "reason": "ENV-01 での運用テストの実測。今回の比較実験ではケース設計まで（--reset の削除範囲の機能確認は FR-060 の単体ケースで実施）"
+    },
+    "UT-EXC-009": {
+      "category": "OPERATIONS_MEASUREMENT",
+      "basis_requirement_id": "NFR-MG-07",
+      "reason": "移行リハーサルの所要時間計測。今回の比較実験ではケース設計まで（実施対象外）"
+    }
+  }
+}

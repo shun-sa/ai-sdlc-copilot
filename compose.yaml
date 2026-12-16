@@ -1,0 +1,51 @@
+# trace: ADDR-013, ADDR-007, ADDR-017
+# MiniCommerce ENV-01（検証環境）の構成。サービスは app・db の2つ（NFR-EN-03、NFR-OM-05）。
+# 秘密情報は .env（リポジトリに含めない）から与える。記入例は .env.example（実値なし）。
+# ポートはホストの127.0.0.1にだけ公開する（ADDR-013）。
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:?POSTGRES_DB is required (.env)}
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required (.env)}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required (.env)}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+      TZ: Asia/Tokyo
+      PGTZ: Asia/Tokyo
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$$POSTGRES_USER\" -d \"$$POSTGRES_DB\""]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: ./app
+      args:
+        # ENV-01 だけ試験・静的解析ツールを導入する（Dockerfile の既定は false。ADDR-013・ADDR-017）。
+        INSTALL_DEV: "true"
+    env_file:
+      - .env
+    environment:
+      POSTGRES_HOST: db
+      POSTGRES_PORT: "5432"
+      TZ: Asia/Tokyo
+    # appコンテナの作業ディレクトリはリポジトリの app/ に対応する。
+    # ENV-01 専用：試験Runner（.github/run_scoped_tests.py）をコンテナ内で使えるよう、リポジトリルートを同じ構造でマウントする。
+    # 起動コマンドはイメージの CMD（python -m config.serve：waitress。ADDR-017）を使い、ここでは定義しない。
+    # コードの自動再読込は行わない。変更は docker compose restart app で反映する。
+    working_dir: /workspace/app
+    volumes:
+      - .:/workspace
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

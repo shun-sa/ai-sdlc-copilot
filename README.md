@@ -1,3 +1,142 @@
+# MiniCommerce（株式会社あおば雑貨 会員向けECサイト）— 起動・運用手順
+
+> 本節は本リポジトリで開発する MiniCommerce アプリケーション（`app/`）の手順です（TASK-021、NFR-OM-05・NFR-OM-17・NFR-OM-19）。
+> 稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません（業務要件BCN-02）。
+> 後半の「AI SDLC Agent Framework」は本リポジトリの開発フレームワークの説明です。
+
+## 構成
+
+| 項目 | 内容 |
+| --- | --- |
+| サービス | `compose.yaml` の `app`（Python 3.12・Django 5.2 LTS・Django REST Framework 3.18）と `db`（PostgreSQL 16） |
+| Web/AP サーバー | `waitress` 3.0.2（ENV-01・ENV-02 共通。イメージの `CMD ["python", "-m", "config.serve"]`、コンテナ内 `0.0.0.0:8000`）。Django 付属の開発用サーバーは使わない（NFR-EN-08、ADDR-017） |
+| 静的ファイル | `whitenoise` 6.12.0 が同じプロセスから `app/web/static` だけを `/static/` で配信（collectstatic 不要。ADDR-017） |
+| 公開ポート | app：`http://localhost:8000`（`127.0.0.1:8000`）、db：`127.0.0.1:5432`。ホストのループバックにだけ公開する（ADDR-013） |
+| アプリ | `app/`（`config`＋`common`・`accounts`・`audit`・`catalog`・`pricing`・`cart`・`payments`・`orders`・`operations`・`web`。ADDR-007） |
+| Web API | `/api`（管理者は `/api/admin`）。JSON（UTF-8）・`Authorization: Bearer <token>`（ADDR-001・ADDR-008） |
+| 画面 | Django テンプレート（外部CDN・ビルド工程なし）。画面からの更新はすべて CSRF 保護（ADDR-002） |
+| 初期データ | `app/seed/initial_data.json`（架空データ。ENV-01 の検証専用） |
+
+## 起動手順（ENV-01：検証環境）
+
+作業ディレクトリはリポジトリルート（`compose.yaml` のある場所）です。外部接続が必要なのは `docker compose build`（依存の取得）だけです。
+
+1. 環境変数ファイルを作成する（`.env` はリポジトリに含めない）。
+
+   ```text
+   copy .env.example .env      # Windows（macOS/Linux は cp .env.example .env）
+   ```
+
+   `.env` の秘密情報 `DJANGO_SECRET_KEY`・`POSTGRES_USER`（DBの利用者名）・`POSTGRES_PASSWORD` に、各環境で個別に生成した推測困難な値を設定する（`.env.example` では空欄。実値を README・コミット・試験コードに書かない。NFR-SC-07、ADDR-013）。DBの利用者名も秘密情報であり、プロジェクト名等の公開されている語を使わない。
+
+   生成例：`python -c "import secrets,string; print('u' + ''.join(secrets.choice(string.ascii_lowercase + string.digits) for _ in range(15)))"` の出力（英小文字で始まり英小文字・数字だけ）を `.env` の `POSTGRES_USER` にだけ設定する（値を README・報告・ログに転記しない）。
+
+   - DB の利用者名・パスワードは、PostgreSQL のデータ領域（ボリューム `db-data`）を **初めて作成するときだけ** 登録される。既存のボリュームがある状態で `.env` の `POSTGRES_USER`・`POSTGRES_PASSWORD` を変更すると、app が DB へ接続できない（認証エラー）。
+   - ENV-01 のデータは `migrate` と初期データ一括投入（`--reset`）で再作成できるため、変更時は `docker compose down -v`（ENV-01 のボリュームを削除）の後に手順2をやり直す。**本番（ENV-02）のボリュームは削除しない**（本番で利用者名を変更する場合は DB の利用者を個別に作成・切替える）。
+
+2. ビルド・起動・マイグレーション・初期データ投入・静的解析
+
+   | 目的 | コマンド | 期待結果 |
+   | --- | --- | --- |
+   | Build | `docker compose build` | 終了コード0 |
+   | Start | `docker compose up -d` | app・db が起動（1回の操作。NFR-OM-05） |
+   | Migrate | `docker compose exec app python manage.py migrate` | 終了コード0 |
+   | Seed | `docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset` | 終了コード0、データ別の投入件数を表示 |
+   | Lint | `docker compose exec app ruff check .` | 指摘0件（NFR-EN-11） |
+   | Check | `docker compose exec app python manage.py check` | 指摘0件 |
+
+3. ブラウザで `http://localhost:8000/` を開く。検証用アカウント（ENV-01専用の架空値）は `app/seed/initial_data.json` を参照する。
+
+- app はイメージの起動コマンド（`python -m config.serve`：waitress）で起動する。`compose.yaml` は起動コマンドを定義しない。コードの自動再読込は行わないため、ソースを変更した場合は `docker compose restart app` で反映する。
+- `compose.yaml` は ENV-01（検証環境）用で、ビルド引数 `INSTALL_DEV=true`（pytest・ruff 等の試験・静的解析ツールを導入。Dockerfile の既定は `false`）と、試験 Runner 用の作業ツリーの bind mount（`.:/workspace`）を使う。**ENV-02（本番）ではこの2つの ENV-01 専用要素を使わない**（`INSTALL_DEV` 既定の `false` でビルドしたイメージをそのまま起動し、ソースはイメージに含まれたものを使う）。
+
+### 初期データ一括投入（FR-060）
+
+- `python manage.py load_initial_data <定義ファイル> [--reset]`。指定できるのは定義ファイル1件と `--reset` だけ（それ以外は E-060-01）。
+- 違反が1件でもあれば何も削除・投入せず、違反の全件（データ名・行番号・項目名・理由。値は示さない）を表示して終了コード1で終了する。
+- 成功・失敗とも監査ログ（`initial_data_load`）を1件記録する。`--reset` は監査ログ以外の全データとログイン状態を削除してから投入する。
+- **本番環境では `--reset` を実行しない**。`INITIAL_DATA_RESET_ALLOWED=false`（既定）の環境では `--reset` は拒否される（ADDR-011）。
+- `app/seed/initial_data.json` の固定の架空パスワードは **ENV-01 の検証専用** であり、本番相当の投入には使わない。本番の管理者の初期パスワードは、運用者が管理者ごとに NFR-SC-16 の条件（8〜64文字、英字・数字を各1文字以上、メールアドレスと同一不可）で作成し、共通の値を使わない（VUL-08）。
+- 定義ファイルは BOM なしの UTF-8 の JSON（FILE-001）。
+
+## 環境別設定一覧（ADDR-013・ADDR-017）
+
+値は環境変数だけで与える（プログラム変更なし。NFR-OM-17）。未設定時の既定値は本番安全側。真偽値は `true`／`false` だけ、整数は半角数字だけを受け付け、それ以外・必須値の欠落は起動時の設定エラーになる。
+
+| 環境変数 | 必須 | 既定値 | ENV-01（検証、`.env.example`） | 本番（ENV-02） | 用途 |
+| --- | --- | --- | --- | --- | --- |
+| `DJANGO_SECRET_KEY` | 必須 | なし | 各自生成（記入例は空欄） | 本番用に生成・秘匿 | 署名用の秘密鍵 |
+| `DJANGO_ALLOWED_HOSTS` | 必須 | なし | `localhost,127.0.0.1` | 本番のホスト名 | 受け付けるホスト |
+| `POSTGRES_DB` | 必須 | なし | `minicommerce`（記入例の値） | 本番のDB名 | DB接続（DB名。秘密情報ではない） |
+| `POSTGRES_USER`・`POSTGRES_PASSWORD` | 必須 | なし | 各環境で個別に生成（記入例は空欄。リポジトリに含めない） | 本番用に生成・秘匿 | DB接続（利用者名・パスワードはともに秘密情報。NFR-SC-07） |
+| `POSTGRES_HOST`・`POSTGRES_PORT` | 任意 | `db`・`5432` | compose が `db`・`5432` を設定 | 本番のDB | DB接続先 |
+| `DJANGO_DEBUG` | 任意 | `false` | `false` | **`false`** | デバッグ表示（本番は必ず無効。NFR-SC-10） |
+| `SECURE_COOKIES` | 任意 | `true` | `false`（HTTP） | **`true`**（HTTPS） | セッション・CSRF Cookie の Secure 属性（NFR-SC-02・NFR-SC-09） |
+| `TEST_SUPPORT_ENABLED` | 任意 | `false` | `false` | **`false`** | 試験用状態（現在日時・障害の差込み）。pytest 用設定 `config.settings_test` でだけ真（ADDR-006） |
+| `INITIAL_DATA_RESET_ALLOWED` | 任意 | `false` | `true` | **`false`** | 初期データ一括投入の `--reset` の許可（ADDR-011） |
+| `SECURE_SSL_REDIRECT` | 任意 | `true` | `false`（HTTP） | **`true`** | HTTP の要求を HTTPS へリダイレクトする（NFR-SC-02、ADDR-017） |
+| `SECURE_HSTS_SECONDS` | 任意 | `31536000` | `0`（HSTS なし） | **`31536000`** | HSTS の max-age（0以上の整数。`includeSubDomains` 付き・preload なしで固定） |
+| `TRUSTED_PROXY` | 任意 | 空（信頼しない） | 空 | **TLS 終端の送信元 IP アドレス1つ** | この接続元からの `X-Forwarded-Proto` だけを信頼して HTTPS を判定する（waitress の `trusted_proxy`。`*`・複数は設定エラー） |
+| `WAITRESS_THREADS` | 任意 | `4` | `4` | 必要に応じて増やす | waitress のスレッド数（1以上の整数。NFR-PF-16） |
+
+### 起動方式（ENV-01・ENV-02 共通。NFR-EN-08、ADDR-017）
+
+- ENV-01・ENV-02 とも、app イメージの起動コマンド `python -m config.serve`（`app/config/serve.py`）で WSGI サーバー **waitress** が `config.wsgi:application` を `0.0.0.0:8000` で配信する。**Django 付属の開発用サーバーはどちらの環境でも使わない**。起動コマンドを環境で切り替えず、違いは上表の環境変数とビルド引数 `INSTALL_DEV` だけ。
+  - ENV-01：`docker compose up -d`（`compose.yaml`。`INSTALL_DEV=true`・作業ツリーの bind mount・上表の ENV-01 列）。
+  - ENV-02：`INSTALL_DEV` を指定せず（既定 `false`）にビルドした同じイメージを、上表の本番列の環境変数で起動する（起動コマンドはイメージの `CMD` のまま。作業ツリーの bind mount は使わない）。
+- waitress は `Server` ヘッダーを送らず（`ident` 空）、トレースバックを応答に含めない。waitress 自身のログは警告以上だけを JSON Lines で発生元と重要度だけ出し（本文・要求パス・接続元・ヘッダー値を出さない）、アクセスログは共通ミドルウェアの LOG-03 だけ。
+- 静的ファイルは WhiteNoise が `app/web/static` だけを同じプロセスから配信する（`collectstatic` 不要。ライブラリ同梱の静的ファイルは配信しない。外部 CDN を参照しない）。
+- 処理能力の増強は `WAITRESS_THREADS` と app コンテナの追加で行う（ログイン状態は DB のセッション。ADDR-002）。
+
+### HTTPS の担い手（NFR-SC-02、ADDR-017）
+
+| 項目 | 担い手 | 本番の設定 |
+| --- | --- | --- |
+| TLS 終端（サーバー証明書・TLS 1.2 以上） | 本番基盤（NOQ-01・NOQ-04。waitress は TLS を扱わない） | 本番基盤の構築時に設定 |
+| HTTP→HTTPS リダイレクト | アプリ（Django `SECURE_SSL_REDIRECT`） | `SECURE_SSL_REDIRECT=true` |
+| HSTS | アプリ（Django `SECURE_HSTS_SECONDS`、`includeSubDomains` 固定、preload なし） | `SECURE_HSTS_SECONDS=31536000` |
+| TLS 終端配下での HTTPS 判定 | アプリ（waitress の `trusted_proxy`・`trusted_proxy_headers=x-forwarded-proto`・`clear_untrusted_proxy_headers`。`SECURE_PROXY_SSL_HEADER` は使わない） | `TRUSTED_PROXY=<TLS 終端の送信元 IP>` |
+| Cookie の Secure 属性 | アプリ | `SECURE_COOKIES=true` |
+
+- `TRUSTED_PROXY` には、app コンテナから見た **TLS 終端の接続元 IP アドレス**（要求の直前の接続元と完全一致で照合される）を設定する。TLS 終端が同じ Docker ネットワーク上のコンテナならそのコンテナの IP アドレス、ホスト上の TLS 終端から `127.0.0.1:8000` へ転送する構成なら app のネットワークのゲートウェイ（`docker network inspect <プロジェクト名>_default` の `Gateway`）がコンテナから見た接続元になる。ゲートウェイを信頼すると同じホストの他のプロセスも `X-Forwarded-Proto` を主張できるため、**app のポートには TLS 終端だけが到達できるようにする**（`127.0.0.1` への公開を維持。NFR-SC-26）。
+- `TRUSTED_PROXY` の未設定・誤設定でリダイレクトの繰返しや CSRF 検証の失敗が起きた場合も、`SECURE_PROXY_SSL_HEADER` の追加や `SECURE_SSL_REDIRECT=false` で回避せず、`TRUSTED_PROXY` を正しいアドレスにする。
+- `docker compose exec app python manage.py check --deploy`（本番列の環境変数で実行）は `security.W021`（HSTS preload 未設定）だけを出す。preload リストへの登録はドメインの登録判断が本番基盤とあわせて決まるため既知の許容とし、`SILENCED_SYSTEM_CHECKS` で抑止しない。
+
+- 本番で外部から到達できるのは利用者向けサービス（HTTPS）だけとし、DB には外部から到達させない（NFR-SC-26）。compose の公開ポートは `127.0.0.1` だけ。
+- Django 管理サイト・DRF のブラウザ表示 API は全環境で組み込まない（ADDR-013）。
+
+## 試験の実行（pytest＋pytest-django。NFR-OM-06）
+
+- 配置：試験は各アプリの `tests/` 配下に置く（ADDR-007）。単体試験は `app/<アプリ>/tests/unit/test_*.py`、結合試験は `app/<アプリ>/tests/integration/test_*.py`（`tests/` に `__init__.py` は不要）。
+- 設定：`app/pyproject.toml` の `[tool.pytest.ini_options]`（rootdir は `app/`、`DJANGO_SETTINGS_MODULE = "config.settings_test"`、`pythonpath = ["."]`、`--import-mode=importlib`）。`app/conftest.py` が試験支援レジストリの fixture（`test_support`）と API クライアント（`api_client`）を提供する。
+- ノードID：`app/` からの相対パス（例：`accounts/tests/unit/test_services.py::test_register_success`）。Runner の `scoped-command-spec.json` は `"working_directory": "app"`（既定）とし、`case_nodes` にこの形式の関数ノードを書く。`environment` で `DJANGO_SETTINGS_MODULE` を指定する場合は `config.settings_test` とする（環境変数は設定ファイルより優先される）。
+- DB の切替：接続先は環境変数 `POSTGRES_HOST`・`POSTGRES_PORT`・`POSTGRES_DB`・`POSTGRES_USER`・`POSTGRES_PASSWORD` だけで決まる。pytest-django は接続先サーバー上に一時DB `test_<POSTGRES_DB>` を作成し、終了時に破棄する（本番DB・共有DBを前提にしない）。
+- コンテナ内で実行する（ENV-01。リポジトリルートが `/workspace` にマウントされ、DB は `db:5432`）：
+
+  ```text
+  docker compose exec -w /workspace app python .github/run_scoped_tests.py --repo-root . --kind unit --spec reports/unit-test/scoped-command-spec.json
+  docker compose exec -w /workspace app python .github/run_scoped_tests.py --repo-root . --kind integration --spec reports/integration-test/scoped-command-spec.json
+  ```
+
+- ホストから実行する場合：`pip install -r app/requirements.txt -r app/requirements-dev.txt` の後、使い捨てのDB（例：`docker compose up -d db`、または別途 `postgres:16` コンテナ）を起動し、`POSTGRES_HOST=127.0.0.1` と DB の接続情報を環境変数で与えて、リポジトリルートで同じ `python .github/run_scoped_tests.py ...` を実行する。
+- 試験の実施範囲は `docs/requirements/test-execution-scope.json`（scope_id `FUNCTIONAL_STATIC_20261215`）と `docs/ai-sdlc/experiment-execution-scope.md` に従い、Runner の明示ノードだけを実行する（除外ケースを収集する `pytest` の全体実行をしない）。
+
+## 静的品質・セキュリティの確認手順（NFR-EN-11、NFR-SC-07、NFR-SC-11、NFR-SC-21）
+
+| 観点 | 確認方法 |
+| --- | --- |
+| 規約違反0件（NFR-EN-11） | `docker compose exec app ruff check .`（現在日時の直接取得も禁止API TID251 で検出。ADDR-006） |
+| 秘密情報の非格納（NFR-SC-07） | `.env` が追跡対象外であること（`git check-ignore .env`）、`git grep -n -I -E "(SECRET_KEY|POSTGRES_USER|PASSWORD)\s*="` で実値がないこと（`.env.example` の秘密情報 `DJANGO_SECRET_KEY`・`POSTGRES_USER`・`POSTGRES_PASSWORD` は空欄）。あわせて `.env` の秘密情報の各値でリポジトリ（作業ツリー・履歴）を検索し0件であること（値は画面・報告に出さない） |
+| 依存ライブラリの既知脆弱性（NFR-SC-11、VUL-09） | 版は `app/requirements*.txt` で固定（waitress 3.0.2：ZPL 2.1、whitenoise 6.12.0：MIT を含む）。依存の取得が可能な環境で `pip install pip-audit && pip-audit -r app/requirements.txt` を実行し、重大な脆弱性0件を確認する。重大な脆弱性があれば同じ製品の修正版へ更新する |
+| 外部CDN不使用（NFR-EN-05、VUL-10） | `git grep -n -E "https?://" -- app/web/templates app/web/static` で外部URLの参照がないこと |
+| 開発用サーバー不使用（NFR-EN-08、VUL-08） | `app/Dockerfile` の `CMD` が `["python", "-m", "config.serve"]`（waitress）で、`compose.yaml` の app に `command` がなく、Dockerfile・compose.yaml・本 README の起動手順に Django 付属の開発用サーバーの起動コマンドがないこと |
+| 本番の設定（VUL-08、NFR-OM-17、NFR-SC-02） | 本番の環境変数が上表の本番列どおりであること（`DJANGO_DEBUG=false`・`SECURE_COOKIES=true`・`TEST_SUPPORT_ENABLED=false`・`INITIAL_DATA_RESET_ALLOWED=false`・`SECURE_SSL_REDIRECT=true`・`SECURE_HSTS_SECONDS=31536000`）。本番列の値で `python manage.py check --deploy` を実行し、`security.W021`（理由は上記）以外の指摘がないこと |
+| 製品名・版の非表示（NFR-SC-10） | 応答に `Server` ヘッダーがないこと（`curl -sI http://localhost:8000/`） |
+| 決済の接続先固定（VUL-12） | 決済は `app/payments/gateway.py` の模擬実装だけで、利用者入力・環境変数で接続先を変更する経路がないこと |
+| ログの禁止項目（NFR-SC-06） | `docker compose logs app` の JSON Lines にメールアドレス・氏名・住所・電話番号・パスワード・トークン・クエリ文字列が出ないこと |
+
+---
+
 # AI SDLC Agent Framework
 
 通常工程は **Requirements → Architecture（設計資料）→ ADDR（重要判断）→ Implementation** です。

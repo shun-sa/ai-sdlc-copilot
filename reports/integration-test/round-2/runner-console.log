@@ -1,0 +1,565 @@
+﻿........................................................................ [ 53%]
+...............................FF.............................           [100%]
+================================== FAILURES ===================================
+___ test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[chrome] ___
+
+served = ('http://127.0.0.1:64484', <common.testsupport.SupportRegistry object at 0x000001B086EDC6B0>)
+channel = 'chrome'
+
+    @pytest.mark.parametrize("channel", h.BROWSER_CHANNELS)
+    def test_every_screen_fits_1280_by_720_without_horizontal_scrollbar(served, channel):
+        base, _ = served
+        buyer_paths, admin_paths = _all_screen_paths(base)
+        overflow = []
+        with h.browser_page(channel, 1280, 720) as page:
+            for path in ("/register", "/login"):
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            h.browser_login(page, base, h.BUYER_A, h.PASSWORDS[h.BUYER_A])
+            for path in buyer_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            page.context.clear_cookies()
+            h.browser_login(page, base, h.ADMIN_X, h.PASSWORDS[h.ADMIN_X])
+            for path in admin_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+        assert len(overflow) == 14
+>       assert [item for item in overflow if item[1] > item[2]] == []
+E       AssertionError: assert [('/', 1280, ...0, 1265), ...] == []
+E         
+E         Left contains 7 more items, first extra item: ('/', 1280, 1265)
+E         Use -v to get more diff
+
+web\tests\integration\test_browser_integration.py:165: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+{"timestamp":"2026-12-16T17:28:30.266+09:00","level":"INFO","request_id":null,"log_type":"job","job":"initial_data_load","result":"success","counts":{"users":4,"suppliers":2,"categories":5,"products":14,"product_categories":14,"skus":15,"coupons":5},"violations":[]}
+----------------------------- Captured log setup ------------------------------
+INFO     minicommerce:jsonlog.py:77 job
+---------------------------- Captured stdout call -----------------------------
+{"timestamp":"2026-12-16T17:28:30.269+09:00","level":"INFO","request_id":"ee341327-f554-451d-9c13-da4e966dacc8","log_type":"application","action":"auth.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.570+09:00","level":"INFO","request_id":"ee341327-f554-451d-9c13-da4e966dacc8","log_type":"application","action":"auth.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:30.571+09:00","level":"INFO","request_id":"ee341327-f554-451d-9c13-da4e966dacc8","log_type":"access","method":"POST","path":"/api/auth/login","status":200,"duration_ms":312}
+{"timestamp":"2026-12-16T17:28:30.572+09:00","level":"INFO","request_id":"2db9ac4e-f88d-4abb-9cae-d0f097f0e556","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.584+09:00","level":"INFO","request_id":"2db9ac4e-f88d-4abb-9cae-d0f097f0e556","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.584+09:00","level":"INFO","request_id":"2db9ac4e-f88d-4abb-9cae-d0f097f0e556","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.585+09:00","level":"INFO","request_id":"f75ac43c-e1f6-4ef3-a15d-9591f6323040","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.596+09:00","level":"INFO","request_id":"f75ac43c-e1f6-4ef3-a15d-9591f6323040","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.596+09:00","level":"INFO","request_id":"f75ac43c-e1f6-4ef3-a15d-9591f6323040","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.597+09:00","level":"INFO","request_id":"9859722d-f6c2-4341-8e67-46b4b2b4286f","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.607+09:00","level":"INFO","request_id":"9859722d-f6c2-4341-8e67-46b4b2b4286f","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.607+09:00","level":"INFO","request_id":"9859722d-f6c2-4341-8e67-46b4b2b4286f","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.608+09:00","level":"INFO","request_id":"fb46b0ea-f1ea-4abd-9675-374bfa584826","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.618+09:00","level":"INFO","request_id":"fb46b0ea-f1ea-4abd-9675-374bfa584826","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.618+09:00","level":"INFO","request_id":"fb46b0ea-f1ea-4abd-9675-374bfa584826","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":14,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.619+09:00","level":"INFO","request_id":"ebc64117-ac6d-435b-8f76-01563a9c95c8","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.633+09:00","level":"INFO","request_id":"ebc64117-ac6d-435b-8f76-01563a9c95c8","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.633+09:00","level":"INFO","request_id":"ebc64117-ac6d-435b-8f76-01563a9c95c8","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.635+09:00","level":"INFO","request_id":"edf7c43e-d1f9-4e6f-af66-240b703aa100","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.647+09:00","level":"INFO","request_id":"edf7c43e-d1f9-4e6f-af66-240b703aa100","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.648+09:00","level":"INFO","request_id":"edf7c43e-d1f9-4e6f-af66-240b703aa100","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.649+09:00","level":"INFO","request_id":"a568bc9d-9173-4f77-9735-8b73da07d6b1","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.663+09:00","level":"INFO","request_id":"a568bc9d-9173-4f77-9735-8b73da07d6b1","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.663+09:00","level":"INFO","request_id":"a568bc9d-9173-4f77-9735-8b73da07d6b1","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.665+09:00","level":"INFO","request_id":"bd82a0e2-353b-4312-b588-288302c44a62","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.676+09:00","level":"INFO","request_id":"bd82a0e2-353b-4312-b588-288302c44a62","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.676+09:00","level":"INFO","request_id":"bd82a0e2-353b-4312-b588-288302c44a62","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.677+09:00","level":"INFO","request_id":"d3c13b7b-defa-4770-a307-26e1bf2180f6","log_type":"application","action":"orders.place","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.706+09:00","level":"INFO","request_id":"d3c13b7b-defa-4770-a307-26e1bf2180f6","log_type":"application","action":"orders.place","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.706+09:00","level":"INFO","request_id":"d3c13b7b-defa-4770-a307-26e1bf2180f6","log_type":"access","method":"POST","path":"/api/orders","status":201,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.710+09:00","level":"INFO","request_id":"97c11457-889c-4841-a9dd-999af6cc8c89","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.735+09:00","level":"INFO","request_id":"97c11457-889c-4841-a9dd-999af6cc8c89","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.735+09:00","level":"INFO","request_id":"97c11457-889c-4841-a9dd-999af6cc8c89","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.736+09:00","level":"INFO","request_id":"c951df93-9718-4fc1-a52a-e8f77fc8bdb6","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.754+09:00","level":"INFO","request_id":"c951df93-9718-4fc1-a52a-e8f77fc8bdb6","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.754+09:00","level":"INFO","request_id":"c951df93-9718-4fc1-a52a-e8f77fc8bdb6","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.757+09:00","level":"INFO","request_id":"6db0be62-4ca2-4de3-b1bb-717d5cf96d8c","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.780+09:00","level":"INFO","request_id":"6db0be62-4ca2-4de3-b1bb-717d5cf96d8c","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.780+09:00","level":"INFO","request_id":"6db0be62-4ca2-4de3-b1bb-717d5cf96d8c","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.782+09:00","level":"INFO","request_id":"8dcde14e-9d0a-448b-8a13-46d9fcb30a33","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.796+09:00","level":"INFO","request_id":"8dcde14e-9d0a-448b-8a13-46d9fcb30a33","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.796+09:00","level":"INFO","request_id":"8dcde14e-9d0a-448b-8a13-46d9fcb30a33","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.799+09:00","level":"INFO","request_id":"284bc274-d19e-4876-8e1e-78bc3c06f819","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.812+09:00","level":"INFO","request_id":"284bc274-d19e-4876-8e1e-78bc3c06f819","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.812+09:00","level":"INFO","request_id":"284bc274-d19e-4876-8e1e-78bc3c06f819","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.815+09:00","level":"INFO","request_id":"39182a16-0730-4aff-9b02-acdc60a859d1","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.830+09:00","level":"INFO","request_id":"39182a16-0730-4aff-9b02-acdc60a859d1","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.830+09:00","level":"INFO","request_id":"39182a16-0730-4aff-9b02-acdc60a859d1","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.833+09:00","level":"INFO","request_id":"27bd8b96-b27d-48f0-b836-50ebbd4167a7","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.856+09:00","level":"INFO","request_id":"27bd8b96-b27d-48f0-b836-50ebbd4167a7","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.856+09:00","level":"INFO","request_id":"27bd8b96-b27d-48f0-b836-50ebbd4167a7","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":592}
+{"timestamp":"2026-12-16T17:28:30.858+09:00","level":"INFO","request_id":"eabb801a-aee6-4905-9e27-20fe1e834fb5","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:30.882+09:00","level":"INFO","request_id":"eabb801a-aee6-4905-9e27-20fe1e834fb5","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:30.882+09:00","level":"INFO","request_id":"eabb801a-aee6-4905-9e27-20fe1e834fb5","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:31.429+09:00","level":"INFO","request_id":"98d1b430-e4f2-48af-bbe3-2db4a4df4a3b","log_type":"application","action":"web.register","phase":"start"}
+{"timestamp":"2026-12-16T17:28:31.430+09:00","level":"INFO","request_id":"98d1b430-e4f2-48af-bbe3-2db4a4df4a3b","log_type":"application","action":"web.register","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:31.430+09:00","level":"INFO","request_id":"98d1b430-e4f2-48af-bbe3-2db4a4df4a3b","log_type":"access","method":"GET","path":"/register","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:31.462+09:00","level":"INFO","request_id":"fc30a720-6600-4eb4-a0e1-d229a3549edb","log_type":"access","method":"GET","path":"/static/web/css/site.css","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:31.464+09:00","level":"INFO","request_id":"f1bb2ae2-fddb-4c9a-9a37-e84cb4265ba7","log_type":"access","method":"GET","path":"/static/web/js/forms.js","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:31.521+09:00","level":"WARNING","request_id":"96dec2e3-1d9e-420c-be6e-cb015df3c97e","log_type":"application","action":"http.request","phase":"end","result":"error","error_code":"NOT_FOUND"}
+{"timestamp":"2026-12-16T17:28:31.522+09:00","level":"INFO","request_id":"96dec2e3-1d9e-420c-be6e-cb015df3c97e","log_type":"access","method":"GET","path":"/favicon.ico","status":404,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:31.542+09:00","level":"INFO","request_id":"7f169999-ff07-48ad-bd30-a9b236428ff6","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:31.542+09:00","level":"INFO","request_id":"7f169999-ff07-48ad-bd30-a9b236428ff6","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:31.543+09:00","level":"INFO","request_id":"7f169999-ff07-48ad-bd30-a9b236428ff6","log_type":"access","method":"GET","path":"/login","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:31.598+09:00","level":"INFO","request_id":"633bcd4f-6814-4c1f-98cd-2d4c03a97bf1","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:31.599+09:00","level":"INFO","request_id":"633bcd4f-6814-4c1f-98cd-2d4c03a97bf1","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:31.600+09:00","level":"INFO","request_id":"633bcd4f-6814-4c1f-98cd-2d4c03a97bf1","log_type":"access","method":"GET","path":"/login","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:31.794+09:00","level":"INFO","request_id":"842fe38b-df52-4ee1-be9a-4b159c368d1f","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:32.135+09:00","level":"INFO","request_id":"842fe38b-df52-4ee1-be9a-4b159c368d1f","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:32.135+09:00","level":"INFO","request_id":"842fe38b-df52-4ee1-be9a-4b159c368d1f","log_type":"access","method":"POST","path":"/login","status":302,"duration_ms":343}
+{"timestamp":"2026-12-16T17:28:32.155+09:00","level":"INFO","request_id":"b37de6cc-4476-4715-b473-b7723b23a6a0","log_type":"application","action":"web.product_list","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.181+09:00","level":"INFO","request_id":"b37de6cc-4476-4715-b473-b7723b23a6a0","log_type":"application","action":"web.product_list","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.181+09:00","level":"INFO","request_id":"b37de6cc-4476-4715-b473-b7723b23a6a0","log_type":"access","method":"GET","path":"/","status":200,"duration_ms":46,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.228+09:00","level":"INFO","request_id":"fd03c9fb-88da-4e64-b024-0e9ae93342ca","log_type":"application","action":"web.product_list","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.275+09:00","level":"INFO","request_id":"fd03c9fb-88da-4e64-b024-0e9ae93342ca","log_type":"application","action":"web.product_list","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.275+09:00","level":"INFO","request_id":"fd03c9fb-88da-4e64-b024-0e9ae93342ca","log_type":"access","method":"GET","path":"/","status":200,"duration_ms":62,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.340+09:00","level":"INFO","request_id":"6a2b50ae-b99f-4136-b19e-cd49e54610d3","log_type":"application","action":"web.product_detail","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.361+09:00","level":"INFO","request_id":"6a2b50ae-b99f-4136-b19e-cd49e54610d3","log_type":"application","action":"web.product_detail","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.361+09:00","level":"INFO","request_id":"6a2b50ae-b99f-4136-b19e-cd49e54610d3","log_type":"access","method":"GET","path":"/products/713","status":200,"duration_ms":32,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.409+09:00","level":"INFO","request_id":"c71748d8-f24e-4925-a76e-312e9652c023","log_type":"application","action":"web.cart","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.430+09:00","level":"INFO","request_id":"c71748d8-f24e-4925-a76e-312e9652c023","log_type":"application","action":"web.cart","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.430+09:00","level":"INFO","request_id":"c71748d8-f24e-4925-a76e-312e9652c023","log_type":"access","method":"GET","path":"/cart","status":200,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.476+09:00","level":"INFO","request_id":"29b88dd3-cbc7-42ce-a5c9-495b2d8bc587","log_type":"application","action":"web.checkout","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.493+09:00","level":"INFO","request_id":"29b88dd3-cbc7-42ce-a5c9-495b2d8bc587","log_type":"application","action":"web.checkout","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.493+09:00","level":"INFO","request_id":"29b88dd3-cbc7-42ce-a5c9-495b2d8bc587","log_type":"access","method":"GET","path":"/checkout","status":200,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.541+09:00","level":"INFO","request_id":"b1744f61-a8fa-4a21-8367-38fae95b6dcc","log_type":"application","action":"web.order_complete","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.558+09:00","level":"INFO","request_id":"b1744f61-a8fa-4a21-8367-38fae95b6dcc","log_type":"application","action":"web.order_complete","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.558+09:00","level":"INFO","request_id":"b1744f61-a8fa-4a21-8367-38fae95b6dcc","log_type":"access","method":"GET","path":"/orders/239/complete","status":200,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.601+09:00","level":"INFO","request_id":"fac28095-a0a5-493b-bdea-c78da57384f0","log_type":"application","action":"web.order_payment","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.618+09:00","level":"INFO","request_id":"fac28095-a0a5-493b-bdea-c78da57384f0","log_type":"application","action":"web.order_payment","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.619+09:00","level":"INFO","request_id":"fac28095-a0a5-493b-bdea-c78da57384f0","log_type":"access","method":"GET","path":"/orders/239/payment","status":200,"duration_ms":30,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.651+09:00","level":"INFO","request_id":"42e19238-b4ce-4887-a4bd-9c4b0b941462","log_type":"application","action":"web.order_list","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.670+09:00","level":"INFO","request_id":"42e19238-b4ce-4887-a4bd-9c4b0b941462","log_type":"application","action":"web.order_list","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.670+09:00","level":"INFO","request_id":"42e19238-b4ce-4887-a4bd-9c4b0b941462","log_type":"access","method":"GET","path":"/orders","status":200,"duration_ms":31,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.703+09:00","level":"INFO","request_id":"83ac2ef1-0fc9-4d36-8e51-9ec5895778cb","log_type":"application","action":"web.order_detail","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.723+09:00","level":"INFO","request_id":"83ac2ef1-0fc9-4d36-8e51-9ec5895778cb","log_type":"application","action":"web.order_detail","phase":"end","result":"success","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.723+09:00","level":"INFO","request_id":"83ac2ef1-0fc9-4d36-8e51-9ec5895778cb","log_type":"access","method":"GET","path":"/orders/239","status":200,"duration_ms":47,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.757+09:00","level":"INFO","request_id":"e4adab6d-6911-4b76-8e7b-d43a161e7d9b","log_type":"application","action":"web.product_detail","phase":"start","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.770+09:00","level":"WARNING","request_id":"e4adab6d-6911-4b76-8e7b-d43a161e7d9b","log_type":"application","action":"web.product_detail","phase":"end","result":"error","error_code":"NOT_FOUND","user_id":592}
+{"timestamp":"2026-12-16T17:28:32.770+09:00","level":"INFO","request_id":"e4adab6d-6911-4b76-8e7b-d43a161e7d9b","log_type":"access","method":"GET","path":"/products/999999","status":404,"duration_ms":32,"user_id":592}
+{"timestamp":"2026-12-16T17:28:32.790+09:00","level":"INFO","request_id":"62295d9b-ee4e-4b02-bbbd-835f2fda2562","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:32.791+09:00","level":"INFO","request_id":"62295d9b-ee4e-4b02-bbbd-835f2fda2562","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:32.791+09:00","level":"INFO","request_id":"62295d9b-ee4e-4b02-bbbd-835f2fda2562","log_type":"access","method":"GET","path":"/login","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:32.852+09:00","level":"INFO","request_id":"35c7bb23-6eb4-48d1-ac0c-1b00f0c51e4d","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:33.172+09:00","level":"INFO","request_id":"35c7bb23-6eb4-48d1-ac0c-1b00f0c51e4d","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:33.172+09:00","level":"INFO","request_id":"35c7bb23-6eb4-48d1-ac0c-1b00f0c51e4d","log_type":"access","method":"POST","path":"/login","status":302,"duration_ms":312}
+{"timestamp":"2026-12-16T17:28:33.185+09:00","level":"INFO","request_id":"b9ae6d6b-ff00-4f2e-b734-54f6596ffe5c","log_type":"application","action":"web.admin_order_list","phase":"start","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.198+09:00","level":"INFO","request_id":"b9ae6d6b-ff00-4f2e-b734-54f6596ffe5c","log_type":"application","action":"web.admin_order_list","phase":"end","result":"success","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.198+09:00","level":"INFO","request_id":"b9ae6d6b-ff00-4f2e-b734-54f6596ffe5c","log_type":"access","method":"GET","path":"/admin/orders","status":200,"duration_ms":30,"user_id":594}
+{"timestamp":"2026-12-16T17:28:33.232+09:00","level":"INFO","request_id":"7781a902-a090-45dc-8ae6-4abf540fdd0f","log_type":"application","action":"web.admin_sku_list","phase":"start","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.245+09:00","level":"INFO","request_id":"7781a902-a090-45dc-8ae6-4abf540fdd0f","log_type":"application","action":"web.admin_sku_list","phase":"end","result":"success","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.245+09:00","level":"INFO","request_id":"7781a902-a090-45dc-8ae6-4abf540fdd0f","log_type":"access","method":"GET","path":"/admin/skus","status":200,"duration_ms":30,"user_id":594}
+{"timestamp":"2026-12-16T17:28:33.285+09:00","level":"INFO","request_id":"6e6f11c7-c773-437d-a210-74299b506051","log_type":"application","action":"web.admin_order_list","phase":"start","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.300+09:00","level":"INFO","request_id":"6e6f11c7-c773-437d-a210-74299b506051","log_type":"application","action":"web.admin_order_list","phase":"end","result":"success","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.301+09:00","level":"INFO","request_id":"6e6f11c7-c773-437d-a210-74299b506051","log_type":"access","method":"GET","path":"/admin/orders","status":200,"duration_ms":15,"user_id":594}
+{"timestamp":"2026-12-16T17:28:33.340+09:00","level":"INFO","request_id":"7697d5ad-c8e1-46f9-acd3-6b57494935e7","log_type":"application","action":"web.admin_order_detail","phase":"start","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.364+09:00","level":"INFO","request_id":"7697d5ad-c8e1-46f9-acd3-6b57494935e7","log_type":"application","action":"web.admin_order_detail","phase":"end","result":"success","user_id":594}
+{"timestamp":"2026-12-16T17:28:33.364+09:00","level":"INFO","request_id":"7697d5ad-c8e1-46f9-acd3-6b57494935e7","log_type":"access","method":"GET","path":"/admin/orders/239","status":200,"duration_ms":46,"user_id":594}
+------------------------------ Captured log call ------------------------------
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 access
+WARNING  minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+WARNING  minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+___ test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[msedge] ___
+
+served = ('http://127.0.0.1:64514', <common.testsupport.SupportRegistry object at 0x000001B086EDC6B0>)
+channel = 'msedge'
+
+    @pytest.mark.parametrize("channel", h.BROWSER_CHANNELS)
+    def test_every_screen_fits_1280_by_720_without_horizontal_scrollbar(served, channel):
+        base, _ = served
+        buyer_paths, admin_paths = _all_screen_paths(base)
+        overflow = []
+        with h.browser_page(channel, 1280, 720) as page:
+            for path in ("/register", "/login"):
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            h.browser_login(page, base, h.BUYER_A, h.PASSWORDS[h.BUYER_A])
+            for path in buyer_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+            page.context.clear_cookies()
+            h.browser_login(page, base, h.ADMIN_X, h.PASSWORDS[h.ADMIN_X])
+            for path in admin_paths:
+                page.goto(base + path)
+                overflow.append((path,) + tuple(page.evaluate(
+                    "[document.documentElement.scrollWidth, document.documentElement.clientWidth]")))
+        assert len(overflow) == 14
+>       assert [item for item in overflow if item[1] > item[2]] == []
+E       AssertionError: assert [('/', 1280, ...0, 1265), ...] == []
+E         
+E         Left contains 7 more items, first extra item: ('/', 1280, 1265)
+E         Use -v to get more diff
+
+web\tests\integration\test_browser_integration.py:165: AssertionError
+---------------------------- Captured stdout setup ----------------------------
+{"timestamp":"2026-12-16T17:28:35.049+09:00","level":"INFO","request_id":null,"log_type":"job","job":"initial_data_load","result":"success","counts":{"users":4,"suppliers":2,"categories":5,"products":14,"product_categories":14,"skus":15,"coupons":5},"violations":[]}
+----------------------------- Captured log setup ------------------------------
+INFO     minicommerce:jsonlog.py:77 job
+---------------------------- Captured stdout call -----------------------------
+{"timestamp":"2026-12-16T17:28:35.053+09:00","level":"INFO","request_id":"ed079221-5c67-442c-999a-7c5ccaae2d0d","log_type":"application","action":"auth.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.356+09:00","level":"INFO","request_id":"ed079221-5c67-442c-999a-7c5ccaae2d0d","log_type":"application","action":"auth.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:35.356+09:00","level":"INFO","request_id":"ed079221-5c67-442c-999a-7c5ccaae2d0d","log_type":"access","method":"POST","path":"/api/auth/login","status":200,"duration_ms":297}
+{"timestamp":"2026-12-16T17:28:35.357+09:00","level":"INFO","request_id":"88c9a501-53c5-473e-a2c0-64db2da19b7c","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.369+09:00","level":"INFO","request_id":"88c9a501-53c5-473e-a2c0-64db2da19b7c","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.370+09:00","level":"INFO","request_id":"88c9a501-53c5-473e-a2c0-64db2da19b7c","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":14,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.371+09:00","level":"INFO","request_id":"46edd43e-f7bc-41cf-819c-51878903e69e","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.383+09:00","level":"INFO","request_id":"46edd43e-f7bc-41cf-819c-51878903e69e","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.383+09:00","level":"INFO","request_id":"46edd43e-f7bc-41cf-819c-51878903e69e","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.384+09:00","level":"INFO","request_id":"0bb13573-60bc-4383-91ac-c816beba7c97","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.394+09:00","level":"INFO","request_id":"0bb13573-60bc-4383-91ac-c816beba7c97","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.394+09:00","level":"INFO","request_id":"0bb13573-60bc-4383-91ac-c816beba7c97","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.395+09:00","level":"INFO","request_id":"9fa19b8b-a7bf-4601-b831-e4f150d1b0b7","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.406+09:00","level":"INFO","request_id":"9fa19b8b-a7bf-4601-b831-e4f150d1b0b7","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.407+09:00","level":"INFO","request_id":"9fa19b8b-a7bf-4601-b831-e4f150d1b0b7","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.408+09:00","level":"INFO","request_id":"a4b4aae4-27cb-47cc-af9f-d2f5f7b787e4","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.420+09:00","level":"INFO","request_id":"a4b4aae4-27cb-47cc-af9f-d2f5f7b787e4","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.420+09:00","level":"INFO","request_id":"a4b4aae4-27cb-47cc-af9f-d2f5f7b787e4","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.421+09:00","level":"INFO","request_id":"a2473ea6-ae02-4a2f-9d3a-6a896188d785","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.433+09:00","level":"INFO","request_id":"a2473ea6-ae02-4a2f-9d3a-6a896188d785","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.433+09:00","level":"INFO","request_id":"a2473ea6-ae02-4a2f-9d3a-6a896188d785","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.435+09:00","level":"INFO","request_id":"4efca34a-0c72-47da-908a-62e44138d5d6","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.447+09:00","level":"INFO","request_id":"4efca34a-0c72-47da-908a-62e44138d5d6","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.447+09:00","level":"INFO","request_id":"4efca34a-0c72-47da-908a-62e44138d5d6","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.448+09:00","level":"INFO","request_id":"e58ae383-b86d-4ede-9ebc-9eb55868805b","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.460+09:00","level":"INFO","request_id":"e58ae383-b86d-4ede-9ebc-9eb55868805b","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.460+09:00","level":"INFO","request_id":"e58ae383-b86d-4ede-9ebc-9eb55868805b","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.460+09:00","level":"INFO","request_id":"3fdee152-45c7-4ac1-9c30-c3ec3756145c","log_type":"application","action":"orders.place","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.487+09:00","level":"INFO","request_id":"3fdee152-45c7-4ac1-9c30-c3ec3756145c","log_type":"application","action":"orders.place","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.487+09:00","level":"INFO","request_id":"3fdee152-45c7-4ac1-9c30-c3ec3756145c","log_type":"access","method":"POST","path":"/api/orders","status":201,"duration_ms":16,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.489+09:00","level":"INFO","request_id":"7f06366e-7cf9-4809-90d6-021fb75491a2","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.500+09:00","level":"INFO","request_id":"7f06366e-7cf9-4809-90d6-021fb75491a2","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.500+09:00","level":"INFO","request_id":"7f06366e-7cf9-4809-90d6-021fb75491a2","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.502+09:00","level":"INFO","request_id":"cac74537-3d3a-4183-8c58-062fccb0a40b","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.512+09:00","level":"INFO","request_id":"cac74537-3d3a-4183-8c58-062fccb0a40b","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.512+09:00","level":"INFO","request_id":"cac74537-3d3a-4183-8c58-062fccb0a40b","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.513+09:00","level":"INFO","request_id":"5233232d-26e9-48f4-af62-1e064a13967c","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.525+09:00","level":"INFO","request_id":"5233232d-26e9-48f4-af62-1e064a13967c","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.525+09:00","level":"INFO","request_id":"5233232d-26e9-48f4-af62-1e064a13967c","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.526+09:00","level":"INFO","request_id":"754eddf1-da19-46a3-85dc-8676e8aab30a","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.536+09:00","level":"INFO","request_id":"754eddf1-da19-46a3-85dc-8676e8aab30a","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.536+09:00","level":"INFO","request_id":"754eddf1-da19-46a3-85dc-8676e8aab30a","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.538+09:00","level":"INFO","request_id":"aabedd17-815d-41fc-b2b2-fa010ff44afe","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.550+09:00","level":"INFO","request_id":"aabedd17-815d-41fc-b2b2-fa010ff44afe","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.550+09:00","level":"INFO","request_id":"aabedd17-815d-41fc-b2b2-fa010ff44afe","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.551+09:00","level":"INFO","request_id":"11dad0f3-c56e-4f23-ace9-21d2bb9cb860","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.562+09:00","level":"INFO","request_id":"11dad0f3-c56e-4f23-ace9-21d2bb9cb860","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.562+09:00","level":"INFO","request_id":"11dad0f3-c56e-4f23-ace9-21d2bb9cb860","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":0,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.563+09:00","level":"INFO","request_id":"0535bd1e-92ae-4ac3-a4fa-c540e1415502","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.574+09:00","level":"INFO","request_id":"0535bd1e-92ae-4ac3-a4fa-c540e1415502","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.574+09:00","level":"INFO","request_id":"0535bd1e-92ae-4ac3-a4fa-c540e1415502","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":15,"user_id":596}
+{"timestamp":"2026-12-16T17:28:35.575+09:00","level":"INFO","request_id":"be7f8fce-9ddc-4a9c-87eb-1ab60811bd3c","log_type":"application","action":"cart.add_item","phase":"start"}
+{"timestamp":"2026-12-16T17:28:35.586+09:00","level":"INFO","request_id":"be7f8fce-9ddc-4a9c-87eb-1ab60811bd3c","log_type":"application","action":"cart.add_item","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:35.586+09:00","level":"INFO","request_id":"be7f8fce-9ddc-4a9c-87eb-1ab60811bd3c","log_type":"access","method":"POST","path":"/api/cart/items","status":200,"duration_ms":16,"user_id":596}
+{"timestamp":"2026-12-16T17:28:36.166+09:00","level":"INFO","request_id":"85ec69a6-a968-4c5a-a071-aab2938e4ceb","log_type":"application","action":"web.register","phase":"start"}
+{"timestamp":"2026-12-16T17:28:36.168+09:00","level":"INFO","request_id":"85ec69a6-a968-4c5a-a071-aab2938e4ceb","log_type":"application","action":"web.register","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:36.168+09:00","level":"INFO","request_id":"85ec69a6-a968-4c5a-a071-aab2938e4ceb","log_type":"access","method":"GET","path":"/register","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:36.198+09:00","level":"INFO","request_id":"87ebf2a3-5c68-4fc9-ba00-ae1d22a9c196","log_type":"access","method":"GET","path":"/static/web/css/site.css","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:36.200+09:00","level":"INFO","request_id":"c398600a-1465-4f93-b0ed-f4df525e1e67","log_type":"access","method":"GET","path":"/static/web/js/forms.js","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:36.252+09:00","level":"WARNING","request_id":"86ed51cd-fea4-46b8-9152-570498a523ba","log_type":"application","action":"http.request","phase":"end","result":"error","error_code":"NOT_FOUND"}
+{"timestamp":"2026-12-16T17:28:36.252+09:00","level":"INFO","request_id":"86ed51cd-fea4-46b8-9152-570498a523ba","log_type":"access","method":"GET","path":"/favicon.ico","status":404,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:36.273+09:00","level":"INFO","request_id":"04f91e58-9b97-4e1b-86ab-fde4fd4a0ca3","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:36.275+09:00","level":"INFO","request_id":"04f91e58-9b97-4e1b-86ab-fde4fd4a0ca3","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:36.276+09:00","level":"INFO","request_id":"04f91e58-9b97-4e1b-86ab-fde4fd4a0ca3","log_type":"access","method":"GET","path":"/login","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:36.347+09:00","level":"INFO","request_id":"71abcb64-d8df-47b3-a31c-2efd2c02f29c","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:36.348+09:00","level":"INFO","request_id":"71abcb64-d8df-47b3-a31c-2efd2c02f29c","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:36.348+09:00","level":"INFO","request_id":"71abcb64-d8df-47b3-a31c-2efd2c02f29c","log_type":"access","method":"GET","path":"/login","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:36.505+09:00","level":"INFO","request_id":"ab2904f1-d816-4de6-ba90-0a74fa9f806f","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:36.820+09:00","level":"INFO","request_id":"ab2904f1-d816-4de6-ba90-0a74fa9f806f","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:36.820+09:00","level":"INFO","request_id":"ab2904f1-d816-4de6-ba90-0a74fa9f806f","log_type":"access","method":"POST","path":"/login","status":302,"duration_ms":312}
+{"timestamp":"2026-12-16T17:28:36.835+09:00","level":"INFO","request_id":"81a6c502-5db4-4751-9b1c-880a8486610d","log_type":"application","action":"web.product_list","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:36.853+09:00","level":"INFO","request_id":"81a6c502-5db4-4751-9b1c-880a8486610d","log_type":"application","action":"web.product_list","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:36.853+09:00","level":"INFO","request_id":"81a6c502-5db4-4751-9b1c-880a8486610d","log_type":"access","method":"GET","path":"/","status":200,"duration_ms":32,"user_id":596}
+{"timestamp":"2026-12-16T17:28:36.902+09:00","level":"INFO","request_id":"b3b1ca4f-8719-4d76-a1ed-7644f62b2343","log_type":"application","action":"web.product_list","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:36.939+09:00","level":"INFO","request_id":"b3b1ca4f-8719-4d76-a1ed-7644f62b2343","log_type":"application","action":"web.product_list","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:36.939+09:00","level":"INFO","request_id":"b3b1ca4f-8719-4d76-a1ed-7644f62b2343","log_type":"access","method":"GET","path":"/","status":200,"duration_ms":46,"user_id":596}
+{"timestamp":"2026-12-16T17:28:36.993+09:00","level":"INFO","request_id":"44b3fee7-889f-4bab-8d4a-59ec5fd09c15","log_type":"application","action":"web.product_detail","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.016+09:00","level":"INFO","request_id":"44b3fee7-889f-4bab-8d4a-59ec5fd09c15","log_type":"application","action":"web.product_detail","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.016+09:00","level":"INFO","request_id":"44b3fee7-889f-4bab-8d4a-59ec5fd09c15","log_type":"access","method":"GET","path":"/products/727","status":200,"duration_ms":30,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.075+09:00","level":"INFO","request_id":"992ff6cb-38c7-4b22-8484-34942b6a4fb0","log_type":"application","action":"web.cart","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.151+09:00","level":"INFO","request_id":"992ff6cb-38c7-4b22-8484-34942b6a4fb0","log_type":"application","action":"web.cart","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.152+09:00","level":"INFO","request_id":"992ff6cb-38c7-4b22-8484-34942b6a4fb0","log_type":"access","method":"GET","path":"/cart","status":200,"duration_ms":94,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.206+09:00","level":"INFO","request_id":"e557185f-3330-474f-bb78-c66a11eb74e4","log_type":"application","action":"web.checkout","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.226+09:00","level":"INFO","request_id":"e557185f-3330-474f-bb78-c66a11eb74e4","log_type":"application","action":"web.checkout","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.226+09:00","level":"INFO","request_id":"e557185f-3330-474f-bb78-c66a11eb74e4","log_type":"access","method":"GET","path":"/checkout","status":200,"duration_ms":32,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.283+09:00","level":"INFO","request_id":"5332d5ca-fcb9-4298-b95b-dd9d7a98fcb0","log_type":"application","action":"web.order_complete","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.302+09:00","level":"INFO","request_id":"5332d5ca-fcb9-4298-b95b-dd9d7a98fcb0","log_type":"application","action":"web.order_complete","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.302+09:00","level":"INFO","request_id":"5332d5ca-fcb9-4298-b95b-dd9d7a98fcb0","log_type":"access","method":"GET","path":"/orders/240/complete","status":200,"duration_ms":46,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.355+09:00","level":"INFO","request_id":"a4f5d8c9-acdb-4f22-b697-17fd8eadf1c7","log_type":"application","action":"web.order_payment","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.379+09:00","level":"INFO","request_id":"a4f5d8c9-acdb-4f22-b697-17fd8eadf1c7","log_type":"application","action":"web.order_payment","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.379+09:00","level":"INFO","request_id":"a4f5d8c9-acdb-4f22-b697-17fd8eadf1c7","log_type":"access","method":"GET","path":"/orders/240/payment","status":200,"duration_ms":46,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.438+09:00","level":"INFO","request_id":"83d1afc7-5b1a-4bd0-973d-62879a3187a7","log_type":"application","action":"web.order_list","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.463+09:00","level":"INFO","request_id":"83d1afc7-5b1a-4bd0-973d-62879a3187a7","log_type":"application","action":"web.order_list","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.463+09:00","level":"INFO","request_id":"83d1afc7-5b1a-4bd0-973d-62879a3187a7","log_type":"access","method":"GET","path":"/orders","status":200,"duration_ms":46,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.515+09:00","level":"INFO","request_id":"568efc70-9c39-40ee-bf21-39fdf3392098","log_type":"application","action":"web.order_detail","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.538+09:00","level":"INFO","request_id":"568efc70-9c39-40ee-bf21-39fdf3392098","log_type":"application","action":"web.order_detail","phase":"end","result":"success","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.538+09:00","level":"INFO","request_id":"568efc70-9c39-40ee-bf21-39fdf3392098","log_type":"access","method":"GET","path":"/orders/240","status":200,"duration_ms":47,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.593+09:00","level":"INFO","request_id":"230e6858-205e-49fc-97eb-cc8f9703e312","log_type":"application","action":"web.product_detail","phase":"start","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.607+09:00","level":"WARNING","request_id":"230e6858-205e-49fc-97eb-cc8f9703e312","log_type":"application","action":"web.product_detail","phase":"end","result":"error","error_code":"NOT_FOUND","user_id":596}
+{"timestamp":"2026-12-16T17:28:37.607+09:00","level":"INFO","request_id":"230e6858-205e-49fc-97eb-cc8f9703e312","log_type":"access","method":"GET","path":"/products/999999","status":404,"duration_ms":32,"user_id":596}
+{"timestamp":"2026-12-16T17:28:37.640+09:00","level":"INFO","request_id":"6d20c24e-7147-4572-821c-52e697527ba6","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:37.640+09:00","level":"INFO","request_id":"6d20c24e-7147-4572-821c-52e697527ba6","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:37.640+09:00","level":"INFO","request_id":"6d20c24e-7147-4572-821c-52e697527ba6","log_type":"access","method":"GET","path":"/login","status":200,"duration_ms":0}
+{"timestamp":"2026-12-16T17:28:37.704+09:00","level":"INFO","request_id":"029c2931-2c15-4458-8e68-8fedc3674287","log_type":"application","action":"web.login","phase":"start"}
+{"timestamp":"2026-12-16T17:28:38.024+09:00","level":"INFO","request_id":"029c2931-2c15-4458-8e68-8fedc3674287","log_type":"application","action":"web.login","phase":"end","result":"success"}
+{"timestamp":"2026-12-16T17:28:38.024+09:00","level":"INFO","request_id":"029c2931-2c15-4458-8e68-8fedc3674287","log_type":"access","method":"POST","path":"/login","status":302,"duration_ms":328}
+{"timestamp":"2026-12-16T17:28:38.037+09:00","level":"INFO","request_id":"057d12a4-ed06-428a-9185-209394feffb7","log_type":"application","action":"web.admin_order_list","phase":"start","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.049+09:00","level":"INFO","request_id":"057d12a4-ed06-428a-9185-209394feffb7","log_type":"application","action":"web.admin_order_list","phase":"end","result":"success","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.049+09:00","level":"INFO","request_id":"057d12a4-ed06-428a-9185-209394feffb7","log_type":"access","method":"GET","path":"/admin/orders","status":200,"duration_ms":15,"user_id":598}
+{"timestamp":"2026-12-16T17:28:38.090+09:00","level":"INFO","request_id":"38577119-8de4-4733-86c9-d92b16d6a3cf","log_type":"application","action":"web.admin_sku_list","phase":"start","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.108+09:00","level":"INFO","request_id":"38577119-8de4-4733-86c9-d92b16d6a3cf","log_type":"application","action":"web.admin_sku_list","phase":"end","result":"success","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.108+09:00","level":"INFO","request_id":"38577119-8de4-4733-86c9-d92b16d6a3cf","log_type":"access","method":"GET","path":"/admin/skus","status":200,"duration_ms":32,"user_id":598}
+{"timestamp":"2026-12-16T17:28:38.167+09:00","level":"INFO","request_id":"0bf988b8-f667-4503-a87f-5d30e1757a0c","log_type":"application","action":"web.admin_order_list","phase":"start","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.184+09:00","level":"INFO","request_id":"0bf988b8-f667-4503-a87f-5d30e1757a0c","log_type":"application","action":"web.admin_order_list","phase":"end","result":"success","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.184+09:00","level":"INFO","request_id":"0bf988b8-f667-4503-a87f-5d30e1757a0c","log_type":"access","method":"GET","path":"/admin/orders","status":200,"duration_ms":30,"user_id":598}
+{"timestamp":"2026-12-16T17:28:38.244+09:00","level":"INFO","request_id":"5139b86e-2591-44b1-9994-086f302ef0d1","log_type":"application","action":"web.admin_order_detail","phase":"start","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.264+09:00","level":"INFO","request_id":"5139b86e-2591-44b1-9994-086f302ef0d1","log_type":"application","action":"web.admin_order_detail","phase":"end","result":"success","user_id":598}
+{"timestamp":"2026-12-16T17:28:38.264+09:00","level":"INFO","request_id":"5139b86e-2591-44b1-9994-086f302ef0d1","log_type":"access","method":"GET","path":"/admin/orders/240","status":200,"duration_ms":30,"user_id":598}
+------------------------------ Captured log call ------------------------------
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 access
+WARNING  minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+WARNING  minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 application
+INFO     minicommerce:jsonlog.py:77 access
+============================== warnings summary ===============================
+config/tests/integration/test_static_review_integration.py::test_verification_data_is_fictional_and_no_production_data_restore_is_provided
+  C:\Users\shuns\Desktop\project\ai-sdlc-copilot\app:0: PytestWarning: Error when trying to teardown test databases: OperationalError('database "test_minicommerce" is being accessed by other users\nDETAIL:  There is 1 other session using the database.')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\shuns\Desktop\project\ai-sdlc-copilot\reports\integration-test\junit.xml -
+=========================== short test summary info ===========================
+FAILED web/tests/integration/test_browser_integration.py::test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[chrome]
+FAILED web/tests/integration/test_browser_integration.py::test_every_screen_fits_1280_by_720_without_horizontal_scrollbar[msedge]
+2 failed, 132 passed, 1 warning in 406.46s (0:06:46)

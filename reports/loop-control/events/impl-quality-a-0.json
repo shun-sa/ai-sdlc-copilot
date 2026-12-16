@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/impl-quality-1-a","validation_result":"reports/quality-review/validation-result.json",
+"signature":{"origin_phase":"ARCHITECTURE","classification":"ARCHITECTURE_QUALITY_ISSUE","artifact":"docs/architecture/implementation-task-list.md; reports/architecture/design-manifest.json","requirement_reference":"NFR-EN-08","test_case":"","stable_error_type":"QUALITY_REVIEW_IMPLEMENTATION_BLOCKING(QR-IMPL-001)"},
+"impact":"本番Web/APサーバー未選定のため全イメージが runserver --insecure で起動し、NFR-EN-08（STATIC_QUALITY実施対象）に反する","recommended_route":"ARCHITECTURE"}

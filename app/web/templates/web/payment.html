@@ -1,0 +1,25 @@
+{# trace: ADDR-008, ADDR-004, ADDR-014 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}支払（模擬決済）{% endblock %}
+{% block content %}
+<h1>支払（模擬決済）</h1>
+<dl class="detail">
+  <dt>注文番号</dt><dd>{{ bundle.order.order_number }}</dd>
+  <dt>合計（税込）</dt><dd>{{ bundle.order.total_amount|yen }}</dd>
+  <dt>注文状態</dt><dd>{{ bundle.order.status|status_label }}</dd>
+</dl>
+<p class="notice">本リリースの支払は模擬決済です。実際の決済・請求は行われません。</p>
+<form method="post" action="{% url 'web:order-payment' bundle.order.pk %}" data-once>
+  {% csrf_token %}
+  <input type="hidden" name="return_to" value="{% url 'web:order-payment' bundle.order.pk %}">
+  <fieldset>
+    <legend>模擬決済の結果<span class="required">（必須）</span></legend>
+    <label><input type="radio" name="mock_instruction" value="approve"{% if selected == "approve" %} checked{% endif %}> 承認</label>
+    <label><input type="radio" name="mock_instruction" value="decline"{% if selected == "decline" %} checked{% endif %}> 否認</label>
+    {% if field_error %}<span class="field-error">{{ field_error }}</span>{% endif %}
+  </fieldset>
+  <button type="submit">支払う</button>
+</form>
+<p><a href="{% url 'web:order-detail' bundle.order.pk %}">注文詳細へ戻る</a></p>
+{% endblock %}

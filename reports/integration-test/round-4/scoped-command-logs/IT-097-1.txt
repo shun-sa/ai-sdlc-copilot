@@ -1,0 +1,2245 @@
+RUF012 Mutable default value for class attribute
+  --> accounts\api.py:24:30
+   |
+22 |     """POST /api/auth/register（FR-001、201）。"""
+23 |
+24 |     authentication_classes = []
+   |                              ^^
+25 |     action_name = "auth.register"
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\api.py:44:30
+   |
+42 |     """POST /api/auth/login（FR-002、200）。ログインのたびに新しいトークンを発行する（多重ログイン可）。"""
+43 |
+44 |     authentication_classes = []
+   |                              ^^
+45 |     action_name = "auth.login"
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\migrations\0001_initial.py:11:20
+   |
+ 9 |       initial = True
+10 |
+11 |       dependencies = [
+   |  ____________________^
+12 | |     ]
+   | |_____^
+13 |
+14 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\migrations\0001_initial.py:14:18
+   |
+12 |       ]
+13 |
+14 |       operations = [
+   |  __________________^
+15 | |         migrations.CreateModel(
+16 | |             name='User',
+17 | |             fields=[
+18 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+19 | |                 ('password', models.CharField(max_length=128, verbose_name='password')),
+20 | |                 ('email', models.CharField(max_length=254, unique=True, verbose_name='メールアドレス')),
+21 | |                 ('name', models.CharField(max_length=50, verbose_name='氏名')),
+22 | |                 ('role', models.CharField(choices=[('buyer', '購入者'), ('admin', '管理者')], default='buyer', max_length=16, verbos…
+23 | |                 ('registered_at', models.DateTimeField(verbose_name='登録日時')),
+24 | |             ],
+25 | |             options={
+26 | |                 'verbose_name': '利用者',
+27 | |                 'db_table': 'accounts_user',
+28 | |                 'constraints': [models.CheckConstraint(condition=models.Q(('role__in', ['buyer', 'admin'])), name='accounts_user_rol…
+29 | |             },
+30 | |         ),
+31 | |     ]
+   | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\migrations\0002_email_constraint_ascii_upper.py:8:20
+   |
+ 6 |   class Migration(migrations.Migration):
+ 7 |
+ 8 |       dependencies = [
+   |  ____________________^
+ 9 | |         ('accounts', '0001_initial'),
+10 | |     ]
+   | |_____^
+11 |
+12 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\migrations\0002_email_constraint_ascii_upper.py:12:18
+   |
+10 |       ]
+11 |
+12 |       operations = [
+   |  __________________^
+13 | |         migrations.RemoveConstraint(
+14 | |             model_name='user',
+15 | |             name='accounts_user_email_lowercase',
+16 | |         ),
+17 | |         migrations.AddConstraint(
+18 | |             model_name='user',
+19 | |             constraint=models.CheckConstraint(condition=models.Q(('email__regex', '[ABCDEFGHIJKLMNOPQRSTUVWXYZ]'), _negated=True), n…
+20 | |         ),
+21 | |     ]
+   | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\models.py:35:23
+   |
+33 |     USERNAME_FIELD = "email"
+34 |     EMAIL_FIELD = "email"
+35 |     REQUIRED_FIELDS = ["name"]
+   |                       ^^^^^^^^
+36 |
+37 |     objects = UserManager()
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> accounts\models.py:42:23
+   |
+40 |           db_table = "accounts_user"
+41 |           verbose_name = "利用者"
+42 |           constraints = [
+   |  _______________________^
+43 | |             models.CheckConstraint(condition=models.Q(role__in=Role.values), name="accounts_user_role_valid"),
+44 | |             models.CheckConstraint(condition=~models.Q(email__regex=_ASCII_UPPER_PATTERN),
+45 | |                                    name="accounts_user_email_lowercase"),
+46 | |         ]
+   | |_________^
+47 |
+48 |       def __str__(self):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> accounts\tests\unit\test_login_unusable_characters.py:73:5
+   |
+71 |       from django.contrib.auth import base_user, hashers
+72 |
+73 | /     with mock.patch.object(base_user, "make_password", wraps=hashers.make_password) as hashed, \
+74 | |             mock.patch.object(base_user, "check_password", wraps=hashers.check_password) as checked:
+75 | |         with pytest.raises(InvalidCredentials):
+   | |_______________________________________________^
+76 |               services.login(email=email, password=password, start_session=_no_session)
+77 |       assert hashed.call_count + checked.call_count == 1
+   |
+help: Combine `with` statements
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> accounts\tests\unit\test_middleware.py:68:5
+   |
+66 |       caplog.set_level(logging.INFO)
+67 |       request, store = _request_with_saved_session()
+68 | /     with mock.patch.object(SessionStore, "save", side_effect=UpdateError()):
+69 | |         with pytest.raises(SessionStoreFailure) as raised:
+   | |__________________________________________________________^
+70 |               _middleware().process_response(request, HttpResponse(status=200))
+71 |       errors = log_events(caplog, "error")
+   |
+help: Combine `with` statements
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> accounts\tests\unit\test_middleware.py:76:12
+   |
+74 |     assert store.session_key not in json.dumps(errors[0])
+75 |     assert store.session_key not in str(raised.value)
+76 |     assert getattr(raised.value, "mc_error_logged") is True
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+77 |     assert getattr(request, "mc_error_logged") is True
+   |
+help: Replace `getattr` with attribute access
+   |
+75 |     assert store.session_key not in str(raised.value)
+   -     assert getattr(raised.value, "mc_error_logged") is True
+76 +     assert raised.value.mc_error_logged is True
+77 |     assert getattr(request, "mc_error_logged") is True
+   |
+
+B009 [*] Do not call `getattr` with a constant attribute value. It is not any safer than normal property access.
+  --> accounts\tests\unit\test_middleware.py:77:12
+   |
+75 |     assert store.session_key not in str(raised.value)
+76 |     assert getattr(raised.value, "mc_error_logged") is True
+77 |     assert getattr(request, "mc_error_logged") is True
+   |            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Replace `getattr` with attribute access
+   |
+76 |     assert getattr(raised.value, "mc_error_logged") is True
+   -     assert getattr(request, "mc_error_logged") is True
+77 +     assert request.mc_error_logged is True
+78 |
+   |
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> accounts\tests\unit\test_middleware.py:85:5
+   |
+83 |       request, store = _request_with_saved_session()
+84 |       Session.objects.filter(session_key=store.session_key).delete()
+85 | /     with mock.patch.object(SessionStore, "exists", side_effect=DatabaseError("db down")):
+86 | |         with pytest.raises(SessionStoreFailure):
+   | |________________________________________________^
+87 |               _middleware().process_response(request, HttpResponse(status=200))
+88 |       errors = log_events(caplog, "error")
+   |
+help: Combine `with` statements
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> accounts\tests\unit\test_middleware.py:95:5
+   |
+93 |   def test_session_interrupted_without_update_error_is_reraised():
+94 |       request, _ = _request_with_saved_session()
+95 | /     with mock.patch.object(SessionMiddleware, "process_response", side_effect=SessionInterrupted()):
+96 | |         with pytest.raises(SessionInterrupted):
+   | |_______________________________________________^
+97 |               _middleware().process_response(request, HttpResponse(status=200))
+   |
+help: Combine `with` statements
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+  --> accounts\tests\unit\test_models.py:24:5
+   |
+22 |   def test_email_check_constraint_rejects_english_uppercase_letters_boundary(email):
+23 |       # D-01-02：英大文字（範囲の両端 A・Z を含む）を含むメールアドレスは DB でも保存できない
+24 | /     with pytest.raises(IntegrityError) as error:
+25 | |         with transaction.atomic():
+   | |__________________________________^
+26 |               make_user(email)
+27 |       assert "accounts_user_email_lowercase" in str(error.value)
+   |
+help: Combine `with` statements
+   |
+23 |     # D-01-02：英大文字（範囲の両端 A・Z を含む）を含むメールアドレスは DB でも保存できない
+   -     with pytest.raises(IntegrityError) as error:
+   -         with transaction.atomic():
+   -             make_user(email)
+24 +     with pytest.raises(IntegrityError) as error, transaction.atomic():
+25 +         make_user(email)
+26 |     assert "accounts_user_email_lowercase" in str(error.value)
+   |
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> accounts\tests\unit\test_services.py:214:5
+    |
+212 |           return original_exists(self)
+213 |
+214 | /     with mock.patch.object(QuerySet, "exists", first_call_misses):
+215 | |         with pytest.raises(BusinessError) as error:
+    | |___________________________________________________^
+216 |               _register(email="race@example.com")
+217 |       assert error.value.code == ErrorCode.EMAIL_ALREADY_REGISTERED
+    |
+help: Combine `with` statements
+    |
+213 |
+    -     with mock.patch.object(QuerySet, "exists", first_call_misses):
+    -         with pytest.raises(BusinessError) as error:
+    -             _register(email="race@example.com")
+214 +     with mock.patch.object(QuerySet, "exists", first_call_misses), pytest.raises(BusinessError) as error:
+215 +         _register(email="race@example.com")
+216 |     assert error.value.code == ErrorCode.EMAIL_ALREADY_REGISTERED
+    |
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> accounts\tests\unit\test_services.py:223:5
+    |
+221 |   # trace: FR-001, ADDR-003
+222 |   def test_other_integrity_errors_are_not_hidden():
+223 | /     with mock.patch.object(User, "save", side_effect=IntegrityError("other")):
+224 | |         with pytest.raises(IntegrityError):
+    | |___________________________________________^
+225 |               _register(email="integrity@example.com")
+    |
+help: Combine `with` statements
+    |
+222 | def test_other_integrity_errors_are_not_hidden():
+    -     with mock.patch.object(User, "save", side_effect=IntegrityError("other")):
+    -         with pytest.raises(IntegrityError):
+    -             _register(email="integrity@example.com")
+223 +     with mock.patch.object(User, "save", side_effect=IntegrityError("other")), pytest.raises(IntegrityError):
+224 +         _register(email="integrity@example.com")
+225 |
+    |
+
+RUF012 Mutable default value for class attribute
+  --> audit\migrations\0001_initial.py:10:20
+   |
+ 8 |       initial = True
+ 9 |
+10 |       dependencies = [
+   |  ____________________^
+11 | |     ]
+   | |_____^
+12 |
+13 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> audit\migrations\0001_initial.py:13:18
+   |
+11 |       ]
+12 |
+13 |       operations = [
+   |  __________________^
+14 | |         migrations.CreateModel(
+15 | |             name='AuditLog',
+16 | |             fields=[
+17 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+18 | |                 ('occurred_at', models.DateTimeField(verbose_name='発生日時')),
+19 | |                 ('event_type', models.CharField(choices=[('login_success', 'ログイン成功'), ('login_failure', 'ログイン失敗'), ('log…
+20 | |                 ('user_id', models.BigIntegerField(blank=True, null=True, verbose_name='対象の利用者')),
+21 | |                 ('result', models.CharField(choices=[('success', '成功'), ('failure', '失敗')], max_length=16, verbose_name='結果')),
+22 | |                 ('detail', models.CharField(blank=True, max_length=1000, null=True, verbose_name='詳細')),
+23 | |             ],
+24 | |             options={
+25 | |                 'verbose_name': '監査ログ',
+26 | |                 'db_table': 'audit_log',
+27 | |                 'indexes': [models.Index(fields=['occurred_at'], name='audit_log_occurred_idx')],
+28 | |                 'constraints': [models.CheckConstraint(condition=models.Q(('event_type__in', ['login_success', 'login_failure', 'log…
+29 | |             },
+30 | |         ),
+31 | |     ]
+   | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> audit\models.py:28:19
+   |
+26 |         db_table = "audit_log"
+27 |         verbose_name = "監査ログ"
+28 |         indexes = [models.Index(fields=["occurred_at"], name="audit_log_occurred_idx")]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+29 |         constraints = [
+30 |             models.CheckConstraint(condition=models.Q(event_type__in=EventType.values), name="audit_log_event_valid"),
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> audit\models.py:29:23
+   |
+27 |           verbose_name = "監査ログ"
+28 |           indexes = [models.Index(fields=["occurred_at"], name="audit_log_occurred_idx")]
+29 |           constraints = [
+   |  _______________________^
+30 | |             models.CheckConstraint(condition=models.Q(event_type__in=EventType.values), name="audit_log_event_valid"),
+31 | |             models.CheckConstraint(condition=models.Q(result__in=AuditResult.values), name="audit_log_result_valid"),
+32 | |         ]
+   | |_________^
+33 |
+34 |       def save(self, *args, **kwargs):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> cart\api.py:87:20
+   |
+86 |     action_name = "cart.item"
+87 |     action_names = {"patch": "cart.change_quantity", "delete": "cart.remove_item"}
+   |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+88 |
+89 |     def patch(self, request, cart_item_id):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> cart\api.py:104:20
+    |
+103 |     action_name = "cart.coupon"
+104 |     action_names = {"post": "cart.apply_coupon", "delete": "cart.remove_coupon"}
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+105 |
+106 |     def post(self, request):
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> cart\migrations\0001_initial.py:12:20
+   |
+10 |       initial = True
+11 |
+12 |       dependencies = [
+   |  ____________________^
+13 | |         ('catalog', '0001_initial'),
+14 | |         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+15 | |     ]
+   | |_____^
+16 |
+17 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> cart\migrations\0001_initial.py:17:18
+   |
+15 |       ]
+16 |
+17 |       operations = [
+   |  __________________^
+18 | |         migrations.CreateModel(
+19 | |             name='Cart',
+20 | |             fields=[
+21 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+22 | |                 ('status', models.CharField(choices=[('active', '利用中'), ('ordered', '注文済')], default='active', max_length=16, …
+23 | |                 ('created_at', models.DateTimeField(verbose_name='作成日時')),
+24 | |                 ('updated_at', models.DateTimeField(verbose_name='更新日時')),
+25 | |                 ('ordered_at', models.DateTimeField(blank=True, null=True, verbose_name='注文済日時')),
+26 | |                 ('coupon', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='+', t…
+27 | |                 ('user', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='carts', to=settings.AUTH_USER_…
+28 | |             ],
+29 | |             options={
+30 | |                 'verbose_name': 'カート',
+31 | |                 'db_table': 'cart_cart',
+32 | |             },
+33 | |         ),
+34 | |         migrations.CreateModel(
+35 | |             name='CartItem',
+36 | |             fields=[
+37 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+38 | |                 ('quantity', models.PositiveSmallIntegerField(verbose_name='数量')),
+39 | |                 ('added_at', models.DateTimeField(verbose_name='追加日時')),
+40 | |                 ('cart', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='items', to='cart.cart')),
+41 | |                 ('sku', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='+', to='catalog.sku')),
+42 | |             ],
+43 | |             options={
+44 | |                 'verbose_name': 'カート明細',
+45 | |                 'db_table': 'cart_cart_item',
+46 | |             },
+47 | |         ),
+48 | |         migrations.AddConstraint(
+49 | |             model_name='cart',
+50 | |             constraint=models.UniqueConstraint(condition=models.Q(('status', 'active')), fields=('user',), name='cart_cart_one_activ…
+51 | |         ),
+52 | |         migrations.AddConstraint(
+53 | |             model_name='cart',
+54 | |             constraint=models.CheckConstraint(condition=models.Q(('status__in', ['active', 'ordered'])), name='cart_cart_status_vali…
+55 | |         ),
+56 | |         migrations.AddConstraint(
+57 | |             model_name='cart',
+58 | |             constraint=models.CheckConstraint(condition=models.Q(models.Q(('ordered_at__isnull', True), ('status', 'active')), model…
+59 | |         ),
+60 | |         migrations.AddConstraint(
+61 | |             model_name='cartitem',
+62 | |             constraint=models.UniqueConstraint(fields=('cart', 'sku'), name='cart_cart_item_sku_uniq'),
+63 | |         ),
+64 | |         migrations.AddConstraint(
+65 | |             model_name='cartitem',
+66 | |             constraint=models.CheckConstraint(condition=models.Q(('quantity__gte', 1), ('quantity__lte', 10)), name='cart_cart_item_…
+67 | |         ),
+68 | |     ]
+   | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> cart\models.py:25:23
+   |
+23 |           db_table = "cart_cart"
+24 |           verbose_name = "カート"
+25 |           constraints = [
+   |  _______________________^
+26 | |             models.UniqueConstraint(fields=["user"], condition=models.Q(status=CartStatus.ACTIVE),
+27 | |                                     name="cart_cart_one_active_per_user"),
+28 | |             models.CheckConstraint(condition=models.Q(status__in=CartStatus.values), name="cart_cart_status_valid"),
+29 | |             models.CheckConstraint(
+30 | |                 condition=(
+31 | |                     models.Q(status=CartStatus.ACTIVE, ordered_at__isnull=True)
+32 | |                     | models.Q(status=CartStatus.ORDERED, ordered_at__isnull=False)
+33 | |                 ),
+34 | |                 name="cart_cart_ordered_at_consistent",
+35 | |             ),
+36 | |         ]
+   | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> cart\models.py:49:23
+   |
+47 |           db_table = "cart_cart_item"
+48 |           verbose_name = "カート明細"
+49 |           constraints = [
+   |  _______________________^
+50 | |             models.UniqueConstraint(fields=["cart", "sku"], name="cart_cart_item_sku_uniq"),
+51 | |             models.CheckConstraint(condition=models.Q(quantity__gte=1, quantity__lte=10),
+52 | |                                    name="cart_cart_item_quantity_range"),
+53 | |         ]
+   | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> catalog\api.py:89:30
+   |
+87 |     """GET /api/categories（FR-010。ページング形式でない配列）。"""
+88 |
+89 |     authentication_classes = []
+   |                              ^^
+90 |     action_name = "catalog.categories"
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> catalog\api.py:100:30
+    |
+ 98 |     """GET /api/products（FR-011）。"""
+ 99 |
+100 |     authentication_classes = []
+    |                              ^^
+101 |     action_name = "catalog.products"
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> catalog\api.py:118:30
+    |
+116 |     """GET /api/products/{product_id}（FR-012）。"""
+117 |
+118 |     authentication_classes = []
+    |                              ^^
+119 |     action_name = "catalog.product_detail"
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> catalog\migrations\0001_initial.py:11:20
+   |
+ 9 |       initial = True
+10 |
+11 |       dependencies = [
+   |  ____________________^
+12 | |     ]
+   | |_____^
+13 |
+14 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> catalog\migrations\0001_initial.py:14:18
+    |
+ 12 |       ]
+ 13 |
+ 14 |       operations = [
+    |  __________________^
+ 15 | |         migrations.CreateModel(
+ 16 | |             name='Product',
+ 17 | |             fields=[
+ 18 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 19 | |                 ('code', models.CharField(max_length=20, unique=True, verbose_name='商品コード')),
+ 20 | |                 ('name', models.CharField(max_length=100, verbose_name='商品名')),
+ 21 | |                 ('description', models.TextField(blank=True, default='', verbose_name='商品説明')),
+ 22 | |                 ('is_published', models.BooleanField(default=True, verbose_name='公開状態')),
+ 23 | |                 ('registered_at', models.DateTimeField(verbose_name='登録日時')),
+ 24 | |             ],
+ 25 | |             options={
+ 26 | |                 'verbose_name': '商品',
+ 27 | |                 'db_table': 'catalog_product',
+ 28 | |             },
+ 29 | |         ),
+ 30 | |         migrations.CreateModel(
+ 31 | |             name='Supplier',
+ 32 | |             fields=[
+ 33 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 34 | |                 ('code', models.CharField(max_length=20, unique=True, verbose_name='仕入先コード')),
+ 35 | |                 ('name', models.CharField(max_length=100, verbose_name='仕入先名')),
+ 36 | |             ],
+ 37 | |             options={
+ 38 | |                 'verbose_name': '仕入先',
+ 39 | |                 'db_table': 'catalog_supplier',
+ 40 | |             },
+ 41 | |         ),
+ 42 | |         migrations.CreateModel(
+ 43 | |             name='Category',
+ 44 | |             fields=[
+ 45 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 46 | |                 ('code', models.CharField(max_length=30, unique=True, verbose_name='分類コード')),
+ 47 | |                 ('name', models.CharField(max_length=50, verbose_name='分類名')),
+ 48 | |                 ('depth', models.PositiveSmallIntegerField(verbose_name='深さ')),
+ 49 | |                 ('display_order', models.PositiveSmallIntegerField(default=0, verbose_name='表示順')),
+ 50 | |                 ('parent', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='chil…
+ 51 | |             ],
+ 52 | |             options={
+ 53 | |                 'verbose_name': '商品分類',
+ 54 | |                 'db_table': 'catalog_category',
+ 55 | |             },
+ 56 | |         ),
+ 57 | |         migrations.CreateModel(
+ 58 | |             name='Coupon',
+ 59 | |             fields=[
+ 60 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 61 | |                 ('code', models.CharField(max_length=20, unique=True, verbose_name='クーポンコード')),
+ 62 | |                 ('name', models.CharField(max_length=50, verbose_name='クーポン名')),
+ 63 | |                 ('discount_type', models.CharField(choices=[('fixed_amount', '定額'), ('percentage', '定率')], max_length=16, verbo…
+ 64 | |                 ('discount_value', models.IntegerField(verbose_name='割引値')),
+ 65 | |                 ('min_purchase_amount', models.IntegerField(default=0, verbose_name='最低購入金額')),
+ 66 | |                 ('valid_from', models.DateTimeField(verbose_name='有効開始日時')),
+ 67 | |                 ('valid_to', models.DateTimeField(verbose_name='有効終了日時')),
+ 68 | |             ],
+ 69 | |             options={
+ 70 | |                 'verbose_name': 'クーポン',
+ 71 | |                 'db_table': 'catalog_coupon',
+ 72 | |                 'constraints': [models.CheckConstraint(condition=models.Q(('valid_from__lte', models.F('valid_to'))), name='catalog…
+ 73 | |             },
+ 74 | |         ),
+ 75 | |         migrations.CreateModel(
+ 76 | |             name='ProductCategory',
+ 77 | |             fields=[
+ 78 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 79 | |                 ('category', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='product_links', to='catal…
+ 80 | |                 ('product', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='category_links', to='catal…
+ 81 | |             ],
+ 82 | |             options={
+ 83 | |                 'verbose_name': '商品分類所属',
+ 84 | |                 'db_table': 'catalog_product_category',
+ 85 | |             },
+ 86 | |         ),
+ 87 | |         migrations.AddField(
+ 88 | |             model_name='product',
+ 89 | |             name='categories',
+ 90 | |             field=models.ManyToManyField(related_name='products', through='catalog.ProductCategory', to='catalog.category'),
+ 91 | |         ),
+ 92 | |         migrations.CreateModel(
+ 93 | |             name='Sku',
+ 94 | |             fields=[
+ 95 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 96 | |                 ('sku', models.CharField(max_length=32, unique=True, verbose_name='SKU')),
+ 97 | |                 ('spec_name', models.CharField(max_length=50, verbose_name='規格名')),
+ 98 | |                 ('price', models.IntegerField(verbose_name='税抜価格')),
+ 99 | |                 ('stock_quantity', models.IntegerField(verbose_name='在庫数量')),
+100 | |                 ('updated_at', models.DateTimeField(verbose_name='更新日時')),
+101 | |                 ('product', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='skus', to='catalog.product…
+102 | |                 ('supplier', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='skus', to='catalog.suppli…
+103 | |             ],
+104 | |             options={
+105 | |                 'verbose_name': '在庫単位',
+106 | |                 'db_table': 'catalog_sku',
+107 | |             },
+108 | |         ),
+109 | |         migrations.AddConstraint(
+110 | |             model_name='category',
+111 | |             constraint=models.UniqueConstraint(fields=('parent', 'name'), name='catalog_category_parent_name_uniq', nulls_distinct=…
+112 | |         ),
+113 | |         migrations.AddConstraint(
+114 | |             model_name='category',
+115 | |             constraint=models.CheckConstraint(condition=models.Q(('depth__gte', 1), ('depth__lte', 3)), name='catalog_category_dept…
+116 | |         ),
+117 | |         migrations.AddConstraint(
+118 | |             model_name='category',
+119 | |             constraint=models.CheckConstraint(condition=models.Q(('display_order__lte', 999)), name='catalog_category_order_range'),
+120 | |         ),
+121 | |         migrations.AddConstraint(
+122 | |             model_name='productcategory',
+123 | |             constraint=models.UniqueConstraint(fields=('product', 'category'), name='catalog_product_category_uniq'),
+124 | |         ),
+125 | |         migrations.AddIndex(
+126 | |             model_name='product',
+127 | |             index=models.Index(fields=['is_published', 'registered_at'], name='catalog_product_pub_reg_idx'),
+128 | |         ),
+129 | |         migrations.AddConstraint(
+130 | |             model_name='sku',
+131 | |             constraint=models.CheckConstraint(condition=models.Q(('price__gte', 0), ('price__lte', 9999999)), name='catalog_sku_pri…
+132 | |         ),
+133 | |         migrations.AddConstraint(
+134 | |             model_name='sku',
+135 | |             constraint=models.CheckConstraint(condition=models.Q(('stock_quantity__gte', 0)), name='catalog_sku_stock_non_negative'…
+136 | |         ),
+137 | |     ]
+    | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> catalog\models.py:34:23
+   |
+32 |           db_table = "catalog_category"
+33 |           verbose_name = "商品分類"
+34 |           constraints = [
+   |  _______________________^
+35 | |             # 親分類が値なし（最上位）どうしでも分類名は一意（PHY-HO-003）
+36 | |             models.UniqueConstraint(fields=["parent", "name"], name="catalog_category_parent_name_uniq",
+37 | |                                     nulls_distinct=False),
+38 | |             models.CheckConstraint(condition=models.Q(depth__gte=1, depth__lte=3), name="catalog_category_depth_range"),
+39 | |             models.CheckConstraint(condition=models.Q(display_order__lte=999), name="catalog_category_order_range"),
+40 | |         ]
+   | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> catalog\models.py:55:19
+   |
+53 |         db_table = "catalog_product"
+54 |         verbose_name = "商品"
+55 |         indexes = [models.Index(fields=["is_published", "registered_at"], name="catalog_product_pub_reg_idx")]
+   |                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> catalog\models.py:66:23
+   |
+64 |           db_table = "catalog_product_category"
+65 |           verbose_name = "商品分類所属"
+66 |           constraints = [
+   |  _______________________^
+67 | |             models.UniqueConstraint(fields=["product", "category"], name="catalog_product_category_uniq"),
+68 | |         ]
+   | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> catalog\models.py:84:23
+   |
+82 |           db_table = "catalog_sku"
+83 |           verbose_name = "在庫単位"
+84 |           constraints = [
+   |  _______________________^
+85 | |             models.CheckConstraint(condition=models.Q(price__gte=0, price__lte=9999999), name="catalog_sku_price_range"),
+86 | |             # 在庫数量は常に0以上（PHY-HO-006）
+87 | |             models.CheckConstraint(condition=models.Q(stock_quantity__gte=0), name="catalog_sku_stock_non_negative"),
+88 | |         ]
+   | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> catalog\models.py:104:23
+    |
+102 |           db_table = "catalog_coupon"
+103 |           verbose_name = "クーポン"
+104 |           constraints = [
+    |  _______________________^
+105 | |             models.CheckConstraint(condition=models.Q(valid_from__lte=models.F("valid_to")),
+106 | |                                    name="catalog_coupon_period_valid"),
+107 | |             models.CheckConstraint(condition=models.Q(discount_type__in=DiscountType.values),
+108 | |                                    name="catalog_coupon_type_valid"),
+109 | |             models.CheckConstraint(
+110 | |                 condition=(
+111 | |                     models.Q(discount_type=DiscountType.FIXED_AMOUNT, discount_value__gte=1,
+112 | |                              discount_value__lte=9999999)
+113 | |                     | models.Q(discount_type=DiscountType.PERCENTAGE, discount_value__gte=1, discount_value__lte=100)
+114 | |                 ),
+115 | |                 name="catalog_coupon_value_range",
+116 | |             ),
+117 | |             models.CheckConstraint(condition=models.Q(min_purchase_amount__gte=0, min_purchase_amount__lte=9999999),
+118 | |                                    name="catalog_coupon_min_purchase_range"),
+119 | |         ]
+    | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> catalog\services.py:146:9
+    |
+144 |           acquire_shared()
+145 |           nodes = _ordered_categories()
+146 | /         if category_value is not None and not errors.has("category_id"):
+147 | |             if category_value not in {node.category_id for node in nodes}:
+    | |__________________________________________________________________________^
+148 |                   errors.add("category_id", "登録済みの商品分類を指定してください。")
+149 |           errors.raise_if_any()
+    |
+help: Combine `if` statements using `and`
+
+RUF012 Mutable default value for class attribute
+   --> common\api.py:140:20
+    |
+138 |     action_name = "api"
+139 |     # メソッドごとに処理名が異なる場合（例 {"patch": "cart.change_quantity"}）
+140 |     action_names = {}
+    |                    ^^
+141 |     http_method_names = [name for name in APIView.http_method_names if name != "options"]
+142 |     metadata_class = None
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> common\api.py:141:25
+    |
+139 |     # メソッドごとに処理名が異なる場合（例 {"patch": "cart.change_quantity"}）
+140 |     action_names = {}
+141 |     http_method_names = [name for name in APIView.http_method_names if name != "options"]
+    |                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+142 |     metadata_class = None
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RET501 [*] Do not explicitly `return None` in function if it is the only possible return value
+   --> common\middleware.py:115:13
+    |
+113 |         """LOG-01 の開始。"""
+114 |         if _is_static(request):
+115 |             return None
+    |             ^^^^^^^^^^^
+116 |         request.mc_action = action_for(view_func, request.method)
+117 |         jsonlog.process(action=request.mc_action, phase="start")
+    |
+help: Remove explicit `return None`
+    |
+114 |         if _is_static(request):
+    -             return None
+115 +             return
+116 |         request.mc_action = action_for(view_func, request.method)
+    |
+
+RET501 [*] Do not explicitly `return None` in function if it is the only possible return value
+   --> common\middleware.py:118:9
+    |
+116 |         request.mc_action = action_for(view_func, request.method)
+117 |         jsonlog.process(action=request.mc_action, phase="start")
+118 |         return None
+    |         ^^^^^^^^^^^
+119 |
+120 |     @staticmethod
+    |
+help: Remove explicit `return None`
+    |
+117 |         jsonlog.process(action=request.mc_action, phase="start")
+    -         return None
+118 +         return
+119 |
+    |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:99:12
+    |
+ 97 |         timeout=10).read())["token"]
+ 98 |     stopped_at = time.monotonic()
+ 99 |     assert subprocess.run([*compose, "stop", "db"], capture_output=True, timeout=120).returncode == 0
+    |            ^^^^^^^^^^^^^^
+100 |     try:
+101 |         results = [h.http_get(base + "/api/products"), h.http_get(base + "/"), h.http_get(base + "/products/1"),
+    |
+help: Add explicit `check=False`
+    |
+98  |     stopped_at = time.monotonic()
+    -     assert subprocess.run([*compose, "stop", "db"], capture_output=True, timeout=120).returncode == 0
+99  +     assert subprocess.run([*compose, "stop", "db"], check=False, capture_output=True, timeout=120).returncode == 0
+100 |     try:
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:105:16
+    |
+103 |                    h.http_get(base + "/cart", headers={"Cookie": "sessionid=" + "a" * 32})]
+104 |     finally:
+105 |         assert subprocess.run([*compose, "start", "db"], capture_output=True, timeout=120).returncode == 0
+    |                ^^^^^^^^^^^^^^
+106 |     for status, headers, body in results:
+107 |         assert status == 500
+    |
+help: Add explicit `check=False`
+    |
+104 |     finally:
+    -         assert subprocess.run([*compose, "start", "db"], capture_output=True, timeout=120).returncode == 0
+105 +         assert subprocess.run([*compose, "start", "db"], check=False, capture_output=True, timeout=120).returncode == 0
+106 |     for status, headers, body in results:
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:114:12
+    |
+112 |     assert "<title>" in results[1][2] and "システムエラー" in results[1][2]
+113 |     since = f"{int(time.monotonic() - stopped_at) + 5}s"
+114 |     logs = subprocess.run([*compose, "logs", "app", "--no-color", "--since", since], capture_output=True,
+    |            ^^^^^^^^^^^^^^
+115 |                           timeout=120).stdout.decode("utf-8", "replace")
+116 |     events = [json.loads(line.split("|", 1)[1].strip()) for line in logs.splitlines()
+    |
+help: Add explicit `check=False`
+    |
+113 |     since = f"{int(time.monotonic() - stopped_at) + 5}s"
+    -     logs = subprocess.run([*compose, "logs", "app", "--no-color", "--since", since], capture_output=True,
+114 +     logs = subprocess.run([*compose, "logs", "app", "--no-color", "--since", since], check=False, capture_output=True,
+115 |                           timeout=120).stdout.decode("utf-8", "replace")
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `N802`)
+   --> common\tests\integration\test_http_dynamic_integration.py:182:28
+    |
+181 |     class Attacker(BaseHTTPRequestHandler):
+182 |         def do_GET(self):  # noqa: N802 - http.server の規約
+    |                            ^^^^^^^^^^^^
+183 |             page = (f"<html><body><form id='f' method='post' action='{base}/cart/coupon'>"
+184 |                     "<input name='coupon_code' value='SPRING10'></form>"
+    |
+help: Remove unused `noqa` directive
+    |
+181 |     class Attacker(BaseHTTPRequestHandler):
+    -         def do_GET(self):  # noqa: N802 - http.server の規約
+182 +         def do_GET(self):
+183 |             page = (f"<html><body><form id='f' method='post' action='{base}/cart/coupon'>"
+    |
+
+RUF059 Unpacked variable `status` is never used
+   --> common\tests\integration\test_http_dynamic_integration.py:282:5
+    |
+280 |                                                                              "quantity": 11},
+281 |                                                   headers=owner_auth)[3])["error"]["code"]
+282 |     status, headers, _, page = owner.request("GET", "/")
+    |     ^^^^^^
+283 |     findings["VUL-08"] = (headers.get("X-Frame-Options"), headers.get("X-Content-Type-Options"),
+284 |                           "Server" in headers, "DEBUG" in page)
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+281 |                                                   headers=owner_auth)[3])["error"]["code"]
+    -     status, headers, _, page = owner.request("GET", "/")
+282 +     _status, headers, _, page = owner.request("GET", "/")
+283 |     findings["VUL-08"] = (headers.get("X-Frame-Options"), headers.get("X-Content-Type-Options"),
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:311:12
+    |
+309 |     assert stack["base_url"] and stack["compose_args"], "ENV-01 の一時スタックの指定（MC_STACK_*）が必要"
+310 |     compose = ["docker", "compose", *stack["compose_args"]]
+311 |     assert subprocess.run([*compose, "stop"], capture_output=True, timeout=180).returncode == 0
+    |            ^^^^^^^^^^^^^^
+312 |     state = subprocess.run([*compose, "ps", "--format", "json"], capture_output=True, timeout=60).stdout.decode()
+313 |     assert '"State":"running"' not in state.replace(" ", "")
+    |
+help: Add explicit `check=False`
+    |
+310 |     compose = ["docker", "compose", *stack["compose_args"]]
+    -     assert subprocess.run([*compose, "stop"], capture_output=True, timeout=180).returncode == 0
+311 +     assert subprocess.run([*compose, "stop"], check=False, capture_output=True, timeout=180).returncode == 0
+312 |     state = subprocess.run([*compose, "ps", "--format", "json"], capture_output=True, timeout=60).stdout.decode()
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:312:13
+    |
+310 |     compose = ["docker", "compose", *stack["compose_args"]]
+311 |     assert subprocess.run([*compose, "stop"], capture_output=True, timeout=180).returncode == 0
+312 |     state = subprocess.run([*compose, "ps", "--format", "json"], capture_output=True, timeout=60).stdout.decode()
+    |             ^^^^^^^^^^^^^^
+313 |     assert '"State":"running"' not in state.replace(" ", "")
+314 |     started = subprocess.run([*compose, "up", "-d"], capture_output=True, timeout=600)
+    |
+help: Add explicit `check=False`
+    |
+311 |     assert subprocess.run([*compose, "stop"], capture_output=True, timeout=180).returncode == 0
+    -     state = subprocess.run([*compose, "ps", "--format", "json"], capture_output=True, timeout=60).stdout.decode()
+312 +     state = subprocess.run([*compose, "ps", "--format", "json"], check=False, capture_output=True, timeout=60).stdout.decode()
+313 |     assert '"State":"running"' not in state.replace(" ", "")
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:314:15
+    |
+312 |     state = subprocess.run([*compose, "ps", "--format", "json"], capture_output=True, timeout=60).stdout.decode()
+313 |     assert '"State":"running"' not in state.replace(" ", "")
+314 |     started = subprocess.run([*compose, "up", "-d"], capture_output=True, timeout=600)
+    |               ^^^^^^^^^^^^^^
+315 |     assert started.returncode == 0, started.stderr.decode("utf-8", "replace")
+316 |     deadline, status, body = time.monotonic() + 180, None, ""
+    |
+help: Add explicit `check=False`
+    |
+313 |     assert '"State":"running"' not in state.replace(" ", "")
+    -     started = subprocess.run([*compose, "up", "-d"], capture_output=True, timeout=600)
+314 +     started = subprocess.run([*compose, "up", "-d"], check=False, capture_output=True, timeout=600)
+315 |     assert started.returncode == 0, started.stderr.decode("utf-8", "replace")
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> common\tests\integration\test_http_dynamic_integration.py:326:16
+    |
+324 |         time.sleep(2)
+325 |     assert status == 200 and "<title>商品一覧｜MiniCommerce</title>" in body
+326 |     services = subprocess.run([*compose, "ps", "--services", "--status", "running"], capture_output=True,
+    |                ^^^^^^^^^^^^^^
+327 |                               timeout=60).stdout.decode().split()
+328 |     assert sorted(services) == ["app", "db"]
+    |
+help: Add explicit `check=False`
+    |
+325 |     assert status == 200 and "<title>商品一覧｜MiniCommerce</title>" in body
+    -     services = subprocess.run([*compose, "ps", "--services", "--status", "running"], capture_output=True,
+326 +     services = subprocess.run([*compose, "ps", "--services", "--status", "running"], check=False, capture_output=True,
+327 |                               timeout=60).stdout.decode().split()
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+RUF059 Unpacked variable `ok` is never used
+  --> common\tests\integration\test_logging_integration.py:95:5
+   |
+93 |                    "suppliers": [{"code": "SUP-LOG", "name": "ログ確認用仕入先"}],
+94 |                    "categories": [], "products": [], "skus": [], "coupons": []}
+95 |     ok, out, err = h.load(tmp_path, loader_data, name="log-load.json")
+   |     ^^
+96 |     bad = h.definition()
+97 |     bad["users"][0]["password"] = "Leak-Check-Pw9"
+   |
+help: Prefix it with an underscore or any other dummy variable pattern
+   |
+94 |                    "categories": [], "products": [], "skus": [], "coupons": []}
+   -     ok, out, err = h.load(tmp_path, loader_data, name="log-load.json")
+95 +     _ok, out, err = h.load(tmp_path, loader_data, name="log-load.json")
+96 |     bad = h.definition()
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+B017 Do not assert blind exception: `Exception`
+   --> common\tests\integration\test_logging_integration.py:275:10
+    |
+273 |     assert current_history[:len(history_rows)] == history_rows and len(current_history) == len(history_rows) + 1
+274 |     record = AuditLog.objects.first()
+275 |     with pytest.raises(Exception):
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^
+276 |         record.result = "failure"
+277 |         record.save()
+    |
+
+B017 Do not assert blind exception: `Exception`
+   --> common\tests\integration\test_logging_integration.py:278:10
+    |
+276 |         record.result = "failure"
+277 |         record.save()
+278 |     with pytest.raises(Exception):
+    |          ^^^^^^^^^^^^^^^^^^^^^^^^
+279 |         record.delete()
+280 |     assert AuditLog.objects.filter(pk=record.pk, result=audit_rows[0][3]).exists()
+    |
+
+ISC004 Unparenthesized implicit string concatenation in collection
+  --> common\tests\integration\test_security_integration.py:23:77
+   |
+21 |   pytestmark = pytest.mark.django_db
+22 |
+23 |   ATTACKS = ["' OR '1'='1", "1; DROP TABLE accounts_user;--", "\" OR 1=1 --", "1' UNION SELECT password FROM "
+   |  _____________________________________________________________________________^
+24 | |            "accounts_user--", "; ls -la /", "| cat /etc/passwd", "`id`", "$(whoami)", "%27%20OR%201%3D1"]
+   | |____________________________^
+help: Did you forget a comma?
+help: Wrap implicitly concatenated strings in parentheses
+   |
+22 |
+   - ATTACKS = ["' OR '1'='1", "1; DROP TABLE accounts_user;--", "\" OR 1=1 --", "1' UNION SELECT password FROM "
+   -            "accounts_user--", "; ls -la /", "| cat /etc/passwd", "`id`", "$(whoami)", "%27%20OR%201%3D1"]
+23 + ATTACKS = ["' OR '1'='1", "1; DROP TABLE accounts_user;--", "\" OR 1=1 --", ("1' UNION SELECT password FROM "
+24 +            "accounts_user--"), "; ls -la /", "| cat /etc/passwd", "`id`", "$(whoami)", "%27%20OR%201%3D1"]
+25 |
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+BLE001 Do not catch blind exception: `Exception`
+  --> common\tests\unit\test_locking.py:62:16
+   |
+60 |         try:
+61 |             results["categories"] = [node.code for node in catalog.list_categories()]
+62 |         except Exception as error:  # 競合専用のエラーにならないことを確認するため記録する
+   |                ^^^^^^^^^
+63 |             results["error"] = error
+64 |         finally:
+   |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> common\tests\unit\test_locking.py:137:16
+    |
+135 |         try:
+136 |             results["response"] = client.get("/cart")
+137 |         except Exception as error:  # 競合専用のエラー・400 にならないことを確認するため記録する
+    |                ^^^^^^^^^
+138 |             results["error"] = error
+139 |         finally:
+    |
+
+UP017 [*] Use `datetime.UTC` alias
+  --> common\tests\unit\test_testsupport.py:28:63
+   |
+26 | # trace: NFR-OM-06, ADDR-006
+27 | def test_now_is_converted_to_jst(test_support):
+28 |     test_support.set_now(datetime(2027, 4, 1, 0, 0, 0, tzinfo=timezone.utc))
+   |                                                               ^^^^^^^^^^^^
+29 |     assert clock.now().utcoffset() == timedelta(hours=9)
+30 |     assert clock.now().hour == 9
+   |
+help: Convert to `datetime.UTC` alias
+   |
+6  | """
+   - from datetime import datetime, timedelta, timezone
+7  + from datetime import datetime, timedelta, timezone, UTC
+8  |
+--------------------------------------------------------------------------------
+27 | def test_now_is_converted_to_jst(test_support):
+   -     test_support.set_now(datetime(2027, 4, 1, 0, 0, 0, tzinfo=timezone.utc))
+28 +     test_support.set_now(datetime(2027, 4, 1, 0, 0, 0, tzinfo=UTC))
+29 |     assert clock.now().utcoffset() == timedelta(hours=9)
+   |
+
+PT014 Duplicate of test case at index 1 in `pytest.mark.parametrize`
+  --> common\tests\unit\test_unusable_characters.py:44:83
+   |
+43 | # trace: NFR-SC-04, ADDR-008
+44 | @pytest.mark.parametrize(("raw", "expected"), [("a\x00", True), ("\ud800", True), ("\udfff", True), ("\ud7ff", False),
+   |                                                                                   ^^^^^^^^^^^^^^^^
+45 |                                                ("\ue000", False), ("", False), (None, False), (1, False)])
+46 | def test_has_unusable_characters_boundary_of_surrogate_range(raw, expected):
+   |
+help: Remove duplicate test case
+   |
+43 | # trace: NFR-SC-04, ADDR-008
+   - @pytest.mark.parametrize(("raw", "expected"), [("a\x00", True), ("\ud800", True), ("\udfff", True), ("\ud7ff", False),
+44 + @pytest.mark.parametrize(("raw", "expected"), [("a\x00", True), ("\ud800", True), ("\ud7ff", False),
+45 |                                                ("\ue000", False), ("", False), (None, False), (1, False)])
+   |
+note: This is an unsafe fix and may change runtime behavior
+
+UP017 [*] Use `datetime.UTC` alias
+  --> common\tests\unit\test_values.py:86:58
+   |
+84 | # trace: NFR-EN-04, ADDR-008
+85 | def test_iso_datetime_is_jst_seconds_with_offset():
+86 |     value = datetime(2027, 4, 1, 1, 2, 3, 456789, tzinfo=timezone.utc)
+   |                                                          ^^^^^^^^^^^^
+87 |     assert values.iso_datetime(value) == "2027-04-01T10:02:03+09:00"
+88 |     assert values.iso_datetime(None) is None
+   |
+help: Convert to `datetime.UTC` alias
+   |
+6  | """
+   - from datetime import date, datetime, timezone
+7  + from datetime import date, datetime, timezone, UTC
+8  |
+--------------------------------------------------------------------------------
+85 | def test_iso_datetime_is_jst_seconds_with_offset():
+   -     value = datetime(2027, 4, 1, 1, 2, 3, 456789, tzinfo=timezone.utc)
+86 +     value = datetime(2027, 4, 1, 1, 2, 3, 456789, tzinfo=UTC)
+87 |     assert values.iso_datetime(value) == "2027-04-01T10:02:03+09:00"
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> config\serve.py:34:5
+   |
+32 |       os.environ.setdefault("DJANGO_SETTINGS_MODULE", "config.settings")
+33 |       # 設定の読込みとログ設定（ルートロガーの JSON Lines ハンドラー）を waitress の起動より前に行う。
+34 | /     from config.wsgi import application
+35 | |     from django.conf import settings
+36 | |     from waitress import serve
+   | |______________________________^
+37 |
+38 |       serve(application, **server_options(settings))
+   |
+help: Organize imports
+   |
+33 |     # 設定の読込みとログ設定（ルートロガーの JSON Lines ハンドラー）を waitress の起動より前に行う。
+   -     from config.wsgi import application
+34 |     from django.conf import settings
+35 |     from waitress import serve
+36 |
+37 +     from config.wsgi import application
+38 +
+39 |     serve(application, **server_options(settings))
+   |
+
+RUF100 [*] Unused `noqa` directive (non-enabled: `E402`, `F403`)
+  --> config\settings_test.py:16:26
+   |
+14 | os.environ.setdefault("SECURE_SSL_REDIRECT", "false")
+15 |
+16 | from .settings import *  # noqa: E402,F403
+   |                          ^^^^^^^^^^^^^^^^^
+17 |
+18 | TEST_SUPPORT_ENABLED = True
+   |
+help: Remove unused `noqa` directive
+   |
+15 |
+   - from .settings import *  # noqa: E402,F403
+16 + from .settings import *
+17 |
+   |
+
+PLR0402 [*] Use `from importlib import metadata` in lieu of alias
+  --> config\tests\integration\dependency_audit.py:9:8
+   |
+ 7 | 重大度を判定できない脆弱性も「7.0 未満と確認できない」ため失敗とする。終了コード：0＝該当なし、1＝該当あり、2＝照合不能。
+ 8 | """
+ 9 | import importlib.metadata as metadata
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | import json
+11 | import math
+   |
+help: Replace with `from importlib import metadata`
+   |
+8  | """
+   - import importlib.metadata as metadata
+9  + from importlib import metadata
+10 | import json
+   |
+
+PLR0402 [*] Use `from importlib import metadata` in lieu of alias
+  --> config\tests\integration\test_static_review_integration.py:9:8
+   |
+ 7 | """
+ 8 | import ast
+ 9 | import importlib.metadata as metadata
+   |        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10 | import inspect
+11 | import json
+   |
+help: Replace with `from importlib import metadata`
+   |
+8  | import ast
+   - import importlib.metadata as metadata
+9  + from importlib import metadata
+10 | import inspect
+   |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+  --> config\tests\integration\test_static_review_integration.py:79:14
+   |
+77 |               f"{prelude}\n"
+78 |               f"print(json.dumps({code}))\n")
+79 |     result = subprocess.run([sys.executable, "-c", script], cwd=APP, env=environment, capture_output=True,
+   |              ^^^^^^^^^^^^^^
+80 |                             timeout=120, encoding="utf-8")
+81 |     assert result.returncode == 0, result.stderr
+   |
+help: Add explicit `check=False`
+   |
+78 |               f"print(json.dumps({code}))\n")
+   -     result = subprocess.run([sys.executable, "-c", script], cwd=APP, env=environment, capture_output=True,
+79 +     result = subprocess.run([sys.executable, "-c", script], check=False, cwd=APP, env=environment, capture_output=True,
+80 |                             timeout=120, encoding="utf-8")
+   |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> config\tests\integration\test_static_review_integration.py:477:15
+    |
+475 | # trace: NFR-SC-07, ADDR-013
+476 | def test_repository_and_history_contain_no_secret_values():
+477 |     tracked = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], capture_output=True, timeout=60)
+    |               ^^^^^^^^^^^^^^
+478 |     assert tracked.returncode == 0
+479 |     files = [name for name in tracked.stdout.decode("utf-8").split("\0") if name]
+    |
+help: Add explicit `check=False`
+    |
+476 | def test_repository_and_history_contain_no_secret_values():
+    -     tracked = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], capture_output=True, timeout=60)
+477 +     tracked = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], check=False, capture_output=True, timeout=60)
+478 |     assert tracked.returncode == 0
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> config\tests\integration\test_static_review_integration.py:481:23
+    |
+479 |     files = [name for name in tracked.stdout.decode("utf-8").split("\0") if name]
+480 |     assert ".env" not in files and (REPO / ".env.example").is_file()
+481 |     example_ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", ".env.example"], timeout=60)
+    |                       ^^^^^^^^^^^^^^
+482 |     assert example_ignored.returncode == 1
+483 |     secrets = _secret_values()
+    |
+help: Add explicit `check=False`
+    |
+480 |     assert ".env" not in files and (REPO / ".env.example").is_file()
+    -     example_ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", ".env.example"], timeout=60)
+481 +     example_ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", "-q", ".env.example"], check=False, timeout=60)
+482 |     assert example_ignored.returncode == 1
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+SIM102 Use a single `if` statement instead of nested `if` statements
+   --> config\tests\integration\test_static_review_integration.py:497:9
+    |
+495 |           if any(secret in content for secret in secrets):
+496 |               leaked.append(name)
+497 | /         if path.suffix in (".py", ".yaml", ".yml", ".toml", ".cfg", ".ini") and "tests" not in path.parts:
+498 | |             if hardcoded.search(content):
+    | |_________________________________________^
+499 |                   hardcoded_files.append(name)
+500 |       assert leaked == [] and hardcoded_files == []
+    |
+help: Combine `if` statements using `and`
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> config\tests\integration\test_static_review_integration.py:503:15
+    |
+501 |     example = [line for line in ENV_EXAMPLE.splitlines() if re.match(r"(DJANGO_SECRET_KEY|POSTGRES_PASSWORD)=", line)]
+502 |     assert example == ["DJANGO_SECRET_KEY=", "POSTGRES_PASSWORD="]
+503 |     ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", ".env"], capture_output=True, timeout=60)
+    |               ^^^^^^^^^^^^^^
+504 |     assert ignored.returncode == 0
+505 |     commits_with_secret = []
+    |
+help: Add explicit `check=False`
+    |
+502 |     assert example == ["DJANGO_SECRET_KEY=", "POSTGRES_PASSWORD="]
+    -     ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", ".env"], capture_output=True, timeout=60)
+503 +     ignored = subprocess.run(["git", "-C", str(REPO), "check-ignore", ".env"], check=False, capture_output=True, timeout=60)
+504 |     assert ignored.returncode == 0
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> config\tests\integration\test_static_review_integration.py:507:19
+    |
+505 |     commits_with_secret = []
+506 |     for secret in secrets:
+507 |         history = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--oneline", "-S", secret],
+    |                   ^^^^^^^^^^^^^^
+508 |                                  capture_output=True, timeout=300)
+509 |         assert history.returncode == 0
+    |
+help: Add explicit `check=False`
+    |
+507 |         history = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--oneline", "-S", secret],
+    -                                  capture_output=True, timeout=300)
+508 +                                  check=False, capture_output=True, timeout=300)
+509 |         assert history.returncode == 0
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+RUF012 Mutable default value for class attribute
+  --> operations\management\commands\load_initial_data.py:21:30
+   |
+19 | class Command(BaseCommand):
+20 |     help = "定義ファイル（FILE-001）から初期データを一括投入する。--reset で監査ログ以外の全データを削除してから投入する。"
+21 |     requires_system_checks = []
+   |                              ^^
+22 |
+23 |     def add_arguments(self, parser):
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+BLE001 Do not catch blind exception: `Exception`
+   --> operations\services.py:660:12
+    |
+658 |     except LoadFailure as failure:
+659 |         return _record_failure(loaded_at, failure.error_id, failure.message, failure.violations)
+660 |     except Exception as exc:  # E-060-06：参照・削除・登録・監査ログ記録中のシステム障害
+    |            ^^^^^^^^^
+661 |         jsonlog.error(error_kind=jsonlog.ERROR_KIND_SYSTEM, exc=exc, action=JOB_NAME)
+662 |         return _record_failure(loaded_at, E_SYSTEM, "システム障害のため何も投入しませんでした。", [])
+    |
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> operations\tests\integration\test_initial_data_integration.py:211:15
+    |
+209 |                        PYTHONIOENCODING="utf-8")
+210 |     command = [sys.executable, "manage.py", "load_initial_data"]
+211 |     success = subprocess.run([*command, str(path)], cwd=h.APP_ROOT, env=environment, capture_output=True,
+    |               ^^^^^^^^^^^^^^
+212 |                              timeout=120, encoding="utf-8")
+213 |     assert success.returncode == 0, success.stderr
+    |
+help: Add explicit `check=False`
+    |
+210 |     command = [sys.executable, "manage.py", "load_initial_data"]
+    -     success = subprocess.run([*command, str(path)], cwd=h.APP_ROOT, env=environment, capture_output=True,
+211 +     success = subprocess.run([*command, str(path)], check=False, cwd=h.APP_ROOT, env=environment, capture_output=True,
+212 |                              timeout=120, encoding="utf-8")
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> operations\tests\integration\test_initial_data_integration.py:215:17
+    |
+213 |     assert success.returncode == 0, success.stderr
+214 |     assert _reported_counts(success.stdout) == STANDARD_COUNTS == _counts()
+215 |     duplicate = subprocess.run([*command, str(path)], cwd=h.APP_ROOT, env=environment, capture_output=True,
+    |                 ^^^^^^^^^^^^^^
+216 |                                timeout=120, encoding="utf-8")
+217 |     assert duplicate.returncode != 0 and "何も投入しませんでした" in duplicate.stderr
+    |
+help: Add explicit `check=False`
+    |
+214 |     assert _reported_counts(success.stdout) == STANDARD_COUNTS == _counts()
+    -     duplicate = subprocess.run([*command, str(path)], cwd=h.APP_ROOT, env=environment, capture_output=True,
+215 +     duplicate = subprocess.run([*command, str(path)], check=False, cwd=h.APP_ROOT, env=environment, capture_output=True,
+216 |                                timeout=120, encoding="utf-8")
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+PLW1510 `subprocess.run` without explicit `check` argument
+   --> operations\tests\integration\test_initial_data_integration.py:218:13
+    |
+216 |                                timeout=120, encoding="utf-8")
+217 |     assert duplicate.returncode != 0 and "何も投入しませんでした" in duplicate.stderr
+218 |     wrong = subprocess.run([*command, str(path), "--force"], cwd=h.APP_ROOT, env=environment, capture_output=True,
+    |             ^^^^^^^^^^^^^^
+219 |                            timeout=120, encoding="utf-8")
+220 |     assert wrong.returncode != 0 and "E-060-01" in wrong.stderr
+    |
+help: Add explicit `check=False`
+    |
+217 |     assert duplicate.returncode != 0 and "何も投入しませんでした" in duplicate.stderr
+    -     wrong = subprocess.run([*command, str(path), "--force"], cwd=h.APP_ROOT, env=environment, capture_output=True,
+218 +     wrong = subprocess.run([*command, str(path), "--force"], check=False, cwd=h.APP_ROOT, env=environment, capture_output=True,
+219 |                            timeout=120, encoding="utf-8")
+    |
+note: This suggestion may be incorrect or produce invalid syntax. It requires manual review and cannot be applied automatically
+
+UP012 [*] Unnecessary call to `encode` as UTF-8
+   --> operations\tests\unit\test_services.py:175:26
+    |
+173 | def test_encoding_and_format_reasons_are_distinguished(tmp_path):
+174 |     encoding = tmp_path / "sjis.json"
+175 |     encoding.write_bytes("{\"users\": []}".encode("utf-8") + b"\x82\xa0")
+    |                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+176 |     assert "文字コードの誤り" in services.load_initial_data(str(encoding)).message
+177 |     bom = tmp_path / "bom.json"
+    |
+help: Rewrite as bytes literal
+    |
+174 |     encoding = tmp_path / "sjis.json"
+    -     encoding.write_bytes("{\"users\": []}".encode("utf-8") + b"\x82\xa0")
+175 +     encoding.write_bytes(b"{\"users\": []}" + b"\x82\xa0")
+176 |     assert "文字コードの誤り" in services.load_initial_data(str(encoding)).message
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> operations\tests\unit\test_services.py:333:5
+    |
+331 |   def test_reset_deletes_everything_except_audit_logs(tmp_path, test_support):
+332 |       test_support.set_now(BASE_TIME)
+333 | /     from cart import services as cart
+334 | |     from orders import services as orders
+335 | |     from common.tests.unit._helpers import shipping
+    | |___________________________________________________^
+336 |
+337 |       buyer = make_user("old@example.com")
+    |
+help: Organize imports
+    |
+333 |     from cart import services as cart
+334 +     from common.tests.unit._helpers import shipping
+335 |     from orders import services as orders
+    -     from common.tests.unit._helpers import shipping
+336 |
+    |
+
+SIM117 Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> operations\tests\unit\test_services.py:406:5
+    |
+404 |           return rows, violations, depths
+405 |
+406 | /     with mock.patch.object(services, "validate", validate):
+407 | |         with mock.patch.object(services, "_insert_all", side_effect=IntegrityError("race")):
+    | |____________________________________________________________________________________________^
+408 |               outcome = services.load_initial_data(_write(tmp_path, _document()))
+409 |       assert outcome.error_id == "E-060-05"
+    |
+help: Combine `with` statements
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> operations\tests\unit\test_services.py:434:9
+    |
+432 |       def _run(self, argv):
+433 |           command = command_module.Command(stdout=io.StringIO(), stderr=io.StringIO())
+434 | /         with mock.patch.object(command_module, "connections"):
+435 | |             with pytest.raises(SystemExit) as exit_info:
+    | |________________________________________________________^
+436 |                   command.run_from_argv(["manage.py", "load_initial_data", *argv])
+437 |           return exit_info.value.code, command.stdout.getvalue(), command.stderr.getvalue()
+    |
+help: Combine `with` statements
+    |
+433 |         command = command_module.Command(stdout=io.StringIO(), stderr=io.StringIO())
+    -         with mock.patch.object(command_module, "connections"):
+    -             with pytest.raises(SystemExit) as exit_info:
+    -                 command.run_from_argv(["manage.py", "load_initial_data", *argv])
+434 +         with mock.patch.object(command_module, "connections"), pytest.raises(SystemExit) as exit_info:
+435 +             command.run_from_argv(["manage.py", "load_initial_data", *argv])
+436 |         return exit_info.value.code, command.stdout.getvalue(), command.stderr.getvalue()
+    |
+
+RUF012 Mutable default value for class attribute
+   --> orders\api.py:143:20
+    |
+142 |     action_name = "orders"
+143 |     action_names = {"post": "orders.place", "get": "orders.list"}
+    |                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+144 |
+145 |     def post(self, request):
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> orders\migrations\0001_initial.py:13:20
+   |
+11 |       initial = True
+12 |
+13 |       dependencies = [
+   |  ____________________^
+14 | |         ('catalog', '0001_initial'),
+15 | |         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
+16 | |     ]
+   | |_____^
+17 |
+18 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> orders\migrations\0001_initial.py:18:18
+    |
+ 16 |       ]
+ 17 |
+ 18 |       operations = [
+    |  __________________^
+ 19 | |         migrations.CreateModel(
+ 20 | |             name='Order',
+ 21 | |             fields=[
+ 22 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 23 | |                 ('order_number', models.CharField(max_length=11, unique=True, verbose_name='注文番号')),
+ 24 | |                 ('status', models.CharField(choices=[('created', '注文受付'), ('paid', '支払済'), ('shipped', '出荷済'), ('delivere…
+ 25 | |                 ('coupon_code', models.CharField(blank=True, max_length=20, null=True, verbose_name='クーポンコード')),
+ 26 | |                 ('discount_type', models.CharField(blank=True, choices=[('fixed_amount', '定額'), ('percentage', '定率')], max_leng…
+ 27 | |                 ('discount_value', models.IntegerField(blank=True, null=True, verbose_name='割引値')),
+ 28 | |                 ('subtotal', models.BigIntegerField(verbose_name='小計')),
+ 29 | |                 ('discount_amount', models.BigIntegerField(default=0, verbose_name='割引額')),
+ 30 | |                 ('discounted_subtotal', models.BigIntegerField(verbose_name='割引後小計')),
+ 31 | |                 ('shipping_fee', models.IntegerField(verbose_name='送料')),
+ 32 | |                 ('tax_amount', models.BigIntegerField(verbose_name='消費税額')),
+ 33 | |                 ('total_amount', models.BigIntegerField(verbose_name='合計金額')),
+ 34 | |                 ('ordered_at', models.DateTimeField(verbose_name='注文日時')),
+ 35 | |                 ('paid_at', models.DateTimeField(blank=True, null=True, verbose_name='支払日時')),
+ 36 | |                 ('shipped_at', models.DateTimeField(blank=True, null=True, verbose_name='出荷日時')),
+ 37 | |                 ('delivered_at', models.DateTimeField(blank=True, null=True, verbose_name='配達完了日時')),
+ 38 | |                 ('cancelled_at', models.DateTimeField(blank=True, null=True, verbose_name='キャンセル日時')),
+ 39 | |                 ('tracking_number', models.CharField(blank=True, max_length=30, null=True, verbose_name='配送伝票番号')),
+ 40 | |                 ('coupon', models.ForeignKey(blank=True, null=True, on_delete=django.db.models.deletion.PROTECT, related_name='+', …
+ 41 | |                 ('user', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='orders', to=settings.AUTH_USE…
+ 42 | |             ],
+ 43 | |             options={
+ 44 | |                 'verbose_name': '注文',
+ 45 | |                 'db_table': 'orders_order',
+ 46 | |             },
+ 47 | |         ),
+ 48 | |         migrations.CreateModel(
+ 49 | |             name='ShippingAddress',
+ 50 | |             fields=[
+ 51 | |                 ('order', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, primary_key=True, related_name='shippin…
+ 52 | |                 ('recipient_name', models.CharField(max_length=50, verbose_name='受取人氏名')),
+ 53 | |                 ('postal_code', models.CharField(max_length=7, verbose_name='郵便番号')),
+ 54 | |                 ('prefecture', models.CharField(max_length=2, verbose_name='都道府県コード')),
+ 55 | |                 ('address1', models.CharField(max_length=100, verbose_name='市区町村・番地')),
+ 56 | |                 ('address2', models.CharField(blank=True, max_length=100, null=True, verbose_name='建物名・部屋番号')),
+ 57 | |                 ('phone_number', models.CharField(max_length=11, verbose_name='電話番号')),
+ 58 | |             ],
+ 59 | |             options={
+ 60 | |                 'verbose_name': '配送先',
+ 61 | |                 'db_table': 'orders_shipping_address',
+ 62 | |             },
+ 63 | |         ),
+ 64 | |         migrations.CreateModel(
+ 65 | |             name='OrderItem',
+ 66 | |             fields=[
+ 67 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 68 | |                 ('sku_code', models.CharField(max_length=32, verbose_name='SKU')),
+ 69 | |                 ('product_name', models.CharField(max_length=100, verbose_name='商品名')),
+ 70 | |                 ('spec_name', models.CharField(max_length=50, verbose_name='規格名')),
+ 71 | |                 ('unit_price', models.IntegerField(verbose_name='税抜単価')),
+ 72 | |                 ('quantity', models.PositiveSmallIntegerField(verbose_name='数量')),
+ 73 | |                 ('line_amount', models.BigIntegerField(verbose_name='明細金額')),
+ 74 | |                 ('line_no', models.PositiveIntegerField(verbose_name='明細の並び順')),
+ 75 | |                 ('order', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='items', to='orders.order')),
+ 76 | |                 ('sku', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='+', to='catalog.sku')),
+ 77 | |             ],
+ 78 | |             options={
+ 79 | |                 'verbose_name': '注文明細',
+ 80 | |                 'db_table': 'orders_order_item',
+ 81 | |             },
+ 82 | |         ),
+ 83 | |         migrations.CreateModel(
+ 84 | |             name='OrderStatusHistory',
+ 85 | |             fields=[
+ 86 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+ 87 | |                 ('from_status', models.CharField(blank=True, choices=[('created', '注文受付'), ('paid', '支払済'), ('shipped', '出…
+ 88 | |                 ('to_status', models.CharField(choices=[('created', '注文受付'), ('paid', '支払済'), ('shipped', '出荷済'), ('deliv…
+ 89 | |                 ('changed_at', models.DateTimeField(verbose_name='変更日時')),
+ 90 | |                 ('actor_role', models.CharField(choices=[('buyer', '購入者'), ('admin', '管理者')], max_length=16, verbose_name='…
+ 91 | |                 ('actor_user', models.ForeignKey(on_delete=django.db.models.deletion.PROTECT, related_name='+', to=settings.AUTH_US…
+ 92 | |                 ('order', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='status_history', to='orders.…
+ 93 | |             ],
+ 94 | |             options={
+ 95 | |                 'verbose_name': '注文状態履歴',
+ 96 | |                 'db_table': 'orders_order_status_history',
+ 97 | |             },
+ 98 | |         ),
+ 99 | |         migrations.CreateModel(
+100 | |             name='PaymentRecord',
+101 | |             fields=[
+102 | |                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
+103 | |                 ('result', models.CharField(choices=[('approved', '承認'), ('declined', '否認'), ('error', '連携エラー')], max_leng…
+104 | |                 ('amount', models.BigIntegerField(verbose_name='決済金額')),
+105 | |                 ('transaction_reference', models.CharField(blank=True, max_length=21, null=True, verbose_name='取引参照番号')),
+106 | |                 ('processed_at', models.DateTimeField(verbose_name='処理日時')),
+107 | |                 ('order', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='payment_records', to='orders…
+108 | |             ],
+109 | |             options={
+110 | |                 'verbose_name': '決済記録',
+111 | |                 'db_table': 'orders_payment_record',
+112 | |             },
+113 | |         ),
+114 | |         migrations.AddIndex(
+115 | |             model_name='order',
+116 | |             index=models.Index(fields=['user', 'ordered_at'], name='orders_order_user_ordered_idx'),
+117 | |         ),
+118 | |         migrations.AddIndex(
+119 | |             model_name='order',
+120 | |             index=models.Index(fields=['ordered_at'], name='orders_order_ordered_idx'),
+121 | |         ),
+122 | |         migrations.AddIndex(
+123 | |             model_name='order',
+124 | |             index=models.Index(fields=['status'], name='orders_order_status_idx'),
+125 | |         ),
+126 | |         migrations.AddConstraint(
+127 | |             model_name='order',
+128 | |             constraint=models.CheckConstraint(condition=models.Q(('status__in', ['created', 'paid', 'shipped', 'delivered', 'cancel…
+129 | |         ),
+130 | |         migrations.AddConstraint(
+131 | |             model_name='order',
+132 | |             constraint=models.CheckConstraint(condition=models.Q(('discount_amount__gte', 0), ('discount_amount__lte', models.F('su…
+133 | |         ),
+134 | |         migrations.AddConstraint(
+135 | |             model_name='order',
+136 | |             constraint=models.CheckConstraint(condition=models.Q(('shipping_fee__in', [0, 500])), name='orders_order_shipping_fee'),
+137 | |         ),
+138 | |         migrations.AddConstraint(
+139 | |             model_name='order',
+140 | |             constraint=models.CheckConstraint(condition=models.Q(models.Q(('coupon__isnull', True), ('coupon_code__isnull', True), …
+141 | |         ),
+142 | |         migrations.AddConstraint(
+143 | |             model_name='order',
+144 | |             constraint=models.CheckConstraint(condition=models.Q(('tracking_number__isnull', True), ('status__in', ['shipped', 'del…
+145 | |         ),
+146 | |         migrations.AddConstraint(
+147 | |             model_name='orderitem',
+148 | |             constraint=models.UniqueConstraint(fields=('order', 'sku'), name='orders_order_item_sku_uniq'),
+149 | |         ),
+150 | |         migrations.AddConstraint(
+151 | |             model_name='orderitem',
+152 | |             constraint=models.UniqueConstraint(fields=('order', 'line_no'), name='orders_order_item_line_uniq'),
+153 | |         ),
+154 | |         migrations.AddConstraint(
+155 | |             model_name='orderitem',
+156 | |             constraint=models.CheckConstraint(condition=models.Q(('quantity__gte', 1), ('quantity__lte', 10)), name='orders_order_i…
+157 | |         ),
+158 | |         migrations.AddConstraint(
+159 | |             model_name='orderitem',
+160 | |             constraint=models.CheckConstraint(condition=models.Q(('line_amount', django.db.models.expressions.CombinedExpression(mo…
+161 | |         ),
+162 | |         migrations.AddConstraint(
+163 | |             model_name='orderstatushistory',
+164 | |             constraint=models.CheckConstraint(condition=models.Q(('to_status__in', ['created', 'paid', 'shipped', 'delivered', 'can…
+165 | |         ),
+166 | |         migrations.AddConstraint(
+167 | |             model_name='orderstatushistory',
+168 | |             constraint=models.CheckConstraint(condition=models.Q(('actor_role__in', ['buyer', 'admin'])), name='orders_history_acto…
+169 | |         ),
+170 | |         migrations.AddConstraint(
+171 | |             model_name='paymentrecord',
+172 | |             constraint=models.UniqueConstraint(condition=models.Q(('result', 'approved')), fields=('order',), name='orders_payment_…
+173 | |         ),
+174 | |         migrations.AddConstraint(
+175 | |             model_name='paymentrecord',
+176 | |             constraint=models.CheckConstraint(condition=models.Q(('result__in', ['approved', 'declined', 'error'])), name='orders_p…
+177 | |         ),
+178 | |         migrations.AddConstraint(
+179 | |             model_name='paymentrecord',
+180 | |             constraint=models.CheckConstraint(condition=models.Q(models.Q(('result', 'approved'), ('transaction_reference__isnull',…
+181 | |         ),
+182 | |     ]
+    | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> orders\migrations\0002_order_number_sequence.py:7:20
+   |
+ 5 |   class Migration(migrations.Migration):
+ 6 |
+ 7 |       dependencies = [
+   |  ____________________^
+ 8 | |         ("orders", "0001_initial"),
+ 9 | |     ]
+   | |_____^
+10 |
+11 |       operations = [
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> orders\migrations\0002_order_number_sequence.py:11:18
+   |
+ 9 |       ]
+10 |
+11 |       operations = [
+   |  __________________^
+12 | |         migrations.RunSQL(
+13 | |             sql="CREATE SEQUENCE IF NOT EXISTS orders_order_number_seq AS bigint START WITH 1 INCREMENT BY 1 NO CYCLE",
+14 | |             reverse_sql="DROP SEQUENCE IF EXISTS orders_order_number_seq",
+15 | |         ),
+16 | |     ]
+   | |_____^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> orders\models.py:47:19
+   |
+45 |           db_table = "orders_order"
+46 |           verbose_name = "注文"
+47 |           indexes = [
+   |  ___________________^
+48 | |             models.Index(fields=["user", "ordered_at"], name="orders_order_user_ordered_idx"),
+49 | |             models.Index(fields=["ordered_at"], name="orders_order_ordered_idx"),
+50 | |             models.Index(fields=["status"], name="orders_order_status_idx"),
+51 | |         ]
+   | |_________^
+52 |           constraints = [
+53 |               models.CheckConstraint(condition=models.Q(status__in=OrderStatus.values), name="orders_order_status_valid"),
+   |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+  --> orders\models.py:52:23
+   |
+50 |               models.Index(fields=["status"], name="orders_order_status_idx"),
+51 |           ]
+52 |           constraints = [
+   |  _______________________^
+53 | |             models.CheckConstraint(condition=models.Q(status__in=OrderStatus.values), name="orders_order_status_valid"),
+54 | |             models.CheckConstraint(
+55 | |                 condition=models.Q(discount_amount__gte=0, discount_amount__lte=models.F("subtotal")),
+56 | |                 name="orders_order_discount_range",
+57 | |             ),
+58 | |             models.CheckConstraint(condition=models.Q(shipping_fee__in=[0, 500]), name="orders_order_shipping_fee"),
+59 | |             models.CheckConstraint(
+60 | |                 condition=(
+61 | |                     models.Q(coupon__isnull=True, coupon_code__isnull=True, discount_type__isnull=True,
+62 | |                              discount_value__isnull=True, discount_amount=0)
+63 | |                     | models.Q(coupon__isnull=False, coupon_code__isnull=False, discount_type__isnull=False,
+64 | |                                discount_value__isnull=False)
+65 | |                 ),
+66 | |                 name="orders_order_coupon_copy_consistent",
+67 | |             ),
+68 | |             models.CheckConstraint(
+69 | |                 condition=(
+70 | |                     models.Q(tracking_number__isnull=True)
+71 | |                     | models.Q(status__in=[OrderStatus.SHIPPED, OrderStatus.DELIVERED])
+72 | |                 ),
+73 | |                 name="orders_order_tracking_status",
+74 | |             ),
+75 | |         ]
+   | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> orders\models.py:93:23
+    |
+ 91 |           db_table = "orders_order_item"
+ 92 |           verbose_name = "注文明細"
+ 93 |           constraints = [
+    |  _______________________^
+ 94 | |             models.UniqueConstraint(fields=["order", "sku"], name="orders_order_item_sku_uniq"),
+ 95 | |             models.UniqueConstraint(fields=["order", "line_no"], name="orders_order_item_line_uniq"),
+ 96 | |             models.CheckConstraint(condition=models.Q(quantity__gte=1, quantity__lte=10),
+ 97 | |                                    name="orders_order_item_quantity_range"),
+ 98 | |             models.CheckConstraint(condition=models.Q(line_amount=models.F("unit_price") * models.F("quantity")),
+ 99 | |                                    name="orders_order_item_line_amount"),
+100 | |         ]
+    | |_________^
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> orders\models.py:129:23
+    |
+127 |           db_table = "orders_payment_record"
+128 |           verbose_name = "決済記録"
+129 |           constraints = [
+    |  _______________________^
+130 | |             # 承認の決済記録は1注文につき最大1件（PHY-HO-005）
+131 | |             models.UniqueConstraint(fields=["order"], condition=models.Q(result=PaymentResult.APPROVED),
+132 | |                                     name="orders_payment_one_approved_per_order"),
+133 | |             models.CheckConstraint(condition=models.Q(result__in=PaymentResult.values),
+134 | |                                    name="orders_payment_result_valid"),
+135 | |             models.CheckConstraint(
+136 | |                 condition=(
+137 | |                     models.Q(result=PaymentResult.APPROVED, transaction_reference__isnull=False)
+138 | |                     | (~models.Q(result=PaymentResult.APPROVED) & models.Q(transaction_reference__isnull=True))
+139 | |                 ),
+140 | |                 name="orders_payment_reference_consistent",
+141 | |             ),
+142 | |         ]
+    | |_________^
+143 |
+144 |       def save(self, *args, **kwargs):
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+RUF012 Mutable default value for class attribute
+   --> orders\models.py:162:23
+    |
+160 |           db_table = "orders_order_status_history"
+161 |           verbose_name = "注文状態履歴"
+162 |           constraints = [
+    |  _______________________^
+163 | |             models.CheckConstraint(condition=models.Q(to_status__in=OrderStatus.values),
+164 | |                                    name="orders_history_to_status_valid"),
+165 | |             models.CheckConstraint(condition=models.Q(actor_role__in=Role.values),
+166 | |                                    name="orders_history_actor_role_valid"),
+167 | |         ]
+    | |_________^
+168 |
+169 |       def save(self, *args, **kwargs):
+    |
+help: Consider initializing in `__init__` or annotating with `typing.ClassVar`
+
+SIM114 [*] Combine `if` branches using logical `or` operator
+   --> orders\services.py:498:5
+    |
+496 |       errors = FieldErrors()
+497 |       tracking = values.text(tracking_number)
+498 | /     if values.is_invalid(tracking):
+499 | |         errors.add("tracking_number", "配送伝票番号は英数字とハイフンの30文字以内で指定してください。")
+500 | |     elif tracking and (len(tracking) > TRACKING_MAX_LENGTH or not _TRACKING_PATTERN.fullmatch(tracking)):
+501 | |         errors.add("tracking_number", "配送伝票番号は英数字とハイフンの30文字以内で指定してください。")
+    | |_______________________________________________________________________________________________________^
+502 |       errors.raise_if_any()
+503 |       with transaction.atomic():
+    |
+help: Combine `if` branches
+    |
+497 |     tracking = values.text(tracking_number)
+    -     if values.is_invalid(tracking):
+    -         errors.add("tracking_number", "配送伝票番号は英数字とハイフンの30文字以内で指定してください。")
+    -     elif tracking and (len(tracking) > TRACKING_MAX_LENGTH or not _TRACKING_PATTERN.fullmatch(tracking)):
+498 +     if values.is_invalid(tracking) or tracking and (len(tracking) > TRACKING_MAX_LENGTH or not _TRACKING_PATTERN.fullmatch(tracking)):
+499 |         errors.add("tracking_number", "配送伝票番号は英数字とハイフンの30文字以内で指定してください。")
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:114:70
+    |
+112 |         order = h.buy(buyer, ("MUG-001-WH", 2))
+113 |         stock = h.sku("MUG-001-WH").stock_quantity
+114 |         results, spread = h.run_simultaneously([lambda: h.pay(buyer, order["order_id"]),
+    |                                                                      ^^^^^
+115 |                                                 lambda: h.pay(other_session, order["order_id"])])
+116 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:115:78
+    |
+113 |         stock = h.sku("MUG-001-WH").stock_quantity
+114 |         results, spread = h.run_simultaneously([lambda: h.pay(buyer, order["order_id"]),
+115 |                                                 lambda: h.pay(other_session, order["order_id"])])
+    |                                                                              ^^^^^
+116 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+117 |         assert sorted(response.status_code for response in results) == [200, 409], trial
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:138:70
+    |
+136 |         order = h.buy(buyer, ("MUG-001-WH", 2))
+137 |         stock = h.sku("MUG-001-WH").stock_quantity
+138 |         results, spread = h.run_simultaneously([lambda: h.pay(buyer, order["order_id"]),
+    |                                                                      ^^^^^
+139 |                                                 lambda: second.post(f"/api/orders/{order['order_id']}/cancel")])
+140 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:139:84
+    |
+137 |         stock = h.sku("MUG-001-WH").stock_quantity
+138 |         results, spread = h.run_simultaneously([lambda: h.pay(buyer, order["order_id"]),
+139 |                                                 lambda: second.post(f"/api/orders/{order['order_id']}/cancel")])
+    |                                                                                    ^^^^^
+140 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+141 |         payment, cancel = results
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:169:83
+    |
+167 |         order = h.buy(buyer, ("MUG-001-WH", 2), ("PLATE-BLU-02", 3))
+168 |         stock = (h.sku("MUG-001-WH").stock_quantity, h.sku("PLATE-BLU-02").stock_quantity)
+169 |         results, spread = h.run_simultaneously([lambda c=c: c.post(f"/api/orders/{order['order_id']}/cancel")
+    |                                                                                   ^^^^^
+170 |                                                 for c in (buyer, second)])
+171 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:193:61
+    |
+191 |         keys = list(admins)
+192 |         results, spread = h.run_simultaneously([
+193 |             lambda k=k: admins[k].post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": k},
+    |                                                             ^^^^^
+194 |                                        format="json") for k in keys])
+195 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:217:53
+    |
+215 |         stock = h.sku("MUG-001-WH").stock_quantity
+216 |         results, spread = h.run_simultaneously([
+217 |             lambda: admin.post(f"/api/admin/orders/{order['order_id']}/cancel"),
+    |                                                     ^^^^^
+218 |             lambda: buyer.post(f"/api/orders/{order['order_id']}/cancel")])
+219 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:218:47
+    |
+216 |         results, spread = h.run_simultaneously([
+217 |             lambda: admin.post(f"/api/admin/orders/{order['order_id']}/cancel"),
+218 |             lambda: buyer.post(f"/api/orders/{order['order_id']}/cancel")])
+    |                                               ^^^^^
+219 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+220 |         assert sorted(response.status_code for response in results) == [200, 409], trial
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:240:55
+    |
+238 |         history = OrderStatusHistory.objects.filter(order_id=order["order_id"]).count()
+239 |         results, spread = h.run_simultaneously([
+240 |             lambda: admin_x.post(f"/api/admin/orders/{order['order_id']}/cancel"),
+    |                                                       ^^^^^
+241 |             lambda: admin_y.post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": "TRK-Y"},
+242 |                                  format="json")])
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:241:55
+    |
+239 |         results, spread = h.run_simultaneously([
+240 |             lambda: admin_x.post(f"/api/admin/orders/{order['order_id']}/cancel"),
+241 |             lambda: admin_y.post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": "TRK-Y"},
+    |                                                       ^^^^^
+242 |                                  format="json")])
+243 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:268:53
+    |
+266 |         stock = h.sku("MUG-001-WH").stock_quantity
+267 |         results, spread = h.run_simultaneously([
+268 |             lambda: admin.post(f"/api/admin/orders/{order['order_id']}/cancel"),
+    |                                                     ^^^^^
+269 |             lambda: h.pay(buyer, order["order_id"])])
+270 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+    |
+
+B023 Function definition does not bind loop variable `order`
+   --> orders\tests\integration\test_concurrency_integration.py:269:34
+    |
+267 |         results, spread = h.run_simultaneously([
+268 |             lambda: admin.post(f"/api/admin/orders/{order['order_id']}/cancel"),
+269 |             lambda: h.pay(buyer, order["order_id"])])
+    |                                  ^^^^^
+270 |         assert spread <= 0.01, f"送信開始時刻の差 {spread:.4f}s"
+271 |         cancel, payment = results
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> orders\tests\integration\test_order_flow_integration.py:7:1
+   |
+ 5 |   ADDR-003/004/005/008/009/012 から導出する。決済サービスは本システム内の模擬機能で、障害状態は試験支援（ADDR-006）で与える。
+ 6 |   """
+ 7 | / import re
+ 8 | | from datetime import datetime, timedelta
+ 9 | |
+10 | | import pytest
+11 | | from django.test import Client
+12 | |
+13 | | from cart.models import Cart
+14 | | from common.clock import JST
+15 | | from common.testsupport import (FAILURE_POINT_ORDER_AFTER_ORDER, FAILURE_POINT_ORDER_AFTER_STOCK,
+16 | |                                 INVALID_MISSING_REFERENCE, INVALID_UNKNOWN_RESULT)
+17 | | from common.tests.integration import _helpers as h
+18 | | from orders.models import Order, OrderItem, OrderStatusHistory, PaymentRecord, ShippingAddress
+   | |______________________________________________________________________________________________^
+19 |
+20 |   pytestmark = pytest.mark.django_db
+   |
+help: Organize imports
+   |
+14 | from common.clock import JST
+   - from common.testsupport import (FAILURE_POINT_ORDER_AFTER_ORDER, FAILURE_POINT_ORDER_AFTER_STOCK,
+   -                                 INVALID_MISSING_REFERENCE, INVALID_UNKNOWN_RESULT)
+15 | from common.tests.integration import _helpers as h
+16 + from common.testsupport import (
+17 +     FAILURE_POINT_ORDER_AFTER_ORDER,
+18 +     FAILURE_POINT_ORDER_AFTER_STOCK,
+19 +     INVALID_MISSING_REFERENCE,
+20 +     INVALID_UNKNOWN_RESULT,
+21 + )
+22 | from orders.models import Order, OrderItem, OrderStatusHistory, PaymentRecord, ShippingAddress
+   |
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> orders\tests\unit\test_services.py:194:5
+    |
+192 |           return items
+193 |
+194 | /     with mock.patch.object(services, "ordered_items", eleven):
+195 | |         with pytest.raises(BusinessError) as error:
+    | |___________________________________________________^
+196 |               services.place_order(buyer.pk, shipping())
+197 |       assert error.value.code == ErrorCode.QUANTITY_LIMIT_EXCEEDED
+    |
+help: Combine `with` statements
+    |
+193 |
+    -     with mock.patch.object(services, "ordered_items", eleven):
+    -         with pytest.raises(BusinessError) as error:
+    -             services.place_order(buyer.pk, shipping())
+194 +     with mock.patch.object(services, "ordered_items", eleven), pytest.raises(BusinessError) as error:
+195 +         services.place_order(buyer.pk, shipping())
+196 |     assert error.value.code == ErrorCode.QUANTITY_LIMIT_EXCEEDED
+    |
+
+SIM117 [*] Use a single `with` statement with multiple contexts instead of nested `with` statements
+   --> orders\tests\unit\test_services.py:296:5
+    |
+294 |   def test_exhausted_order_number_sequence_is_system_error(now, buyer):
+295 |       _fill(buyer, (make_sku(), 1))
+296 | /     with mock.patch.object(services, "ORDER_NUMBER_MAX", 0):
+297 | |         with pytest.raises(DatabaseError):
+    | |__________________________________________^
+298 |               services.place_order(buyer.pk, shipping())
+299 |       assert not Order.objects.exists()
+    |
+help: Combine `with` statements
+    |
+295 |     _fill(buyer, (make_sku(), 1))
+    -     with mock.patch.object(services, "ORDER_NUMBER_MAX", 0):
+    -         with pytest.raises(DatabaseError):
+    -             services.place_order(buyer.pk, shipping())
+296 +     with mock.patch.object(services, "ORDER_NUMBER_MAX", 0), pytest.raises(DatabaseError):
+297 +         services.place_order(buyer.pk, shipping())
+298 |     assert not Order.objects.exists()
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+   --> payments\gateway.py:161:20
+    |
+159 |             except PaymentConnectionError:
+160 |                 return self._error(request, started, ERROR_CONNECTION)
+161 |             except Exception:  # 模擬実装の想定外の失敗も連携エラーとする（応答不正）
+    |                    ^^^^^^^^^
+162 |                 return self._error(request, started, ERROR_INVALID_RESPONSE)
+163 |         finally:
+    |
+
+BLE001 Do not catch blind exception: `Exception`
+  --> web\errors.py:56:12
+   |
+54 |     try:
+55 |         return render_error(request, KIND_SYSTEM)
+56 |     except Exception:  # 共通表示の取得失敗（DB 障害等）。原因の例外は記録済み
+   |            ^^^^^^^^^
+57 |         _, heading, message = _PAGES[KIND_SYSTEM]
+58 |         body = render_to_string("web/error.html", {"heading": heading, "message": message, "kind": KIND_SYSTEM})
+   |
+
+RUF059 Unpacked variable `paid` is never used
+   --> web\tests\integration\test_browser_integration.py:362:5
+    |
+360 |     assert Order.objects.filter(user__email=h.BUYER_A).count() == 1
+361 |     order = Order.objects.get(user__email=h.BUYER_A)
+362 |     paid, _ = h.run_simultaneously([lambda c=c: c.post(f"/orders/{order.pk}/payment", {"mock_instruction": "approve"})
+    |     ^^^^
+363 |                                     for c in (screen, twin)])
+364 |     assert PaymentRecord.objects.filter(order=order).count() == 1
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+361 |     order = Order.objects.get(user__email=h.BUYER_A)
+    -     paid, _ = h.run_simultaneously([lambda c=c: c.post(f"/orders/{order.pk}/payment", {"mock_instruction": "approve"})
+362 +     _paid, _ = h.run_simultaneously([lambda c=c: c.post(f"/orders/{order.pk}/payment", {"mock_instruction": "approve"})
+363 |                                     for c in (screen, twin)])
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+FURB167 [*] Use of regular expression alias `re.S`
+   --> web\tests\integration\test_screen_integration.py:150:58
+    |
+148 | def _field_blocks(page):
+149 |     blocks = {}
+150 |     for block in re.findall(r"<p>(.*?)</p>", page, flags=re.S):
+    |                                                          ^^^^
+151 |         match = re.search(r'(?:id|for)="([a-z_0-9]+)"', block)
+152 |         if match:
+    |
+help: Replace with `re.DOTALL`
+    |
+149 |     blocks = {}
+    -     for block in re.findall(r"<p>(.*?)</p>", page, flags=re.S):
+150 +     for block in re.findall(r"<p>(.*?)</p>", page, flags=re.DOTALL):
+151 |         match = re.search(r'(?:id|for)="([a-z_0-9]+)"', block)
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+   --> web\tests\unit\test_cart_screens.py:210:5
+    |
+208 |       sku = make_sku(stock=20)
+209 |       cart.add_item(user.pk, sku_id=sku.pk, quantity=10)
+210 | /     from orders import services as orders
+211 | |     from common.errors import BusinessError
+    | |___________________________________________^
+212 |
+213 |       error = orders.quantity_limit_error(sku.pk, 11, 11)
+    |
+help: Organize imports
+    |
+209 |     cart.add_item(user.pk, sku_id=sku.pk, quantity=10)
+210 +     from common.errors import BusinessError
+211 |     from orders import services as orders
+    -     from common.errors import BusinessError
+212 |
+    |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> web\tests\unit\test_catalog_screens.py:8:1
+   |
+ 6 |   NFR-SC-03（管理者はカートに入れられない）。
+ 7 |   """
+ 8 | / import pytest
+ 9 | | from django.test import Client
+10 | |
+11 | | from cart.models import CartItem
+12 | | from common.tests.unit._helpers import BASE_TIME, make_admin, make_category, make_product, make_sku, make_user
+13 | | from web import views_catalog
+14 | | from common.paging import Page
+   | |______________________________^
+15 |
+16 |   pytestmark = pytest.mark.django_db
+   |
+help: Organize imports
+   |
+11 | from cart.models import CartItem
+12 + from common.paging import Page
+13 | from common.tests.unit._helpers import BASE_TIME, make_admin, make_category, make_product, make_sku, make_user
+14 | from web import views_catalog
+   - from common.paging import Page
+15 |
+   |
+
+I001 [*] Import block is un-sorted or un-formatted
+  --> web\tests\unit\test_errors_and_format.py:96:5
+   |
+94 |       client = Client()
+95 |       client.force_login(user)
+96 | /     from common.errors import AuthenticationRequired
+97 | |     from cart import services as cart
+   | |_____________________________________^
+98 |
+99 |       with mock.patch.object(cart, "view_cart", side_effect=AuthenticationRequired()):
+   |
+help: Organize imports
+   |
+95 |     client.force_login(user)
+96 +     from cart import services as cart
+97 |     from common.errors import AuthenticationRequired
+   -     from cart import services as cart
+98 |
+   |
+
+UP017 [*] Use `datetime.UTC` alias
+   --> web\tests\unit\test_errors_and_format.py:129:68
+    |
+127 |     assert mc_format.yen(None) == "－"
+128 |     assert mc_format.price_pair(1000) == "1,100円（税込）／1,000円（税抜）"
+129 |     assert mc_format.datetime_jp(datetime(2027, 4, 1, 1, 2, tzinfo=timezone.utc)) == "2027/04/01 10:02"
+    |                                                                    ^^^^^^^^^^^^
+130 |     assert mc_format.datetime_jp(None) == "－"
+131 |     assert mc_format.status_label("paid") == "支払済"
+    |
+help: Convert to `datetime.UTC` alias
+    |
+7   | """
+    - from datetime import datetime, timezone
+8   + from datetime import datetime, timezone, UTC
+9   | from types import SimpleNamespace
+--------------------------------------------------------------------------------
+128 |     assert mc_format.price_pair(1000) == "1,100円（税込）／1,000円（税抜）"
+    -     assert mc_format.datetime_jp(datetime(2027, 4, 1, 1, 2, tzinfo=timezone.utc)) == "2027/04/01 10:02"
+129 +     assert mc_format.datetime_jp(datetime(2027, 4, 1, 1, 2, tzinfo=UTC)) == "2027/04/01 10:02"
+130 |     assert mc_format.datetime_jp(None) == "－"
+    |
+
+RUF059 Unpacked variable `user` is never used
+   --> web\tests\unit\test_order_screens.py:103:13
+    |
+101 | # trace: FR-034, ADDR-014
+102 | def test_cancel_screen_messages(ordered):
+103 |     client, user, order = ordered
+    |             ^^^^
+104 |     response = client.post(f"/orders/{order.pk}/cancel")
+105 |     assert response.status_code == 302
+    |
+help: Prefix it with an underscore or any other dummy variable pattern
+    |
+102 | def test_cancel_screen_messages(ordered):
+    -     client, user, order = ordered
+103 +     client, _user, order = ordered
+104 |     response = client.post(f"/orders/{order.pk}/cancel")
+    |
+note: This is an unsafe fix and may change runtime behavior
+
+RET501 [*] Do not explicitly `return None` in function if it is the only possible return value
+  --> web\views_account.py:67:13
+   |
+65 |             django_login(request, user)
+66 |             mark_seen(request)
+67 |             return None
+   |             ^^^^^^^^^^^
+68 |
+69 |         try:
+   |
+help: Remove explicit `return None`
+   |
+66 |             mark_seen(request)
+   -             return None
+67 +             return
+68 |
+   |
+
+PLR1711 [*] Useless `return` statement at end of function
+  --> web\views_account.py:67:13
+   |
+65 |             django_login(request, user)
+66 |             mark_seen(request)
+67 |             return None
+   |             ^^^^^^^^^^^
+68 |
+69 |         try:
+   |
+help: Remove useless `return` statement
+   |
+66 |             mark_seen(request)
+   -             return None
+67 |
+   |
+
+Found 116 errors.
+[*] 28 fixable with `--fix` (6 unsafe fixes available with `--fix --unsafe-fixes`).

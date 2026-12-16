@@ -1,0 +1,155 @@
+{
+  "database": "OSV (https://osv.dev)",
+  "packages": {
+    "asgiref": "3.14.0",
+    "colorama": "0.4.6",
+    "coverage": "7.10.7",
+    "django": "5.2.20",
+    "djangorestframework": "3.16.1",
+    "iniconfig": "2.3.1",
+    "packaging": "26.4",
+    "pluggy": "1.7.0",
+    "psycopg": "3.2.13",
+    "psycopg-binary": "3.2.13",
+    "pygments": "2.21.0",
+    "pytest": "8.4.2",
+    "pytest-django": "4.11.1",
+    "ruff": "0.14.14",
+    "sqlparse": "0.6.1",
+    "typing-extensions": "4.16.0",
+    "tzdata": "2025.2",
+    "waitress": "3.0.2",
+    "whitenoise": "6.12.0"
+  },
+  "findings": [
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-2m8g-3cmr-wg3w",
+      "score": 5.3,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-73228",
+        "PYSEC-2026-3827"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-33wh-fxxf-88vv",
+      "score": 7.5,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-114138"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-3547-9m27-7rxg",
+      "score": 7.5,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-114136"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-g47c-3xmw-q6m2",
+      "score": 4.3,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-73229",
+        "PYSEC-2026-3828"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-xw6w-gcfp-cf8m",
+      "score": 7.4,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-114137"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "PYSEC-2026-3827",
+      "score": 5.3,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-73228",
+        "GHSA-2m8g-3cmr-wg3w"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "PYSEC-2026-3828",
+      "score": 4.3,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-73229",
+        "GHSA-g47c-3xmw-q6m2"
+      ]
+    },
+    {
+      "package": "pytest",
+      "version": "8.4.2",
+      "id": "GHSA-6w46-j5rx-g56g",
+      "score": 6.8,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2025-71176",
+        "PYSEC-2026-1845"
+      ]
+    },
+    {
+      "package": "pytest",
+      "version": "8.4.2",
+      "id": "PYSEC-2026-1845",
+      "score": 6.8,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2025-71176",
+        "GHSA-6w46-j5rx-g56g"
+      ]
+    }
+  ],
+  "blocking_threshold": "CVSS 7.0 以上または重大度を判定できない",
+  "blocking": [
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-33wh-fxxf-88vv",
+      "score": 7.5,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-114138"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-3547-9m27-7rxg",
+      "score": 7.5,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-114136"
+      ]
+    },
+    {
+      "package": "djangorestframework",
+      "version": "3.16.1",
+      "id": "GHSA-xw6w-gcfp-cf8m",
+      "score": 7.4,
+      "score_source": "CVSS_V3",
+      "aliases": [
+        "CVE-2026-114137"
+      ]
+    }
+  ]
+}

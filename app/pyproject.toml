@@ -1,0 +1,36 @@
+# MiniCommerce の静的解析・試験設定（NFR-EN-11：PEP 8 準拠・指摘0件、NFR-OM-06：pytest＋pytest-django）。
+# `docker compose exec app ruff check .` で app/ 全体を解析する。
+
+[tool.pytest.ini_options]
+# 試験は各アプリの tests/ 配下（ADDR-007）：<app>/tests/unit/test_*.py、<app>/tests/integration/test_*.py。
+# rootdir は app/（本ファイルの場所）。ノードIDは app/ からの相対パス（例 accounts/tests/unit/test_x.py::test_y）。
+# 実施は .github/run_scoped_tests.py の明示ノードだけ（除外ケースを収集する全体実行をしない）。
+# 試験用設定 config.settings_test は TEST_SUPPORT_ENABLED を真にする唯一の設定（ADDR-006）。
+# 環境変数 DJANGO_SETTINGS_MODULE を設定すると本設定より優先されるため、試験では未設定か config.settings_test とする。
+DJANGO_SETTINGS_MODULE = "config.settings_test"
+django_find_project = false
+pythonpath = ["."]
+python_files = ["test_*.py"]
+# tests/ に __init__.py を置かなくても、アプリ間で同名の試験モジュールを区別して読み込む。
+addopts = "--import-mode=importlib"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+
+[tool.ruff.lint]
+# 既定（E4, E7, E9, F）に警告（W）と禁止API（TID251）を加える。
+extend-select = ["W", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+# ADDR-006：業務の判定・記録に現在日時を直接取得しない（common.clock の取得点を使う）。
+"django.utils.timezone.now".msg = "業務の現在日時は common.clock.now() / now_seconds() を使う（ADDR-006）"
+"datetime.datetime.now".msg = "業務の現在日時は common.clock.now() / now_seconds() を使う（ADDR-006）"
+"datetime.datetime.utcnow".msg = "業務の現在日時は common.clock.now() / now_seconds() を使う（ADDR-006）"
+"datetime.date.today".msg = "業務の現在日時は common.clock.now() / now_seconds() を使う（ADDR-006）"
+"time.time".msg = "業務の現在日時は common.clock を使う。所要時間は time.monotonic() を使う（ADDR-006）"
+
+[tool.ruff.lint.per-file-ignores]
+# 現在日時取得点そのものと、実時刻でよいログの timestamp（ADDR-006 の除外）。
+"common/clock.py" = ["TID251"]
+"common/jsonlog.py" = ["TID251"]

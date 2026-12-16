@@ -1,0 +1,57 @@
+{# trace: ADDR-008 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}商品一覧{% endblock %}
+{% block content %}
+<h1>商品一覧</h1>
+<div class="layout-2col">
+  <aside class="category-list" aria-label="商品分類">
+    <h2>商品分類</h2>
+    <ul>
+      <li><a href="?{% if query.keyword %}keyword={{ query.keyword|urlencode }}&amp;{% endif %}sort={{ query.sort|urlencode }}">すべての商品</a>{% if not selected_category %}（選択中）{% endif %}</li>
+      {% for node in categories %}
+      <li class="level-{{ node.level }}">
+        <a href="?category_id={{ node.category_id }}{% if query.keyword %}&amp;keyword={{ query.keyword|urlencode }}{% endif %}&amp;sort={{ query.sort|urlencode }}">{{ node.name }}</a>{% if selected_category and selected_category.category_id == node.category_id %}（選択中）{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
+  </aside>
+  <section class="product-results">
+    {% if search_errors %}
+      <ul class="field-errors">{% for item in search_errors %}<li>{{ item }}</li>{% endfor %}</ul>
+    {% endif %}
+    <form method="get" class="inline-form">
+      {% if query.category_id %}<input type="hidden" name="category_id" value="{{ query.category_id }}">{% endif %}
+      {% if query.keyword %}<input type="hidden" name="keyword" value="{{ query.keyword }}">{% endif %}
+      <label for="sort">並び順</label>
+      <select id="sort" name="sort">
+        {% for value, label in sort_options %}<option value="{{ value }}"{% if value == query.sort %} selected{% endif %}>{{ label }}</option>{% endfor %}
+      </select>
+      <button type="submit">並べ替え</button>
+    </form>
+    {% if query.keyword %}<p>キーワード：{{ query.keyword }}</p>{% endif %}
+    {% if page %}
+      {% if page.results %}
+        <p>全{{ page.total_count }}件（{{ page.first_index }}〜{{ page.last_index }}件目を表示）</p>
+        <table class="list">
+          <thead><tr><th>商品名</th><th>商品コード</th><th>最低価格</th><th>在庫状況</th><th>所属分類</th></tr></thead>
+          <tbody>
+          {% for product in page.results %}
+            <tr>
+              <td><a href="{% url 'web:product-detail' product.pk %}">{{ product.name }}</a></td>
+              <td>{{ product.code }}</td>
+              <td>{{ product.min_price|price_pair }}</td>
+              <td>{% if product.in_stock %}在庫あり{% else %}在庫切れ{% endif %}</td>
+              <td>{% for link in product.category_links.all %}{{ link.category.name }}{% if not forloop.last %}、{% endif %}{% empty %}－{% endfor %}</td>
+            </tr>
+          {% endfor %}
+          </tbody>
+        </table>
+        {% include "web/_pagination.html" %}
+      {% else %}
+        <p>該当する商品はありません。</p>
+      {% endif %}
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

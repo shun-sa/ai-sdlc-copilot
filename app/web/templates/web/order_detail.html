@@ -1,0 +1,23 @@
+{# trace: ADDR-008, ADDR-014 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}注文詳細{% endblock %}
+{% block content %}
+<h1>注文詳細</h1>
+{% include "web/_order_body.html" with show_actor_id=False %}
+{% if bundle.order.status == "paid" or bundle.order.status == "cancelled" and bundle.order.paid_at %}
+  <p class="notice">支払済の注文をキャンセルした場合、返金は当社が5営業日以内に行います。</p>
+{% endif %}
+<p>
+  {% if bundle.can_pay %}<a class="button" href="{% url 'web:order-payment' bundle.order.pk %}">支払う</a>{% endif %}
+</p>
+{% if bundle.can_cancel %}
+<form method="post" action="{% url 'web:order-cancel' bundle.order.pk %}" data-once
+      data-confirm="注文 {{ bundle.order.order_number }} をキャンセルします。よろしいですか？{% if bundle.order.status == 'paid' %}{{ refund_note }}{% endif %}">
+  {% csrf_token %}
+  <input type="hidden" name="return_to" value="{% url 'web:order-detail' bundle.order.pk %}">
+  <button type="submit">キャンセルする</button>
+</form>
+{% endif %}
+<p><a href="{% url 'web:order-list' %}">注文履歴へ戻る</a></p>
+{% endblock %}

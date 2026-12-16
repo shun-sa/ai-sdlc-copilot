@@ -1,0 +1,134 @@
+{
+ "openapi": "3.0.3",
+ "info": {
+  "title": "MiniCommerce 画面（buyer）",
+  "version": "1"
+ },
+ "servers": [
+  {
+   "url": "http://app:8000"
+  }
+ ],
+ "paths": {
+  "/": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/products/4": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/register": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/login": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/cart": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/checkout": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/orders/6/complete": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/orders/6/payment": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/orders": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/orders/6": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/products/999999999": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  },
+  "/admin/orders": {
+   "get": {
+    "responses": {
+     "200": {
+      "description": "ok"
+     }
+    },
+    "parameters": []
+   }
+  }
+ }
+}

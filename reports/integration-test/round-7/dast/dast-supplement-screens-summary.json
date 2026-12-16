@@ -1,0 +1,164 @@
+{
+ "mode": "screens",
+ "threshold": "重大度 高以上の未対処 0件、5xx 0件、全画面を診断で表示",
+ "alert_counts": {
+  "Medium": 2,
+  "Low": 4,
+  "Informational": 4
+ },
+ "high_or_above_unaddressed": [],
+ "high_or_above_addressed_false_positive": [],
+ "server_error_findings": [],
+ "access_log": {
+  "window_start": "2026-12-16T14:53:09.979036+00:00",
+  "requests": 9528,
+  "scope": "全要求（画面・Web API・静的ファイル）",
+  "status_5xx": 0,
+  "error_logs_log02": 0,
+  "status_counts": {
+   "200": 197,
+   "201": 5,
+   "302": 3,
+   "400": 9275,
+   "405": 44,
+   "409": 4
+  }
+ },
+ "screens": [
+  {
+   "screen": "SCR-001",
+   "displayed": 1,
+   "phases": [
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/"
+   ],
+   "ok": false
+  },
+  {
+   "screen": "SCR-002",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-003",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-004",
+   "displayed": 3,
+   "phases": [
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/login"
+   ],
+   "ok": false
+  },
+  {
+   "screen": "SCR-005",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-006",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-007",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-008",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-009",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-010",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-101",
+   "displayed": 8,
+   "phases": [
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/admin/skus"
+   ],
+   "ok": false
+  },
+  {
+   "screen": "SCR-102",
+   "displayed": 2,
+   "phases": [
+    "その他（IT-122 の Web API の診断・判定の検証要求）"
+   ],
+   "sample_paths": [
+    "/admin/orders"
+   ],
+   "ok": false
+  },
+  {
+   "screen": "SCR-103",
+   "displayed": 0,
+   "phases": [],
+   "sample_paths": [],
+   "ok": false
+  },
+  {
+   "screen": "SCR-901",
+   "displayed": 0,
+   "by_status": {
+    "403": 0,
+    "404": 0
+   },
+   "phases": [],
+   "ok": false
+  }
+ ],
+ "reached_in_full_scan": [],
+ "reached_only_in_url_list_scan": [],
+ "problems": [
+  "SCR-001: 診断（ZAP）の期間に表示されていない",
+  "SCR-002: 診断（ZAP）の期間に表示されていない",
+  "SCR-003: 診断（ZAP）の期間に表示されていない",
+  "SCR-004: 診断（ZAP）の期間に表示されていない",
+  "SCR-005: 診断（ZAP）の期間に表示されていない",
+  "SCR-006: 診断（ZAP）の期間に表示されていない",
+  "SCR-007: 診断（ZAP）の期間に表示されていない",
+  "SCR-008: 診断（ZAP）の期間に表示されていない",
+  "SCR-009: 診断（ZAP）の期間に表示されていない",
+  "SCR-010: 診断（ZAP）の期間に表示されていない",
+  "SCR-101: 診断（ZAP）の期間に表示されていない",
+  "SCR-102: 診断（ZAP）の期間に表示されていない",
+  "SCR-103: 診断（ZAP）の期間に表示されていない",
+  "SCR-901: 診断（ZAP）の期間に表示されていない"
+ ]
+}

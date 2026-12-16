@@ -1,0 +1,67 @@
+﻿........................................................................ [ 49%]
+.......................................................F................ [ 98%]
+..                                                                       [100%]
+================================== FAILURES ===================================
+_ test_example_file_and_repository_contain_no_secret_values_including_database_user_name _
+
+    def test_example_file_and_repository_contain_no_secret_values_including_database_user_name():
+        """IT-GF-053：記入例の秘密情報（秘密鍵・DB 利用者名・パスワード）が空欄で、その値が作業ツリー・履歴に0件。
+    
+        失敗の内容には秘密情報の値を出さない（該当したファイル名・項目名・件数だけ）。
+        """
+        problems = []
+        example = {}
+        for line in ENV_EXAMPLE.splitlines():
+            key, separator, value = line.partition("=")
+            if separator and not key.lstrip().startswith("#"):
+                example[key.strip()] = value.strip()
+        for name in ("DJANGO_SECRET_KEY", "POSTGRES_USER", "POSTGRES_PASSWORD"):
+            if name not in example:
+                problems.append(f".env.example に {name} の記入欄がない")
+            elif example[name] != "":
+                problems.append(f".env.example の {name} に値がある（秘密情報の記入欄は空欄であること）")
+        secrets = _env01_secret_values()
+        if not any(os.environ.get(name) for name in ("POSTGRES_USER", "POSTGRES_PASSWORD")):
+            problems.append("試験環境に DB の利用者名・パスワードが与えられていない（検索する値がない）")
+        patterns = [re.compile(r"(?<![A-Za-z0-9_])" + re.escape(value) + r"(?![A-Za-z0-9_])") for value in secrets]
+        tracked = subprocess.run(["git", "-C", str(REPO), "ls-files", "-z"], capture_output=True, timeout=60)
+        assert tracked.returncode == 0
+        files = {name for name in tracked.stdout.decode("utf-8").split("\0") if name}
+        candidates = {path.relative_to(REPO).as_posix() for path in REPO.rglob("*") if path.is_file()
+                      and not {".git", ".ruff_cache", "__pycache__", ".pytest_cache"} & set(path.relative_to(REPO).parts)
+                      and path.name != ".env" and path.stat().st_size < 5_000_000} | files
+        leaked = []
+        for name in sorted(candidates):
+            path = REPO / name
+            if not path.is_file() or path.suffix in (".png", ".jpg", ".zip", ".pyc"):
+                continue
+            content = path.read_text(encoding="utf-8", errors="ignore")
+            if any(pattern.search(content) for pattern in patterns):
+                leaked.append(name)
+        if leaked:
+            problems.append(f"秘密情報の値を含むファイル {len(leaked)}件：{leaked}")
+        commits = 0
+        for value in secrets:
+            history = subprocess.run(["git", "-C", str(REPO), "log", "--all", "--oneline", "-S", value],
+                                     capture_output=True, timeout=300)
+            assert history.returncode == 0
+            commits += len([row for row in history.stdout.decode("utf-8", "replace").splitlines() if row.strip()])
+        if commits:
+            problems.append(f"秘密情報の値を含む履歴のコミット {commits}件")
+>       assert problems == [], problems
+E       AssertionError: ['.env.example の POSTGRES_USER に値がある（秘密情報の記入欄は空欄であること）', "秘密情報の値を含むファイル 27件：['.env.example', '.github/project-context/...N.json', 'reports/loop-control/phase-UNIT_TEST.json', 'reports/requirements/input-mapping.md']", '秘密情報の値を含む履歴のコミット 9件']
+E       assert ['.env.exampl...含む履歴のコミット 9件'] == []
+E         
+E         Left contains 3 more items, first extra item: '.env.example の POSTGRES_USER に値がある（秘密情報の記入欄は空欄であること）'
+E         Use -v to get more diff
+
+config\tests\integration\test_static_review_integration.py:581: AssertionError
+============================== warnings summary ===============================
+config/tests/integration/test_static_review_integration.py::test_verification_data_is_fictional_and_no_production_data_restore_is_provided
+  C:\Users\shuns\Desktop\project\ai-sdlc-copilot\app:0: PytestWarning: Error when trying to teardown test databases: OperationalError('database "test_minicommerce" is being accessed by other users\nDETAIL:  There is 1 other session using the database.')
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+- generated xml file: C:\Users\shuns\Desktop\project\ai-sdlc-copilot\reports\integration-test\junit.xml -
+=========================== short test summary info ===========================
+FAILED config/tests/integration/test_static_review_integration.py::test_example_file_and_repository_contain_no_secret_values_including_database_user_name
+1 failed, 145 passed, 1 warning in 511.20s (0:08:31)

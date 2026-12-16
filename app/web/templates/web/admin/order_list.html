@@ -1,0 +1,61 @@
+{# trace: ADDR-008, ADDR-009 #}
+{% extends "web/base.html" %}
+{% load mc_format %}
+{% block title %}注文一覧（管理）{% endblock %}
+{% block content %}
+<h1>注文一覧（管理）</h1>
+<form method="get" action="{% url 'web:admin-order-list' %}" class="search-panel">
+  <p>
+    <label for="order_number">注文番号</label>
+    <input type="text" id="order_number" name="order_number" value="{{ query.order_number }}">
+    {% for reason in field_errors|field_errors:"order_number" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <fieldset>
+    <legend>状態</legend>
+    {% for value, label in statuses %}
+      <label><input type="checkbox" name="status" value="{{ value }}"{% if value in query.status %} checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+    {% for reason in field_errors|field_errors:"status" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </fieldset>
+  <p>
+    <label for="ordered_from">注文日（開始）</label>
+    <input type="date" id="ordered_from" name="ordered_from" value="{{ query.ordered_from }}">
+    {% for reason in field_errors|field_errors:"ordered_from" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+    <label for="ordered_to">注文日（終了）</label>
+    <input type="date" id="ordered_to" name="ordered_to" value="{{ query.ordered_to }}">
+    {% for reason in field_errors|field_errors:"ordered_to" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="email">購入者メールアドレス</label>
+    <input type="text" id="email" name="email" value="{{ query.email }}">
+    {% for reason in field_errors|field_errors:"email" %}<span class="field-error">{{ reason }}</span>{% endfor %}
+  </p>
+  <button type="submit">検索</button>
+  <a href="{% url 'web:admin-order-list' %}">条件をクリア</a>
+</form>
+{% for reason in field_errors|field_errors:"page" %}<p class="field-error">ページ：{{ reason }}</p>{% endfor %}
+{% if page %}
+  {% if page.results %}
+    <p>全{{ page.total_count }}件（{{ page.first_index }}〜{{ page.last_index }}件目を表示）</p>
+    <table class="list">
+      <thead><tr><th>注文番号</th><th>注文日時</th><th>購入者メールアドレス</th><th>購入者氏名</th><th>状態</th><th>合計（税込）</th><th>合計点数</th></tr></thead>
+      <tbody>
+      {% for order in page.results %}
+        <tr>
+          <td><a href="{% url 'web:admin-order-detail' order.pk %}{% if back_query %}?back={{ back_query|urlencode }}{% endif %}">{{ order.order_number }}</a></td>
+          <td>{{ order.ordered_at|datetime_jp }}</td>
+          <td>{{ order.user.email }}</td>
+          <td>{{ order.user.name }}</td>
+          <td>{{ order.status|status_label }}</td>
+          <td>{{ order.total_amount|yen }}</td>
+          <td>{{ order.total_quantity|default:0 }}点</td>
+        </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% include "web/_pagination.html" %}
+  {% else %}
+    <p>該当する注文はありません。</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

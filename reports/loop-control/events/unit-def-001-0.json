@@ -1,0 +1,3 @@
+﻿{"action":"FAILURE","cycle":0,"run_id":"RUN-20261216T001912-3ab6e572/unit-validator-1","validation_result":"reports/loop-control/checks/UNIT_TEST-unit_test.json",
+"signature":{"origin_phase":"IMPLEMENTATION","classification":"IMPLEMENTATION_ERROR","artifact":"app/accounts/services.py","requirement_reference":"FR-001","test_case":"accounts/tests/unit/test_services.py::test_normalize_email_does_not_change_non_english_letters","stable_error_type":"email_normalization_non_ascii_lowercase"},
+"impact":"メールアドレス正規化がA〜Z以外も小文字化し、ケルビン記号等が別アドレスと同一視される（D-01-02、CMN-15違反）。単体テスト1件FAIL","recommended_route":"IMPLEMENTATION"}

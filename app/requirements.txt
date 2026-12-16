@@ -1,0 +1,8 @@
+# MiniCommerce 実行時依存（バージョン固定。NFR-EN-01、NFR-EN-09、NFR-EN-02、NFR-SC-11）
+Django==5.2.20
+djangorestframework==3.18.3
+psycopg[binary]==3.2.13
+tzdata==2025.2
+# 本番・検証共通の Web/AP サーバー（ZPL 2.1）と静的ファイル配信（MIT）。どちらも追加の依存なし（ADDR-017、NFR-EN-08）
+waitress==3.0.2
+whitenoise==6.12.0
