@@ -1,2 +1,21 @@
 */__pycache__/
 *.pyc
+__pycache__/
+
+# MiniCommerce: 秘密情報を含む環境変数ファイルはリポジトリに含めない（NFR-SC-07）
+.env
+.env.*
+!.env.example
+
+# Python / pytest / coverage の生成物
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+app/staticfiles/
+
+# Private dynamic-security credentials and seed requests
+.dast-private/
+
+# Private common test runtime, credentials, original configuration and adapter logs
+.test-private/

@@ -995,3 +995,8 @@ python .github/skills/traceability-audit/scripts/trace_check.py --record-test-ru
 初回失敗0＋実修正1〜3の後も残る場合、FAIL/BLOCKEDを維持して親へ未解決として返し、
 親が履歴・影響を記録して次工程への継続を許可します。4回目を自己開始しません。
 未解決継続を品質SUCCESS/PASSへ変換せず、原因を隠す修正・捏造・削除・skipをしません。
+
+
+## 共通の試験基盤と監査入力
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。実行入力・原本JUnit・機械事実・Agent判断・現在の全正本packetを束縛し、独立検査と研究対象の生成能力・工程差を維持する。

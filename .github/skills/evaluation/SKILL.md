@@ -379,3 +379,13 @@ Task Categoryごとの
 開始時・完了時JSON項目表とPASS率は `reports/integration-test/integration-test-item-snapshots.json` から参照する。
 新Runの旧External件数は0、External Coverageはnull。旧Run評価の互換性は維持する。
 受入試験の手動入力とHidden Acceptanceの隔離規則は引き続き適用する。
+
+
+## 共通DAST契約
+
+`docs/ai-sdlc/unified-dynamic-security.md` を優先適用する。新しい比較条件のTool/Setting/Target/Rerun契約、native再認証、同一Runの実診断／証跡再利用の区別、両PASS率と親返却を維持する。詳細は同文書と共通Runner/Validatorを使用し、独自の診断経路へ置換しない。
+
+
+## 共通の試験基盤と監査入力
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。実行入力・原本JUnit・機械事実・Agent判断・現在の全正本packetを束縛し、独立検査と研究対象の生成能力・工程差を維持する。
